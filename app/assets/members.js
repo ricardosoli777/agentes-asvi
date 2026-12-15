@@ -22,7 +22,7 @@
   root.setProperty('--g3',mix(cor,.55,255));     // médio
 
   /* premium css */
-  const lk=doc.createElement('link');lk.rel='stylesheet';lk.href='../../assets/membros-premium.css';doc.head.appendChild(lk);
+  const lk=doc.createElement('link');lk.rel='stylesheet';lk.href=(location.pathname.indexOf('/out/')===0?'/assets/':'../../assets/')+'membros-premium.css';doc.head.appendChild(lk);
 
   /* ---- i18n ---- */
   const I={

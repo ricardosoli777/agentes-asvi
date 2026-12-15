@@ -63,6 +63,16 @@ async function checkLocalWorker(){
  try{const c=new AbortController();const t=setTimeout(()=>c.abort(),400);const r=await fetch('/api/health',{signal:c.signal});clearTimeout(t);if(r.ok)return await r.json()}catch(e){}
  return null
 }
+let currentRun=null;
+function applyLiveOffer(D){
+ if(!D)return;
+ if(D.entrega)A.entrega=Object.assign({},A.entrega,D.entrega);
+ if(D.bumps){window.BUMPS=window.BUMPS||{};window.BUMPS[A.id]=D.bumps}
+ if(D.upsell)A.upsell=D.upsell;
+ if(D.paginaUrl){A.paginaUrl=D.paginaUrl;const fr=$('.pv iframe');if(fr)fr.src=D.paginaUrl;const ph=$('.pv .ph');if(ph)ph.onclick=()=>window.open(D.paginaUrl,'_blank')}
+ if(D.membrosUrl)A.membrosUrl=D.membrosUrl;
+ if(D.bannerUrl)A.entrega.banner=D.bannerUrl;
+}
 async function runStaticDemo(){
  const con=$('#con'),pb=$('#pb');
  con.innerHTML='';pb.style.width='0%';$('#kp').innerHTML='';
@@ -104,12 +114,13 @@ $('#go').onclick=async()=>{
    }
    if(job.status==='done'&&job.data){
     const D=job.data;
+    currentRun={job_id:D.run_id||job_id,niche:chosenNiche,country:refVal,builtIdx:0};
     if(D.resultsTitle)A.resultsTitle=D.resultsTitle;
     if(D.results)A.results=D.results;
     if(D.fontes)A.fontes=D.fontes;
     if(D.kpis)A.kpis=D.kpis;
-    if(D.entrega)A.entrega=Object.assign({},A.entrega,D.entrega);
     if(D.ideas){A.ideas=D.ideas;if(D.ideasTitle)A.ideasTitle=D.ideasTitle;if(D.ideasLayout)A.ideasLayout=D.ideasLayout;pick=A.ideas.findIndex(x=>x.built);if(pick<0)pick=0}
+    applyLiveOffer(D);
     const s2lbl=$('#s2 .lbl');if(s2lbl)s2lbl.textContent=A.resultsTitle;
     const s3lbl=$('#s3 .lbl');if(s3lbl)s3lbl.textContent=A.ideasTitle;
     $('#kp').innerHTML=A.kpis.map((k,i)=>`<div class="kpi"><b id="k${i}">0</b><span>${k[0]}</span></div>`).join('');A.kpis.forEach((k,i)=>count($('#k'+i),k[1],k[2]));
@@ -146,19 +157,26 @@ function renderIdeas(){
  const el=$('#ideas');
  if(A.ideasLayout==='langs'){el.innerHTML=A.ideas.map((d,i)=>`<div class="lang ${d.built?'pick':''}" data-i="${i}" style="animation-delay:${i*.12}s"><div><div class="row" style="gap:10px"><span class="rank" style="min-width:36px;height:36px">${d.code}</span><b style="font-size:18px">${esc(d.titulo)}</b>${d.tag?`<span class="tag ${d.tagc||''}">${esc(d.tag)}</span>`:''}</div><p class="sub" style="font-size:13px;margin:6px 0 10px">${esc(d.paises)}</p><div class="quote" style="opacity:1;animation:none">“${esc(d.headline)}”<small>${esc(d.headlineNote||'')}</small></div><p style="font-size:13px"><b style="color:var(--y)">✦ Ajuste de cultura:</b> ${esc(d.ajuste)}</p></div><div>${d.meters.map(m=>`<div class="meter">${m[0]}<div class="t"><div style="width:${m[1]}%;background:${m[2]}"></div></div><b style="color:var(--txt)">${m[3]||m[1]+'%'}</b></div>`).join('')}<p class="src" style="margin-top:8px">${d.minera||''}</p><span class="tag">${esc(d.ticket)}</span></div></div>`).join('')}
  else el.innerHTML=A.ideas.map((d,i)=>`<div class="idea ${d.built?'pick':''}" data-i="${i}" style="animation-delay:${i*.12}s">${d.built?'<span class="badge">RECOMENDADA</span>':''}<span class="tag">${esc(d.formato||'')}</span><h4>${esc(d.titulo)}</h4><p>${d.desc}</p><div class="sc">${(d.score||[]).map(s=>`<span>${s[0]} <b>${s[1]}</b></span>`).join('')}</div></div>`).join('');
- el.querySelectorAll('[data-i]').forEach(c=>c.onclick=()=>{const i=+c.dataset.i;el.querySelectorAll('[data-i]').forEach(x=>x.classList.remove('pick'));c.classList.add('pick');pick=i;$('#pk').textContent=A.ideas[i].built?'':'Nesta rodada o agente montou a recomendada. Rode de novo para montar esta.'});
+ el.querySelectorAll('[data-i]').forEach(c=>c.onclick=()=>{const i=+c.dataset.i;el.querySelectorAll('[data-i]').forEach(x=>x.classList.remove('pick'));c.classList.add('pick');pick=i;$('#pk').textContent=(currentRun||A.ideas[i].built)?'':'Nesta rodada o agente montou a recomendada. Rode de novo para montar esta.'});
 }
 document.addEventListener('click',async e=>{if(e.target.id!=='mk')return;
- if(!A.ideas[pick].built){toast('Nesta rodada o agente montou a oferta recomendada.');pick=A.ideas.findIndex(x=>x.built);renderIdeas();return}
+ if(!currentRun&&!A.ideas[pick].built){toast('Nesta rodada o agente montou a oferta recomendada.');pick=A.ideas.findIndex(x=>x.built);renderIdeas();return}
  e.target.disabled=true;st(3,'ok');st(4,'on');$('#s4').classList.remove('hide');$('#s4').scrollIntoView({behavior:'smooth'});
+ if(currentRun&&pick!==currentRun.builtIdx){
+  try{
+   const br=await fetch('/api/build-offer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:A.id,job_id:currentRun.job_id,idea_index:pick,idea:A.ideas[pick],niche:currentRun.niche})});
+   if(br.ok){const bd=await br.json();applyLiveOffer(bd);currentRun.builtIdx=pick}
+  }catch(err){}
+ }
  const bl=$('#bl');bl.innerHTML=A.build.map((b,i)=>`<div class="bi" id="b${i}"><i></i>${esc(b)}</div>`).join('');
- for(let i=0;i<A.build.length;i++){const b=$('#b'+i);b.classList.add('run');await sleep(950);b.classList.remove('run');b.classList.add('ok');b.querySelector('i').textContent='✓'}
+ for(let i=0;i<A.build.length;i++){const b=$('#b'+i);b.classList.add('run');await sleep(750);b.classList.remove('run');b.classList.add('ok');b.querySelector('i').textContent='✓'}
  st(4,'ok');st(5,'ok');renderEnt();$('#s5').classList.remove('hide');$('#s5').scrollIntoView({behavior:'smooth'});
 });
-function renderEnt(){const E=A.entrega;
+function renderEnt(){const E=A.entrega;const pagHref=A.paginaUrl||'pagina/';const memHref=A.membrosUrl||'membros/';
  $('#ent').innerHTML=`<div class="card" style="margin-bottom:16px"><span class="tag g">OFERTA PRONTA</span><h2 style="font-size:26px;margin:8px 0 4px">${esc(E.nome)}</h2><p class="sub">${E.resumo}</p></div>
- <div class="deliv${E.quizNota?' d3':''}">${E.quizNota?`<a class="dv" href="quiz/" target="_blank"><span class="tag g">QUIZ INTERATIVO</span><h4>Abrir o quiz →</h4><p>${E.quizNota}</p></a>`:''}<a class="dv" href="pagina/" target="_blank"><span class="tag">PÁGINA DE VENDAS</span><h4>Abrir página modelada →</h4><p>${E.paginaNota}</p></a><a class="dv" href="membros/" target="_blank"><span class="tag b">ENTREGÁVEL COM LOGIN</span><h4>Abrir área de membros →</h4><p>${E.membrosNota}</p></a></div>
- ${(()=>{const B=(window.BUMPS||{})[A.id];return B?`<div class="lbl sec">Order bumps sugeridos pelo agente</div><div class="obg">${B.itens.map(b=>`<div class="ob"><img src="${b.img}" alt=""><div><span class="tag g">ORDER BUMP · ${esc(b.por)}</span><h4>${esc(b.t)}</h4><p>${esc(b.p)}</p><small>Capa: ${esc(b.capa)} · já incluso na área de membros</small></div></div>`).join('')}</div>`:''})()}
+ <div class="deliv${E.quizNota?' d3':''}">${E.quizNota?`<a class="dv" href="quiz/" target="_blank"><span class="tag g">QUIZ INTERATIVO</span><h4>Abrir o quiz →</h4><p>${E.quizNota}</p></a>`:''}<a class="dv" href="${pagHref}" target="_blank"><span class="tag">PÁGINA DE VENDAS</span><h4>Abrir página modelada →</h4><p>${E.paginaNota}</p></a><a class="dv" href="${memHref}" target="_blank"><span class="tag b">ENTREGÁVEL COM LOGIN</span><h4>Abrir área de membros →</h4><p>${E.membrosNota}</p></a></div>
+ ${(()=>{const B=(window.BUMPS||{})[A.id];return B&&B.itens&&B.itens.length?`<div class="lbl sec">Order bumps sugeridos pelo agente</div><div class="obg">${B.itens.map(b=>`<div class="ob"><img src="${b.img}" alt=""><div><span class="tag g">ORDER BUMP · ${esc(b.por)}</span><h4>${esc(b.t)}</h4><p>${esc(b.p)}</p><small>Capa: ${esc(b.capa)} · já incluso na área de membros</small></div></div>`).join('')}</div>`:''})()}
+ ${A.upsell?`<div class="lbl sec">Upsell sugerido (próximo passo do funil)</div><div class="card" style="margin-bottom:16px"><span class="tag y">${esc(A.upsell.formato||'UPSELL')}</span><h4 style="font-size:19px;margin:8px 0 4px">${esc(A.upsell.titulo)}</h4><p class="sub" style="margin-bottom:10px">${esc(A.upsell.sub||'')}</p><div style="display:flex;flex-wrap:wrap;gap:8px">${(A.upsell.beneficios||[]).map(x=>`<span class="tag">✓ ${esc(x)}</span>`).join('')}</div></div>`:''}
  <div class="lbl sec">Banner do checkout</div><div class="banner"><img src="${E.banner}" alt=""></div>
  <div class="lbl sec">5 criativos em vídeo</div><div class="grid5">${E.vids.map(v=>`<div class="media v"><video src="${v}" autoplay muted loop playsinline></video></div>`).join('')}</div>
  <div class="lbl sec">5 criativos em imagem</div><div class="grid5">${E.imgs.map(v=>`<div class="media"><img src="${v}" alt=""></div>`).join('')}</div>`}

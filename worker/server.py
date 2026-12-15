@@ -84,9 +84,10 @@ def _run_job(job_id, payload):
 
         _append_log(job_id, "> montando ideias de oferta e entregável…", "", 300)
         bundle = offer_bundle.generate_bundle(agent, partial, niche=niche, country=country_code)
-        offer_bundle.write_run_output(agent, job_id, bundle)
+        urls = offer_bundle.write_run_output(agent, job_id, bundle)
 
         patch = {
+            "run_id": job_id,
             "mode": bundle["mode"],
             "resultsTitle": bundle["AGENT"]["resultsTitle"],
             "results": bundle["AGENT"]["results"],
@@ -94,6 +95,11 @@ def _run_job(job_id, payload):
             "log": partial.get("log", []),
             "kpis": bundle["AGENT"]["kpis"],
             "entrega": bundle["AGENT"].get("entrega"),
+            "bumps": bundle.get("BUMPS"),
+            "upsell": bundle.get("UPSELL"),
+            "paginaUrl": urls["paginaUrl"],
+            "membrosUrl": urls["membrosUrl"],
+            "bannerUrl": urls["bannerUrl"],
             "ideas": partial.get("ideas") or bundle["AGENT"].get("ideas"),
             "ideasTitle": partial.get("ideasTitle") or bundle["AGENT"].get("ideasTitle"),
             "ideasLayout": partial.get("ideasLayout") or bundle["AGENT"].get("ideasLayout"),
@@ -102,6 +108,10 @@ def _run_job(job_id, payload):
         with JOBS_LOCK:
             JOBS[job_id]["status"] = "done"
             JOBS[job_id]["logs"] = partial.get("log", []) or JOBS[job_id]["logs"]
+            JOBS[job_id]["partial"] = partial
+            JOBS[job_id]["niche"] = niche
+            JOBS[job_id]["country"] = country_code
+            JOBS[job_id]["agent"] = agent
             JOBS[job_id]["data"] = patch
 
     except (sc_amazon.Blocked, sc_youtube.Blocked, sc_reclama.Blocked, sc_etsy.Blocked, sc_meta.Blocked) as e:
@@ -195,6 +205,31 @@ class Handler(SimpleHTTPRequestHandler):
             t = threading.Thread(target=_run_job, args=(job_id, payload), daemon=True)
             t.start()
             return self._send_json({"job_id": job_id})
+
+        if parsed == "/api/build-offer":
+            payload = self._read_json(length)
+            job_id = payload.get("job_id")
+            idea_idx = int(payload.get("idea_index", 0) or 0)
+            custom_idea = payload.get("idea")
+            with JOBS_LOCK:
+                job = JOBS.get(job_id) or {}
+            agent = payload.get("agent") or job.get("agent") or "amazon"
+            niche = payload.get("niche") or job.get("niche") or ""
+            country = payload.get("country") or job.get("country") or "us"
+            partial = job.get("partial") or {}
+            run_sub_id = f"{job_id or uuid.uuid4().hex[:8]}_i{idea_idx}"
+            bundle = offer_bundle.generate_bundle(agent, partial, niche=niche, country=country, idea_index=idea_idx, custom_idea=custom_idea)
+            urls = offer_bundle.write_run_output(agent, run_sub_id, bundle)
+            return self._send_json({
+                "ok": True,
+                "mode": bundle["mode"],
+                "entrega": bundle["AGENT"]["entrega"],
+                "bumps": bundle["BUMPS"],
+                "upsell": bundle["UPSELL"],
+                "paginaUrl": urls["paginaUrl"],
+                "membrosUrl": urls["membrosUrl"],
+                "bannerUrl": urls["bannerUrl"],
+            })
 
         if parsed == "/api/angulos/generate":
             payload = self._read_json(length)
