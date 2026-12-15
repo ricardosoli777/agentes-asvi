@@ -198,8 +198,8 @@ document.addEventListener('click',async e=>{if(e.target.id!=='mk')return;
     <h3 style="margin:8px 0 4px;font-size:19px">${esc(bd.entrega.nome)}</h3>
     <p class="sub" style="font-size:13px;margin:0 0 10px">${esc(bd.entrega.resumo)}</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-     <a class="btn ghost" href="${bd.paginaUrl}" target="_blank" style="padding:8px 14px;font-size:12px">👁️ Prévia da Página de Vendas</a>
-     <a class="btn ghost" href="${bd.checkoutUrl}" target="_blank" style="padding:8px 14px;font-size:12px">🛒 Prévia do Checkout</a>
+     <a class="btn ghost" href="${toApiUrl(bd.paginaUrl)}" target="_blank" style="padding:8px 14px;font-size:12px">👁️ Prévia da Página de Vendas</a>
+     <a class="btn ghost" href="${toApiUrl(bd.checkoutUrl)}" target="_blank" style="padding:8px 14px;font-size:12px">🛒 Prévia do Checkout</a>
     </div>
    </div>
    <div style="margin-bottom:14px">
