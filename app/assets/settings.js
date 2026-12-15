@@ -99,6 +99,10 @@
             <label>MINIMAX_GROUP_ID (opcional) <small id="st-mmgrp"></small></label>
             <input id="cfg-mmgrp" type="text" placeholder="GroupId">
           </div>
+          <div class="cfg-f full">
+            <label>ETSY_API_KEY (Etsy Open API v3 · busca oficial sem bloqueio) <small id="st-etsy"></small></label>
+            <input id="cfg-etsy" type="password" placeholder="Keystring (ou keystring:shared_secret)" autocomplete="off">
+          </div>
         </div>
         <div class="cfg-msg" id="cfg-msg"></div>
         <div class="cfg-act">
@@ -150,6 +154,7 @@
       setStatus('st-gemini', c.secrets.GEMINI_API_KEY);
       setStatus('st-minimax', c.secrets.MINIMAX_API_KEY);
       setStatus('st-mmgrp', c.secrets.MINIMAX_GROUP_ID);
+      setStatus('st-etsy', c.secrets.ETSY_API_KEY);
       msg.textContent = '';
     } catch (e) {
       document.getElementById('cfg-clis').innerHTML = '<span class="cfg-tag">Modo estático (Vercel) — abra via python worker/server.py para salvar chaves</span>';
@@ -171,6 +176,7 @@
       GEMINI_API_KEY: document.getElementById('cfg-gemini').value,
       MINIMAX_API_KEY: document.getElementById('cfg-minimax').value,
       MINIMAX_GROUP_ID: document.getElementById('cfg-mmgrp').value,
+      ETSY_API_KEY: document.getElementById('cfg-etsy').value,
     };
     try {
       const r = await fetch('/api/config', {
@@ -180,7 +186,7 @@
       });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const data = await r.json();
-      ['cfg-openai', 'cfg-gemini', 'cfg-minimax'].forEach(id => { document.getElementById(id).value = ''; });
+      ['cfg-openai', 'cfg-gemini', 'cfg-minimax', 'cfg-etsy'].forEach(id => { document.getElementById(id).value = ''; });
       msg.textContent = '✓ Salvo em .env! Motor ativo: ' + (AGENT_NAMES[data.config.active_agent] || data.config.active_agent);
       await refreshFoot();
       await openConfig();
@@ -196,8 +202,8 @@
     let html = `<b>Painel Web · Modo Demonstração</b><br>Conecte o worker local (<code>python worker/server.py</code>) para raspagem ao vivo, voz e vídeo.`;
     try {
       const c = new AbortController();
-      const t = setTimeout(() => c.abort(), 500);
-      const r = await fetch('/api/health', { signal: c.signal });
+      const t = setTimeout(() => c.abort(), 3000);
+      const r = await fetch('/api/health', { signal: c.signal, cache: 'no-store' });
       clearTimeout(t);
       if (r.ok) {
         const h = await r.json();

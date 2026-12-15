@@ -4,17 +4,16 @@ falling back to a deterministic PT-BR rule-based classifier."""
 import json, sys, os, re
 from datetime import datetime
 
-DESEJO_KWS = ["quero", "gostaria", "queria", "sonho", "conseguir", "funciona", "deu certo", "mudou", "melhorou", "dormindo", "tranquilo", "paz", "parou", "ajudou", "obrigado", "gratidão", "feliz"]
-DOR_KWS = ["destrói", "destroi", "destruiu", "morde", "late", "latindo", "chora", "chorando", "rasga", "xixi", "cocô", "sozinho", "ansiedade", "sofro", "socorro", "desespero", "não sei mais", "aguento", "estresse", "medo", "sofrendo", "problema", "difícil", "triste", "dói"]
-OBJ_KWS = ["tentei", "não funcionou", "nao funcionou", "mas", "porém", "porem", "caro", "tempo", "trabalho", "será", "sera", "adianta", "impossível", "impossivel", "difícil", "nao adianta", "não adianta", "adestrador", "remédio", "remedio", "medo de"]
+DESEJO_KWS = ["quero", "gostaria", "queria", "sonho", "conseguir", "consegui", "funciona", "funcionou", "deu certo", "mudou", "melhorou", "perdi", "emagreci", "resultado", "ajudou", "recomendo", "obrigado", "gratidão", "feliz", "tranquilo", "paz"]
+DOR_KWS = ["destrói", "destroi", "late", "chora", "sozinho", "ansiedade", "sofro", "socorro", "desespero", "não sei mais", "aguento", "estresse", "medo", "sofrendo", "problema", "difícil", "triste", "dói", "doi", "peso", "efeito", "colateral", "enjoo", "fraco", "cansaço", "cansado", "dívida", "divida", "caro", "engordei", "estagnado"]
+OBJ_KWS = ["tentei", "não funcionou", "nao funcionou", "mas ", "porém", "porem", "caro", "preço", "valor", "tempo", "será", "sera", "adianta", "impossível", "impossivel", "nao adianta", "não adianta", "remédio", "remedio", "medo de", "dúvida", "duvida", "precisa de receita", "médico"]
 
 def classify_quotes_rules(comments):
-    desejos, dores, objecoes = [], [], []
+    desejos, dores, objecoes, extras = [], [], [], []
     for c in comments:
         t = c["text"].strip()
         tl = t.lower()
-        # Skip spam/links/tiny comments
-        if "http" in tl or len(t) < 25 or len(t) > 260:
+        if "http" in tl or len(t) < 22 or len(t) > 260:
             continue
         score_d = sum(1 for k in DESEJO_KWS if k in tl)
         score_p = sum(1 for k in DOR_KWS if k in tl)
@@ -26,17 +25,27 @@ def classify_quotes_rules(comments):
             "likes": c.get("likes", 0),
         }
         if score_o >= score_p and score_o >= score_d and score_o > 0:
-            item["read"] = "Objeção ou tentativa anterior que travou o resultado."
+            item["read"] = "Objeção ou dúvida frequente antes de agir."
             objecoes.append(item)
         elif score_p >= score_d and score_p > 0:
-            item["read"] = "Dor real relatada no dia a dia."
+            item["read"] = "Dor real relatada nos comentários."
             dores.append(item)
         elif score_d > 0:
-            item["read"] = "Desejo ou prova de que a transformação é possível."
+            item["read"] = "Desejo ou resultado que o público busca."
             desejos.append(item)
+        else:
+            item["read"] = "Comentário real de engajamento no tema."
+            extras.append(item)
 
-    for lst in (desejos, dores, objecoes):
+    for lst in (desejos, dores, objecoes, extras):
         lst.sort(key=lambda x: x["likes"], reverse=True)
+    # Fill any empty pillar with remaining top-liked real comments so no pillar renders empty
+    used = {x["t"] for lst in (desejos[:3], dores[:3], objecoes[:3]) for x in lst}
+    pool = [x for x in extras if x["t"] not in used]
+    for lst in (desejos, dores, objecoes):
+        while len(lst) < 2 and pool:
+            lst.append(pool.pop(0))
+
     return {
         "desejos": [{"t": x["t"], "a": x["a"], "read": x["read"]} for x in desejos[:3]],
         "dores": [{"t": x["t"], "a": x["a"], "read": x["read"]} for x in dores[:3]],

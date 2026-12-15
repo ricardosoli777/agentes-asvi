@@ -42,7 +42,7 @@ ${A.refLabel&&!A.refFlags?`<div class="lbl" style="margin-top:20px">${A.refLabel
   const tick=t=>{const dt=t-last;last=t;const max=Math.max(0,w.document.documentElement.scrollHeight-w.innerHeight);
    if(pause>0){pause-=dt}else if(!hold){y+=dir*(dir>0?0.09:1.2)*dt;if(y>=max){y=max;dir=-1;pause=1800}if(y<=0){y=0;dir=1;pause=1500}w.scrollTo(0,y)}
    requestAnimationFrame(tick)};requestAnimationFrame(tick)}})();
-document.querySelectorAll('.flag').forEach(b=>b.onclick=()=>{document.querySelectorAll('.flag').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#ref').value=b.dataset.v;const nl=$('#nlbl');if(nl)nl.textContent=A.nichoLabel+' ('+b.dataset.p+')';});
+document.querySelectorAll('.flag').forEach(b=>b.onclick=()=>{document.querySelectorAll('.flag').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#ref').value=b.dataset.v;const nl=$('#nlbl');if(nl)nl.textContent=A.nichoLabel+' ('+b.dataset.p+')';const dom=b.dataset.v.split('·')[0].trim();const ks=$('.hero .kick small');if(ks)ks.textContent='fonte: '+dom;const bu=$('.bw .url');if(bu)bu.textContent=dom;});
 let nicho=0; document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');nicho=+c.dataset.i;const cu=$('#custom');if(cu)cu.value='';});
 const norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const cu=$('#custom'); if(cu){const sg=$('#sug');
@@ -59,18 +59,23 @@ const st=(i,c)=>{const e=$('#st'+i); e.className='st '+c};
 st(0,'on');
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 function count(el,to,suf){const n=parseFloat(String(to).replace(/\./g,'').replace(',','.'));if(isNaN(n)){el.textContent=to;return}let t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*p).toLocaleString('pt-BR')+(suf||'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const isLocalHost=/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
 async function checkLocalWorker(){
- try{const c=new AbortController();const t=setTimeout(()=>c.abort(),400);const r=await fetch('/api/health',{signal:c.signal});clearTimeout(t);if(r.ok)return await r.json()}catch(e){}
+ try{const c=new AbortController();const t=setTimeout(()=>c.abort(),3000);const r=await fetch('/api/health',{signal:c.signal,cache:'no-store'});clearTimeout(t);if(r.ok)return await r.json()}catch(e){}
  return null
 }
+checkLocalWorker().then(w=>{const p=$('.hero .pill');if(p&&w)p.innerHTML='<i></i>Ao vivo · Worker Local'});
 let currentRun=null;
 function applyLiveOffer(D){
  if(!D)return;
  if(D.entrega)A.entrega=Object.assign({},A.entrega,D.entrega);
+ if(D.imgs)A.entrega.imgs=D.imgs;
+ if(D.vids)A.entrega.vids=D.vids;
  if(D.bumps){window.BUMPS=window.BUMPS||{};window.BUMPS[A.id]=D.bumps}
- if(D.upsell)A.upsell=D.upsell;
+ if('upsell' in D)A.upsell=D.upsell;
  if(D.paginaUrl){A.paginaUrl=D.paginaUrl;const fr=$('.pv iframe');if(fr)fr.src=D.paginaUrl;const ph=$('.pv .ph');if(ph)ph.onclick=()=>window.open(D.paginaUrl,'_blank')}
  if(D.membrosUrl)A.membrosUrl=D.membrosUrl;
+ if(D.checkoutUrl)A.checkoutUrl=D.checkoutUrl;
  if(D.bannerUrl)A.entrega.banner=D.bannerUrl;
 }
 async function runStaticDemo(){
@@ -142,6 +147,12 @@ $('#go').onclick=async()=>{
    return;
   }
  }
+ if(!worker&&isLocalHost){
+  toast('Worker local offline! Inicie "python worker/server.py" na porta 8765.');
+  st(1,'on');$('#s1').classList.remove('hide');
+  con.innerHTML='<div class="l y">✗ Worker local (localhost:8765/api/health) não respondeu. Rode: python worker/server.py</div>';
+  return;
+ }
  if(nicho===-1){const v=norm($('#custom').value.trim());if(!T.ok.some(w=>v.includes(norm(w)))){toast('Nesta demonstração o agente rodou em: '+A.nichos[0]);$('#custom').value='';document.querySelectorAll('.chip')[0].click();await sleep(900)}}
  else if(nicho!==0&&!A.allNiches){toast('Nesta demonstração o agente rodou em: '+A.nichos[0]);document.querySelectorAll('.chip')[0].click();await sleep(700)}
  await runStaticDemo();
@@ -161,20 +172,75 @@ function renderIdeas(){
 }
 document.addEventListener('click',async e=>{if(e.target.id!=='mk')return;
  if(!currentRun&&!A.ideas[pick].built){toast('Nesta rodada o agente montou a oferta recomendada.');pick=A.ideas.findIndex(x=>x.built);renderIdeas();return}
- e.target.disabled=true;st(3,'ok');st(4,'on');$('#s4').classList.remove('hide');$('#s4').scrollIntoView({behavior:'smooth'});
- if(currentRun&&pick!==currentRun.builtIdx){
-  try{
-   const br=await fetch('/api/build-offer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:A.id,job_id:currentRun.job_id,idea_index:pick,idea:A.ideas[pick],niche:currentRun.niche})});
-   if(br.ok){const bd=await br.json();applyLiveOffer(bd);currentRun.builtIdx=pick}
-  }catch(err){}
+ const s4=$('#s4'),bl=$('#bl');
+ st(3,'ok');st(4,'on');s4.classList.remove('hide');s4.scrollIntoView({behavior:'smooth'});
+ if(!currentRun){
+  e.target.disabled=true;
+  bl.innerHTML=A.build.map((b,i)=>`<div class="bi" id="b${i}"><i></i>${esc(b)}</div>`).join('');
+  for(let i=0;i<A.build.length;i++){const b=$('#b'+i);b.classList.add('run');await sleep(750);b.classList.remove('run');b.classList.add('ok');b.querySelector('i').textContent='✓'}
+  st(4,'ok');st(5,'ok');renderEnt();$('#s5').classList.remove('hide');$('#s5').scrollIntoView({behavior:'smooth'});
+  return;
  }
- const bl=$('#bl');bl.innerHTML=A.build.map((b,i)=>`<div class="bi" id="b${i}"><i></i>${esc(b)}</div>`).join('');
- for(let i=0;i<A.build.length;i++){const b=$('#b'+i);b.classList.add('run');await sleep(750);b.classList.remove('run');b.classList.add('ok');b.querySelector('i').textContent='✓'}
- st(4,'ok');st(5,'ok');renderEnt();$('#s5').classList.remove('hide');$('#s5').scrollIntoView({behavior:'smooth'});
+ bl.innerHTML=`<div class="bi run"><i></i>Preparando proposta de funil (Order Bumps, Upsell e Checkout) para sua aprovação…</div>`;
+ try{
+  const br=await fetch('/api/build-offer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:A.id,job_id:currentRun.job_id,idea_index:pick,idea:A.ideas[pick],niche:currentRun.niche})});
+  const bd=await br.json();
+  applyLiveOffer(bd);currentRun.builtIdx=pick;currentRun.run_sub_id=bd.run_sub_id;
+  const bumpsList=(bd.bumps&&bd.bumps.itens)||[];
+  const ups=bd.upsell;
+  const models=bd.checkout_models||[{id:'1step',name:'Checkout 1-Step (Pix/Cartão + Bumps)'},{id:'2step',name:'Checkout 2-Step + Upsell 1-Click'}];
+  $('#s4 .lbl').textContent='4. Revise e aprove o funil antes de gerar os criativos';
+  bl.innerHTML=`
+   <div style="background:#0d1017;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px">
+    <span class="tag g">OFERTA SELECIONADA</span>
+    <h3 style="margin:8px 0 4px;font-size:19px">${esc(bd.entrega.nome)}</h3>
+    <p class="sub" style="font-size:13px;margin:0 0 10px">${esc(bd.entrega.resumo)}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+     <a class="btn ghost" href="${bd.paginaUrl}" target="_blank" style="padding:8px 14px;font-size:12px">👁️ Prévia da Página de Vendas</a>
+     <a class="btn ghost" href="${bd.checkoutUrl}" target="_blank" style="padding:8px 14px;font-size:12px">🛒 Prévia do Checkout</a>
+    </div>
+   </div>
+   <div style="margin-bottom:14px">
+    <div style="font:700 12px Poppins,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px">Order Bumps sugeridos (marque os que aprova)</div>
+    ${bumpsList.map((b,idx)=>`<label style="display:flex;gap:10px;align-items:flex-start;background:#12151c;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px;cursor:pointer">
+     <input type="checkbox" class="ap-bump" data-i="${idx}" checked style="margin-top:4px;accent-color:#22c55e;width:16px;height:16px">
+     <div><b>${esc(b.t)} <span class="tag g" style="margin-left:6px">${esc(b.por)}</span></b><div style="font-size:12px;color:var(--mut);margin-top:2px">${esc(b.p)}</div></div>
+    </label>`).join('')}
+   </div>
+   ${ups?`<div style="margin-bottom:14px">
+    <div style="font:700 12px Poppins,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px">Upsell sugerido</div>
+    <label style="display:flex;gap:10px;align-items:flex-start;background:#12151c;border:1px solid var(--line);border-radius:12px;padding:11px 13px;cursor:pointer">
+     <input type="checkbox" id="ap-upsell" checked style="margin-top:4px;accent-color:#22c55e;width:16px;height:16px">
+     <div><b>${esc(ups.titulo)} <span class="tag y" style="margin-left:6px">${esc(ups.por)}</span></b><div style="font-size:12px;color:var(--mut);margin-top:2px">${esc(ups.sub||'')}</div></div>
+    </label>
+   </div>`:''}
+   <div style="margin-bottom:16px">
+    <div style="font:700 12px Poppins,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px">Modelo de Checkout</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+     ${models.map((m,i)=>`<label style="display:flex;gap:8px;align-items:center;background:#12151c;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:13px">
+      <input type="radio" name="chk-model" value="${m.id}" ${i===0?'checked':''} style="accent-color:#22c55e"><span>${esc(m.name)}</span>
+     </label>`).join('')}
+    </div>
+   </div>
+   <button type="button" class="btn" id="approve-gen">✅ Aprovar funil e gerar criativos</button>
+  `;
+  $('#approve-gen').onclick=async()=>{
+   const btn=$('#approve-gen');btn.disabled=true;btn.textContent='⏳ Gerando 5 criativos em imagem + 5 vídeos 9:16…';
+   const approvedBumps=bumpsList.filter((_,idx)=>bl.querySelector(`.ap-bump[data-i="${idx}"]`)?.checked);
+   const useUpsell=bl.querySelector('#ap-upsell')?.checked?ups:null;
+   const chkModel=bl.querySelector('input[name="chk-model"]:checked')?.value||'1step';
+   try{
+    const gr=await fetch('/api/generate-creatives',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:A.id,run_sub_id:currentRun.run_sub_id,approved_bumps:approvedBumps,approved_upsell:useUpsell,checkout_model:chkModel})});
+    const gd=await gr.json();
+    applyLiveOffer(gd);
+    st(4,'ok');st(5,'ok');renderEnt();$('#s5').classList.remove('hide');$('#s5').scrollIntoView({behavior:'smooth'});
+   }catch(err){toast('Erro ao gerar criativos: '+err.message);btn.disabled=false;btn.textContent='✅ Aprovar funil e gerar criativos'}
+  };
+ }catch(err){bl.innerHTML=`<div class="l y">✗ Erro ao montar proposta: ${esc(err.message)}</div>`}
 });
-function renderEnt(){const E=A.entrega;const pagHref=A.paginaUrl||'pagina/';const memHref=A.membrosUrl||'membros/';
+function renderEnt(){const E=A.entrega;const pagHref=A.paginaUrl||'pagina/';const memHref=A.membrosUrl||'membros/';const chkHref=A.checkoutUrl;
  $('#ent').innerHTML=`<div class="card" style="margin-bottom:16px"><span class="tag g">OFERTA PRONTA</span><h2 style="font-size:26px;margin:8px 0 4px">${esc(E.nome)}</h2><p class="sub">${E.resumo}</p></div>
- <div class="deliv${E.quizNota?' d3':''}">${E.quizNota?`<a class="dv" href="quiz/" target="_blank"><span class="tag g">QUIZ INTERATIVO</span><h4>Abrir o quiz →</h4><p>${E.quizNota}</p></a>`:''}<a class="dv" href="${pagHref}" target="_blank"><span class="tag">PÁGINA DE VENDAS</span><h4>Abrir página modelada →</h4><p>${E.paginaNota}</p></a><a class="dv" href="${memHref}" target="_blank"><span class="tag b">ENTREGÁVEL COM LOGIN</span><h4>Abrir área de membros →</h4><p>${E.membrosNota}</p></a></div>
+ <div class="deliv${(E.quizNota||chkHref)?' d3':''}">${E.quizNota?`<a class="dv" href="quiz/" target="_blank"><span class="tag g">QUIZ INTERATIVO</span><h4>Abrir o quiz →</h4><p>${E.quizNota}</p></a>`:''}<a class="dv" href="${pagHref}" target="_blank"><span class="tag">PÁGINA DE VENDAS</span><h4>Abrir página modelada →</h4><p>${E.paginaNota}</p></a>${chkHref?`<a class="dv" href="${chkHref}" target="_blank"><span class="tag y">MODELO DE CHECKOUT</span><h4>Abrir checkout com bumps →</h4><p>Pix/Cartão + Order Bumps interativos + Upsell 1-Click.</p></a>`:''}<a class="dv" href="${memHref}" target="_blank"><span class="tag b">ENTREGÁVEL COM LOGIN</span><h4>Abrir área de membros →</h4><p>${E.membrosNota}</p></a></div>
  ${(()=>{const B=(window.BUMPS||{})[A.id];return B&&B.itens&&B.itens.length?`<div class="lbl sec">Order bumps sugeridos pelo agente</div><div class="obg">${B.itens.map(b=>`<div class="ob"><img src="${b.img}" alt=""><div><span class="tag g">ORDER BUMP · ${esc(b.por)}</span><h4>${esc(b.t)}</h4><p>${esc(b.p)}</p><small>Capa: ${esc(b.capa)} · já incluso na área de membros</small></div></div>`).join('')}</div>`:''})()}
  ${A.upsell?`<div class="lbl sec">Upsell sugerido (próximo passo do funil)</div><div class="card" style="margin-bottom:16px"><span class="tag y">${esc(A.upsell.formato||'UPSELL')}</span><h4 style="font-size:19px;margin:8px 0 4px">${esc(A.upsell.titulo)}</h4><p class="sub" style="margin-bottom:10px">${esc(A.upsell.sub||'')}</p><div style="display:flex;flex-wrap:wrap;gap:8px">${(A.upsell.beneficios||[]).map(x=>`<span class="tag">✓ ${esc(x)}</span>`).join('')}</div></div>`:''}
  <div class="lbl sec">Banner do checkout</div><div class="banner"><img src="${E.banner}" alt=""></div>

@@ -22,12 +22,20 @@ def is_blocked(page):
     except Exception:
         body = ""
     return any(s in title or s in body for s in [
-        "just a moment", "attention required", "cloudflare", "verify you are human",
+        "just a moment", "um momento", "attention required", "cloudflare", "verify you are human",
         "checking your browser", "access denied", "não sou um robô", "pardon our interruption",
-        "verificação de segurança", "proteção contra bots", "não é um bot"
+        "verificação de segurança", "proteção contra bots", "não é um bot", "ray id:"
     ])
 
-def scrape(segment="Cursos de Idiomas", top=5, headless=True, out=None):
+def scrape(segment="Cursos de Idiomas", top=5, headless=True, out=None, assisted=False, wait_seconds=90, log_cb=None):
+    def _log(msg, cls=""):
+        if log_cb:
+            log_cb(msg, cls)
+
+    if assisted:
+        headless = False
+        _log("🪟 Abrindo janela visível do Reclame Aqui (modo assistido)…")
+
     url = SEGMENT_URLS.get(segment)
     if not url:
         q = urllib.parse.quote_plus(segment)
@@ -43,16 +51,47 @@ def scrape(segment="Cursos de Idiomas", top=5, headless=True, out=None):
         )
         page = ctx.new_page()
         page.goto(url, wait_until="domcontentloaded", timeout=60000)
-        time.sleep(3)
+        time.sleep(2.5)
         if is_blocked(page):
-            os.makedirs("raw", exist_ok=True)
-            page.screenshot(path="raw/reclameaqui_blocked.png")
-            b.close()
-            raise Blocked("Reclame Aqui returned Cloudflare / bot verification; stopping (no bypass).")
+            if assisted:
+                _log("⚠ Cloudflare detectado na janela do Chromium — marque a caixa 'Confirmar que é humano' na janela aberta (aguardando até 90s)…", "y")
+                deadline = time.time() + wait_seconds
+                while time.time() < deadline:
+                    time.sleep(2)
+                    try:
+                        if not is_blocked(page):
+                            break
+                    except Exception:
+                        raise Blocked("Janela do Reclame Aqui foi fechada antes da conclusão da verificação Cloudflare.")
+                try:
+                    still_blocked = is_blocked(page)
+                except Exception:
+                    raise Blocked("Janela do Reclame Aqui foi fechada antes da conclusão da verificação Cloudflare.")
+                if still_blocked:
+                    raw_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "raw")
+                    os.makedirs(raw_dir, exist_ok=True)
+                    page.screenshot(path=os.path.join(raw_dir, "reclameaqui_blocked.png"))
+                    b.close()
+                    raise Blocked(f"Tempo esgotado ({wait_seconds}s) aguardando a verificação Cloudflare na janela do Reclame Aqui.")
+                _log("✓ Verificação humana concluída! Coletando empresas e reclamações…", "ok")
+                time.sleep(2.5)
+            else:
+                raw_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "raw")
+                os.makedirs(raw_dir, exist_ok=True)
+                page.screenshot(path=os.path.join(raw_dir, "reclameaqui_blocked.png"))
+                b.close()
+                raise Blocked("Reclame Aqui exibiu verificação Cloudflare; parando (sem burlar).")
 
         for _ in range(3):
             page.mouse.wheel(0, 1200)
             time.sleep(0.8)
+
+        if is_blocked(page):
+            raw_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "raw")
+            os.makedirs(raw_dir, exist_ok=True)
+            page.screenshot(path=os.path.join(raw_dir, "reclameaqui_blocked.png"))
+            b.close()
+            raise Blocked("Reclame Aqui exibiu verificação Cloudflare; parando (sem burlar).")
 
         # Try extracting company cards from segment ranking or search results
         cards = page.query_selector_all("a[href*='/empresa/'], div[data-testid*='company'], li[class*='rank']")
@@ -102,6 +141,9 @@ def scrape(segment="Cursos de Idiomas", top=5, headless=True, out=None):
                 it["recent_complaints"] = []
 
         b.close()
+
+    if not result["items"]:
+        raise Blocked("Reclame Aqui não retornou empresas para este segmento (bloqueio Cloudflare ou página vazia).")
 
     if out:
         os.makedirs(os.path.dirname(out) or ".", exist_ok=True)

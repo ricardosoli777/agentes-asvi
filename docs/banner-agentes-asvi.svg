@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0d12"/>
+      <stop offset="100%" stop-color="#141926"/>
+    </linearGradient>
+    <radialGradient id="glowY" cx="18%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#ffd21f" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffd21f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowG" cx="85%" cy="80%" r="55%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="420" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="420" rx="24" fill="url(#grid)"/>
+  <rect width="1280" height="420" rx="24" fill="url(#glowY)"/>
+  <rect width="1280" height="420" rx="24" fill="url(#glowG)"/>
+  <rect x="20" y="20" width="1240" height="380" rx="18" fill="none" stroke="#242a36" stroke-width="1.5"/>
+
+  <rect x="72" y="72" width="68" height="68" rx="16" fill="#ffd21f"/>
+  <text x="106" y="121" text-anchor="middle" fill="#0b0d12" font-family="Poppins,Arial,sans-serif" font-size="42" font-weight="900">A</text>
+  <text x="160" y="99" fill="#8b93a5" font-family="JetBrains Mono,monospace" font-size="14" font-weight="600" letter-spacing="2.5">SUÍTE COMPLETA DE MINERAÇÃO &amp; FUNIS</text>
+  <text x="158" y="136" fill="#eef1f6" font-family="Poppins,Arial,sans-serif" font-size="42" font-weight="900">Agentes <tspan fill="#ffd21f">Asvi</tspan></text>
+
+  <text x="72" y="198" fill="#cbd5e1" font-family="Poppins,Arial,sans-serif" font-size="22" font-weight="500">
+    Minere mercados ao vivo com Playwright, valide a oferta e gere página de vendas,
+  </text>
+  <text x="72" y="230" fill="#cbd5e1" font-family="Poppins,Arial,sans-serif" font-size="22" font-weight="500">
+    checkout com Order Bumps &amp; Upsell, área de membros e criativos em 9:16.
+  </text>
+
+  <g font-family="JetBrains Mono,monospace" font-size="13" font-weight="600">
+    <rect x="72" y="272" width="138" height="34" rx="99" fill="#ff9f1c22" stroke="#ff9f1c66"/><text x="141" y="294" text-anchor="middle" fill="#ff9f1c">📚 Amazon</text>
+    <rect x="222" y="272" width="146" height="34" rx="99" fill="#ff4d5e22" stroke="#ff4d5e66"/><text x="295" y="294" text-anchor="middle" fill="#ff4d5e">💬 YouTube</text>
+    <rect x="380" y="272" width="174" height="34" rx="99" fill="#2ed57322" stroke="#2ed57366"/><text x="467" y="294" text-anchor="middle" fill="#2ed573">📣 Reclame Aqui</text>
+    <rect x="566" y="272" width="128" height="34" rx="99" fill="#ff5fa222" stroke="#ff5fa266"/><text x="630" y="294" text-anchor="middle" fill="#ff5fa2">🧪 Nutra</text>
+    <rect x="706" y="272" width="126" height="34" rx="99" fill="#ff7a4522" stroke="#ff7a4566"/><text x="769" y="294" text-anchor="middle" fill="#ff7a45">🧾 Etsy</text>
+    <rect x="844" y="272" width="126" height="34" rx="99" fill="#4c8dff22" stroke="#4c8dff66"/><text x="907" y="294" text-anchor="middle" fill="#4c8dff">📱 Apps</text>
+    <rect x="982" y="272" width="118" height="34" rx="99" fill="#22d3ee22" stroke="#22d3ee66"/><text x="1041" y="294" text-anchor="middle" fill="#22d3ee">📄 PDF</text>
+    <rect x="1112" y="272" width="112" height="34" rx="99" fill="#ffd21f22" stroke="#ffd21f66"/><text x="1168" y="294" text-anchor="middle" fill="#ffd21f">🧬 Modela</text>
+  </g>
+
+  <g font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="700">
+    <rect x="72" y="330" width="196" height="34" rx="10" fill="#22c55e"/><text x="170" y="352" text-anchor="middle" fill="#06210f">⚡ Playwright Ao Vivo</text>
+    <rect x="282" y="330" width="214" height="34" rx="10" fill="#161a23" stroke="#2b3240"/><text x="389" y="352" text-anchor="middle" fill="#eef1f6">🎙️ Gemini 3.8 Flash TTS</text>
+    <rect x="510" y="330" width="230" height="34" rx="10" fill="#161a23" stroke="#2b3240"/><text x="625" y="352" text-anchor="middle" fill="#eef1f6">🎬 Fábrica de Criativos</text>
+    <rect x="754" y="330" width="210" height="34" rx="10" fill="#161a23" stroke="#2b3240"/><text x="859" y="352" text-anchor="middle" fill="#eef1f6">🧠 OpenAI + Multi-CLI</text>
+  </g>
+</svg>

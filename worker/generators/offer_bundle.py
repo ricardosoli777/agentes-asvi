@@ -42,31 +42,52 @@ def resolve_lang(agent_id, country):
         return "es"
     return "en"
 
-def _dynamic_amazon_ideas(niche, country, items):
-    cur, p_basic, p_mid, p_old_b, p_old_c, _, _, _, lang = CURRENCIES.get(country, CURRENCIES["us"])
-    clean_niche = (niche or "Autoajuda").split("(")[0].strip()
-    top_title = (items[0]["h"].split("—")[0].strip()[:42]) if items else clean_niche
+DEFAULT_NICHES = {
+    "amazon": "Self-Help (Autoajuda)",
+    "dores": "Cachorro (comportamento)",
+    "reclama": "Cursos de Idiomas",
+    "etsy": "Budget planner (planilha de orçamento)",
+    "app": "Saúde e bem-estar",
+    "nutra": "Rejuvenescimento",
+}
+
+def _currency_tuple(lang, country):
+    key = "br" if lang == "pt-BR" else ("es" if lang == "es" and country not in ("es", "mx") else country)
+    return CURRENCIES.get(key, CURRENCIES["us"])
+
+def _dynamic_ideas(agent_id, niche, country, items):
+    lang = resolve_lang(agent_id, country)
+    cur, p_basic, p_mid, p_old_b, p_old_c, _, _, _, _ = _currency_tuple(lang, country)
+    clean_niche = (niche or "Oferta").split("(")[0].strip()
+    top_title = ""
+    if items:
+        first = items[0]
+        top_title = (first.get("h") or first.get("titulo") or "").split("—")[0].split("·")[0].strip()[:42]
+    top_title = top_title or clean_niche
     if lang == "pt-BR":
         ideas = [
-            {"titulo": f"Desafio 7 Dias de {clean_niche}", "formato": f"Desafio 7 dias · {cur} {p_mid}",
-             "desc": f"Uma missão prática de 10 minutos por dia baseada nos livros campeões ({top_title}).",
+            {"titulo": f"Protocolo 7 Dias: {clean_niche}", "formato": f"Desafio com login · {cur} {p_mid}",
+             "desc": f"Passo a passo diário de 10 minutos criado em cima das dores e líderes reais de {clean_niche}.",
              "score": [["Demanda", "alta"], ["Concorrência", "média"]], "built": True},
-            {"titulo": f"Diário Guiado de {clean_niche} (30 dias)", "formato": f"Diário imprimível · {cur} {p_basic}",
-             "desc": f"30 exercícios práticos inspirados no top 5 da Amazon BR em {clean_niche}.",
+            {"titulo": f"Guia Prático + Checklists de {clean_niche}", "formato": f"Guia digital · {cur} {p_basic}",
+             "desc": f"Plano direto sem enrolação para destravar {clean_niche} ({top_title}).",
              "score": [["Demanda", "alta"], ["Concorrência", "baixa"]]},
-            {"titulo": f"Protocolo Prático: {top_title}", "formato": f"Guia + checklist · {cur} {p_mid}",
-             "desc": "Resumo acionável em 7 passos para aplicar o mecanismo vencedor hoje.",
+            {"titulo": f"Plano de 21 Dias em {clean_niche}", "formato": f"Mini-curso · {cur} 47,00",
+             "desc": f"Rotina guiada para manter consistência e resultado em {clean_niche}.",
              "score": [["Demanda", "média"], ["Concorrência", "baixa"]]},
-            {"titulo": f"52 Cartões de {clean_niche}", "formato": f"Cards digitais · {cur} {p_basic}",
-             "desc": f"Cartões diários para destravar resultados rápidos em {clean_niche}.",
-             "score": [["Demanda", "média"], ["Concorrência", "baixa"]]},
-            {"titulo": f"Áudios Guiados de {clean_niche}", "formato": f"Áudios curtos · {cur} 47,00",
-             "desc": f"10 áudios de 5 minutos narrados em português para aplicar no dia a dia.",
-             "score": [["Demanda", "média"], ["Concorrência", "média"]]},
         ]
+        if agent_id == "amazon":
+            ideas += [
+                {"titulo": f"52 Cartões de {clean_niche}", "formato": f"Cards digitais · {cur} {p_basic}",
+                 "desc": f"Cartões diários para aplicar {clean_niche} no celular.",
+                 "score": [["Demanda", "média"], ["Concorrência", "baixa"]]},
+                {"titulo": f"Áudios Guiados de {clean_niche}", "formato": f"Áudios curtos · {cur} 47,00",
+                 "desc": "10 áudios de 5 minutos narrados em português.",
+                 "score": [["Demanda", "média"], ["Concorrência", "média"]]},
+            ]
         entrega = {
-            "nome": f"Desafio 7 Dias de {clean_niche}",
-            "resumo": f"Desafio de 7 dias, {cur} {p_mid}, em português. Baseado nos livros mais buscados em {clean_niche} na Amazon (BR).",
+            "nome": f"Protocolo 7 Dias: {clean_niche}",
+            "resumo": f"Desafio de 7 dias, {cur} {p_mid}, em português — criado ao vivo para {clean_niche}.",
         }
     elif lang == "es":
         ideas = [
@@ -114,7 +135,7 @@ def _extract_price(formato, default_price):
 
 def _fallback_cohesive_content(agent_id, offer_title, offer_desc, offer_price, niche, country, scraped_items, sample):
     lang = resolve_lang(agent_id, country)
-    cur, p_basic, p_mid, p_old_b, p_old_c, p_b1, p_b2, p_up, _ = CURRENCIES.get(country, CURRENCIES["br" if lang == "pt-BR" else "us"])
+    cur, p_basic, p_mid, p_old_b, p_old_c, p_b1, p_b2, p_up, _ = _currency_tuple(lang, country)
     cor, btn_txt, bg, escuro, fundo_desk, icon = THEME_META.get(agent_id, THEME_META["amazon"])
     clean_niche = (niche or offer_title).split("(")[0].strip()
     top_refs = [it.get("h", "").split("—")[0].strip()[:45] for it in (scraped_items or [])[:3] if it.get("h")]
@@ -287,8 +308,10 @@ def _fallback_cohesive_content(agent_id, offer_title, offer_desc, offer_price, n
 def build_cohesive_offer(agent_id, idea, niche, country, scraped_items, sample):
     offer_title = idea.get("titulo") or sample["AGENT"]["entrega"]["nome"]
     offer_desc = idea.get("desc") or sample["AGENT"]["entrega"]["resumo"]
-    cur = CURRENCIES.get(country, CURRENCIES["us"])[0]
-    default_p = f"{cur} {CURRENCIES.get(country, CURRENCIES['us'])[2]}"
+    lang = resolve_lang(agent_id, country)
+    ct = _currency_tuple(lang, country)
+    cur = ct[0]
+    default_p = f"{cur} {ct[2]}"
     offer_price = _extract_price(idea.get("formato", ""), default_p)
 
     # Check if this is the untouched default run (keep original rich sample when exact default)
@@ -393,15 +416,120 @@ def render_banner_svg(title, niche, price, cor, out_path):
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     open(out_path, "w", encoding="utf-8").write(svg)
 
-def write_run_site(agent_id, run_id, bundle):
-    out_dir = os.path.join(ROOT, "worker", "out", agent_id, run_id)
-    pag_dir = os.path.join(out_dir, "pagina")
-    mem_dir = os.path.join(out_dir, "membros")
-    os.makedirs(pag_dir, exist_ok=True)
-    os.makedirs(mem_dir, exist_ok=True)
+def _parse_money(s):
+    m = re.search(r"([\d.,]+)", str(s or ""))
+    if not m: return 0.0
+    v = m.group(1)
+    if "," in v and "." in v: v = v.replace(".", "").replace(",", ".")
+    elif "," in v: v = v.replace(",", ".")
+    try: return float(v)
+    except ValueError: return 0.0
 
+def _fmt_money(val, ref_str):
+    cur = "R$ " if "R$" in ref_str else ("US$ " if "US$" in ref_str else ("€ " if "€" in ref_str else ("£ " if "£" in ref_str else "R$ ")))
+    if "," in ref_str or "R$" in ref_str:
+        return cur + f"{val:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return cur + (f"{val:.0f}" if float(val).is_integer() else f"{val:.2f}")
+
+def write_checkout_page(out_dir, bundle, checkout_model="1step"):
+    chk_dir = os.path.join(out_dir, "checkout")
+    os.makedirs(chk_dir, exist_ok=True)
+    page = bundle["PAGE"]
+    bumps = bundle["BUMPS"].get("itens", [])
+    upsell = bundle.get("UPSELL") or {}
+    cor = page.get("cor", "#22c55e")
+    nome = _html.escape(page["nome"])
+    por = _html.escape(page["por"])
+    banner = page["banner"]
+    base_val = _parse_money(page["por"])
+
+    bumps_html = ""
+    for i, b in enumerate(bumps):
+        b_val = _parse_money(b["por"])
+        bumps_html += f'''<label class="ob-chk"><input type="checkbox" class="bchk" data-val="{b_val}">
+          <img src="{b['img']}" alt=""><div><b>+ {_html.escape(b['t'])}</b><small>{_html.escape(b['p'])}</small><span class="pr">{_html.escape(b['por'])}</span></div></label>'''
+
+    up_html = f'''<div class="up-box" id="up-modal">
+      <div class="up-card"><span class="tag">OFERTA ESPECIAL 1-CLICK</span>
+      <h3>{_html.escape(upsell.get('titulo',''))}</h3>
+      <p>{_html.escape(upsell.get('sub',''))}</p>
+      <ul>{"".join(f"<li>✓ {_html.escape(x)}</li>" for x in upsell.get('beneficios',[]))}</ul>
+      <div class="up-pr">Por apenas <b>{_html.escape(upsell.get('por',''))}</b></div>
+      <button type="button" class="cta" onclick="document.getElementById('up-modal').classList.remove('open');alert('Pedido completo simulado! O próximo passo seria redirecionar para a área de membros.')">Sim, adicionar ao meu pedido →</button>
+      <button type="button" class="skip" onclick="document.getElementById('up-modal').classList.remove('open')">Não, ir direto para o acesso</button></div></div>''' if upsell else ""
+
+    html = f'''<!DOCTYPE html><html lang="{page.get('lang','pt-BR')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout · {nome}</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{{box-sizing:border-box}}body{{margin:0;background:#f4f6f9;color:#141923;font-family:Poppins,sans-serif;padding:24px 16px}}
+.wrap{{max-width:540px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.08);border:1px solid #e4e8ef}}
+.ban{{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#0b0d12}}
+.bd{{padding:22px}}.tag{{display:inline-block;background:{cor}22;color:{cor};font:700 11px Poppins,sans-serif;padding:4px 10px;border-radius:99px}}
+h1{{font-size:21px;margin:8px 0 4px}}.sub{{color:#5a6577;font-size:13px;margin:0 0 16px}}
+.sec{{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:#5a6577;font-weight:700;margin:18px 0 8px}}
+input.inp{{width:100%;padding:11px 13px;border:1px solid #d7dde6;border-radius:10px;font:400 14px Poppins,sans-serif;margin-bottom:10px}}
+.tabs{{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}}
+.tab{{padding:10px;border:2px solid #e2e6ee;border-radius:10px;background:#fff;font:700 13px Poppins,sans-serif;cursor:pointer}}
+.tab.on{{border-color:{cor};background:{cor}12;color:{cor}}}
+.ob-chk{{display:flex;gap:12px;align-items:center;padding:12px;border:2px dashed #f59e0b;background:#fffbeb;border-radius:12px;margin-bottom:10px;cursor:pointer}}
+.ob-chk img{{width:54px;height:54px;border-radius:8px;object-fit:cover}}.ob-chk b{{display:block;font-size:13.5px}}.ob-chk small{{display:block;font-size:12px;color:#5a6577}}.ob-chk .pr{{font-weight:800;color:#16a34a;font-size:13px}}
+.tot{{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid #e6eaf0;margin-top:12px;font-size:16px}}
+.cta{{width:100%;padding:15px;border:0;border-radius:12px;background:#22c55e;color:#05210f;font:800 16px Poppins,sans-serif;cursor:pointer}}
+.up-box{{position:fixed;inset:0;background:rgba(10,13,20,.78);display:none;align-items:center;justify-content:center;padding:18px;z-index:99}}
+.up-box.open{{display:flex}}.up-card{{background:#fff;border-radius:18px;padding:24px;max-width:440px;width:100%}}.up-card ul{{padding-left:18px;font-size:13px}}.up-pr{{font-size:18px;margin:12px 0}}
+.skip{{margin-top:8px;width:100%;background:transparent;border:0;color:#64748b;font:600 13px Poppins,sans-serif;cursor:pointer}}
+</style></head><body>
+<div class="wrap"><img class="ban" src="{banner}" alt="">
+<div class="bd"><span class="tag">MODELO DE CHECKOUT · {checkout_model.upper()}</span>
+<h1>{nome}</h1><p class="sub">Acesso imediato no seu e-mail · Garantia total</p>
+<div class="sec">1. Seus dados</div>
+<input class="inp" type="text" placeholder="Seu nome completo"><input class="inp" type="email" placeholder="Seu melhor e-mail (para receber o acesso)">
+<div class="sec">2. Pagamento</div>
+<div class="tabs"><button type="button" class="tab on" onclick="this.classList.add('on');this.nextElementSibling.classList.remove('on')">⚡ Pix (aprovação na hora)</button><button type="button" class="tab" onclick="this.classList.add('on');this.previousElementSibling.classList.remove('on')">💳 Cartão de Crédito</button></div>
+{f'<div class="sec">3. Aproveite também (Order Bumps)</div>{bumps_html}' if bumps_html else ''}
+<div class="tot"><span>Total hoje</span><b id="tot">{por}</b></div>
+<button type="button" class="cta" onclick="const m=document.getElementById('up-modal');if(m)m.classList.add('open');else alert('Checkout de demonstração concluído!')">Finalizar compra →</button>
+</div></div>{up_html}
+<script>
+const base={base_val}, ref={json.dumps(page['por'])};
+function fmt(v){{const c=ref.includes('R$')?'R$ ':(ref.includes('US$')?'US$ ':(ref.includes('€')?'€ ':'R$ '));return c+(ref.includes('R$')||ref.includes(',')?v.toFixed(2).replace('.',','):Math.round(v));}}
+document.querySelectorAll('.bchk').forEach(c=>c.onchange=()=>{{let t=base;document.querySelectorAll('.bchk:checked').forEach(x=>t+=parseFloat(x.dataset.val||0));document.getElementById('tot').textContent=fmt(t);}});
+</script></body></html>'''
+    open(os.path.join(chk_dir, "index.html"), "w", encoding="utf-8").write(html)
+
+def _write_data_and_html(out_dir, agent_id, bundle, mp_patch):
+    px_out = dict(bundle["PX"])
+    js_lines = [
+        f"window.PAGE = {json.dumps(bundle['PAGE'], ensure_ascii=False)};",
+        f"window.PX = {json.dumps(px_out, ensure_ascii=False)};",
+        "if (window.PX_EN && window.PAGE.lang === 'en') window.PX.t = window.PX_EN;",
+        f"window.PX.img = {json.dumps(mp_patch, ensure_ascii=False)} || (window.MP || {{}})[{json.dumps(agent_id)}] || {{}};",
+        f"window.MEMB = {json.dumps(bundle['MEMB'], ensure_ascii=False)};",
+        "window.BUMPS = window.BUMPS || {};",
+        f"window.BUMPS[{json.dumps(agent_id)}] = {json.dumps(bundle['BUMPS'], ensure_ascii=False)};",
+    ]
+    open(os.path.join(out_dir, "data.js"), "w", encoding="utf-8").write("\n".join(js_lines) + "\n")
+
+    pag_html = """<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet"></head>
+<body><script src="/assets/media.js"></script><script src="/assets/px-lang.js"></script><script src="/assets/media-paginas.js"></script><script src="/assets/bumps.js"></script><script src="../data.js"></script><script src="/assets/page.js"></script></body></html>"""
+    open(os.path.join(out_dir, "pagina", "index.html"), "w", encoding="utf-8").write(pag_html)
+
+    mem_html = """<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"></head>
+<body><script src="/assets/media.js"></script><script src="/assets/bumps.js"></script><script src="../data.js"></script><script src="/assets/members.js"></script></body></html>"""
+    open(os.path.join(out_dir, "membros", "index.html"), "w", encoding="utf-8").write(mem_html)
+
+def write_run_site(agent_id, run_id, bundle):
+    from generators import creatives as cr
+    out_dir = os.path.join(ROOT, "worker", "out", agent_id, run_id)
+    os.makedirs(os.path.join(out_dir, "pagina"), exist_ok=True)
+    os.makedirs(os.path.join(out_dir, "membros"), exist_ok=True)
+
+    url_prefix = f"/out/{agent_id}/{run_id}"
     banner_path = os.path.join(out_dir, "banner.svg")
-    banner_url = f"/out/{agent_id}/{run_id}/banner.svg"
+    banner_url = f"{url_prefix}/banner.svg"
     render_banner_svg(
         bundle["PAGE"]["nome"],
         bundle.get("niche") or agent_id,
@@ -413,35 +541,61 @@ def write_run_site(agent_id, run_id, bundle):
         bundle["AGENT"]["entrega"]["banner"] = banner_url
     bundle["PAGE"]["banner"] = banner_url
 
-    # Write data.js consumed by both pagina/ and membros/
-    px_out = dict(bundle["PX"])
-    px_t_en = (px_out.get("t") or {}).get("seg") == "🔒 Secure checkout · Instant access · Money-back guarantee"
-    js_lines = [
-        f"window.PAGE = {json.dumps(bundle['PAGE'], ensure_ascii=False)};",
-        f"window.PX = {json.dumps(px_out, ensure_ascii=False)};",
-        "if (window.PX_EN && window.PAGE.lang === 'en') window.PX.t = window.PX_EN;",
-        f"window.PX.img = (window.MP || {{}})[{json.dumps(agent_id)}] || {{}};",
-        f"window.MEMB = {json.dumps(bundle['MEMB'], ensure_ascii=False)};",
-        "window.BUMPS = window.BUMPS || {};",
-        f"window.BUMPS[{json.dumps(agent_id)}] = {json.dumps(bundle['BUMPS'], ensure_ascii=False)};",
-    ]
-    open(os.path.join(out_dir, "data.js"), "w", encoding="utf-8").write("\n".join(js_lines) + "\n")
+    # Generate matched SVG visuals for sales page + bumps (replaces Overthinking assets!)
+    if bundle.get("mode") != "default_sample":
+        mp_patch, _ = cr.generate_page_visuals(bundle, out_dir, url_prefix)
+        bundle["PAGE"]["imgs"] = mp_patch["paginas"]
+    else:
+        mp_patch = None
 
-    pag_html = """<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet"></head>
-<body><script src="/assets/media.js"></script><script src="/assets/px-lang.js"></script><script src="/assets/media-paginas.js"></script><script src="/assets/bumps.js"></script><script src="../data.js"></script><script src="/assets/page.js"></script></body></html>"""
-    open(os.path.join(pag_dir, "index.html"), "w", encoding="utf-8").write(pag_html)
-
-    mem_html = """<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"></head>
-<body><script src="/assets/media.js"></script><script src="/assets/bumps.js"></script><script src="../data.js"></script><script src="/assets/members.js"></script></body></html>"""
-    open(os.path.join(mem_dir, "index.html"), "w", encoding="utf-8").write(mem_html)
-
+    _write_data_and_html(out_dir, agent_id, bundle, mp_patch)
+    write_checkout_page(out_dir, bundle, checkout_model=bundle.get("checkout_model", "1step"))
+    bundle["mp_patch"] = mp_patch
     json.dump(bundle, open(os.path.join(out_dir, "bundle.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     return {
-        "paginaUrl": f"/out/{agent_id}/{run_id}/pagina/",
-        "membrosUrl": f"/out/{agent_id}/{run_id}/membros/",
+        "paginaUrl": f"{url_prefix}/pagina/",
+        "membrosUrl": f"{url_prefix}/membros/",
+        "checkoutUrl": f"{url_prefix}/checkout/",
         "bannerUrl": banner_url,
+    }
+
+def finalize_creatives(agent_id, run_id, approved_bumps=None, approved_upsell=None, checkout_model="1step"):
+    from generators import creatives as cr
+    out_dir = os.path.join(ROOT, "worker", "out", agent_id, run_id)
+    bpath = os.path.join(out_dir, "bundle.json")
+    bundle = json.load(open(bpath, encoding="utf-8"))
+    url_prefix = f"/out/{agent_id}/{run_id}"
+
+    if approved_bumps is not None:
+        bundle["BUMPS"]["itens"] = approved_bumps
+    if approved_upsell is not None:
+        bundle["UPSELL"] = approved_upsell
+    bundle["checkout_model"] = checkout_model or "1step"
+
+    mp_patch = bundle.get("mp_patch")
+    _write_data_and_html(out_dir, agent_id, bundle, mp_patch)
+    write_checkout_page(out_dir, bundle, checkout_model=bundle["checkout_model"])
+
+    if bundle.get("mode") != "default_sample":
+        imgs, vids = cr.generate_creatives(bundle, out_dir, url_prefix)
+        bundle["AGENT"]["entrega"]["imgs"] = imgs
+        if vids:
+            bundle["AGENT"]["entrega"]["vids"] = vids
+    else:
+        imgs = bundle["AGENT"]["entrega"]["imgs"]
+        vids = bundle["AGENT"]["entrega"]["vids"]
+
+    json.dump(bundle, open(bpath, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    return {
+        "ok": True,
+        "imgs": imgs,
+        "vids": vids,
+        "bannerUrl": f"{url_prefix}/banner.svg",
+        "paginaUrl": f"{url_prefix}/pagina/",
+        "membrosUrl": f"{url_prefix}/membros/",
+        "checkoutUrl": f"{url_prefix}/checkout/",
+        "bumps": bundle["BUMPS"],
+        "upsell": bundle.get("UPSELL"),
     }
 
 def generate_bundle(agent_id, scraped_partial, niche="", country="us", idea_index=0, custom_idea=None):
@@ -454,12 +608,13 @@ def generate_bundle(agent_id, scraped_partial, niche="", country="us", idea_inde
             agent[k] = scraped_partial[k]
     agent["data"] = datetime.now().strftime("%d/%m/%Y")
 
-    if agent_id == "amazon" and not llm.has_key():
-        is_default = (country == "us" and (not niche or niche == "Self-Help (Autoajuda)"))
+    if agent_id != "modela" and not llm.has_key():
+        def_niche = DEFAULT_NICHES.get(agent_id, "")
+        is_default = (not niche or niche == def_niche) and (agent_id != "amazon" or country == "us")
         if not is_default:
-            ideas, ent_patch = _dynamic_amazon_ideas(niche, country, agent["results"].get("items", []))
+            ideas, ent_patch = _dynamic_ideas(agent_id, niche, country, agent["results"].get("items", []))
             agent["ideas"] = ideas
-            agent["ideasTitle"] = f"3. 5 ideias de oferta low ticket para {niche} ({country.upper()})"
+            agent["ideasTitle"] = f"3. {len(ideas)} ideias de oferta low ticket para {niche}"
             agent["entrega"]["nome"] = ent_patch["nome"]
             agent["entrega"]["resumo"] = ent_patch["resumo"]
 

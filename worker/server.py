@@ -1,7 +1,7 @@
 """Local Orchestrator Server for Agentes ASVI (port 8765).
 Serves app/ statically at / and /out/ from worker/out/.
 Provides /api/health, POST /api/run, GET /api/run/<id>, POST /api/pdf/upload, POST /api/angulos/generate."""
-import json, mimetypes, os, re, sys, threading, time, uuid
+import json, mimetypes, os, re, socket, sys, threading, time, uuid
 from email.parser import BytesParser
 from email.policy import default as email_policy
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -50,20 +50,35 @@ def _run_job(job_id, payload):
             _append_log(job_id, f"✓ {len(raw.get('items', []))} títulos coletados, analisando temas…", "ok", 300)
             partial = amazon_agent.build(raw, niche or "Self-Help", None)
         elif agent == "dores":
-            q = niche or "cachorro ansioso sozinho"
+            extra_ref = ref if (ref and not ref.lower().startswith("http")) else ""
+            q = f"{niche} {extra_ref}".strip() if (niche or extra_ref) else "cachorro ansioso sozinho"
             _append_log(job_id, f"> buscando vídeos e comentários no YouTube BR para “{q}”…", "", 300)
             raw = sc_youtube.scrape(query=q, max_videos=4, comments_per_video=25)
             _append_log(job_id, f"✓ {len(raw.get('videos', []))} vídeos coletados, classificando dores e desejos…", "ok", 300)
-            partial = dores_agent.build(raw, niche or q)
+            partial = dores_agent.build(raw, q)
         elif agent == "reclama":
             seg = niche or "Cursos de Idiomas"
             _append_log(job_id, f"> abrindo Reclame Aqui · segmento “{seg}”…", "", 300)
-            raw = sc_reclama.scrape(segment=seg, top=5)
+            raw = sc_reclama.scrape(
+                segment=seg,
+                top=5,
+                headless=False,
+                assisted=True,
+                wait_seconds=90,
+                log_cb=lambda msg, cls="": _append_log(job_id, msg, cls, 300),
+            )
             partial = reclama_agent.build(raw)
         elif agent == "etsy":
             cat = niche or "Budget planner (planilha de orçamento)"
             _append_log(job_id, f"> abrindo Etsy · busca “{cat}”…", "", 300)
-            raw = sc_etsy.scrape(niche=cat, top=5)
+            raw = sc_etsy.scrape(
+                niche=cat,
+                top=5,
+                headless=False,
+                assisted=True,
+                wait_seconds=90,
+                log_cb=lambda msg, cls="": _append_log(job_id, msg, cls, 300),
+            )
             partial = etsy_agent.build(raw)
         elif agent == "app":
             cat = niche or "Saúde e bem-estar"
@@ -83,11 +98,13 @@ def _run_job(job_id, payload):
             raise ValueError(f"Agente desconhecido: {agent}")
 
         _append_log(job_id, "> montando ideias de oferta e entregável…", "", 300)
-        bundle = offer_bundle.generate_bundle(agent, partial, niche=niche, country=country_code)
+        eff_niche = f"{niche} {ref}".strip() if (agent == "dores" and ref and not ref.lower().startswith("http")) else niche
+        bundle = offer_bundle.generate_bundle(agent, partial, niche=eff_niche, country=country_code)
         urls = offer_bundle.write_run_output(agent, job_id, bundle)
 
         patch = {
             "run_id": job_id,
+            "run_sub_id": job_id,
             "mode": bundle["mode"],
             "resultsTitle": bundle["AGENT"]["resultsTitle"],
             "results": bundle["AGENT"]["results"],
@@ -99,6 +116,7 @@ def _run_job(job_id, payload):
             "upsell": bundle.get("UPSELL"),
             "paginaUrl": urls["paginaUrl"],
             "membrosUrl": urls["membrosUrl"],
+            "checkoutUrl": urls["checkoutUrl"],
             "bannerUrl": urls["bannerUrl"],
             "ideas": partial.get("ideas") or bundle["AGENT"].get("ideas"),
             "ideasTitle": partial.get("ideasTitle") or bundle["AGENT"].get("ideasTitle"),
@@ -168,6 +186,7 @@ class Handler(SimpleHTTPRequestHandler):
                 "openai": cfg["secrets"]["OPENAI_API_KEY"]["set"],
                 "gemini": cfg["secrets"]["GEMINI_API_KEY"]["set"],
                 "minimax": cfg["secrets"]["MINIMAX_API_KEY"]["set"],
+                "etsy": cfg["secrets"]["ETSY_API_KEY"]["set"],
                 "active_agent": cfg["active_agent"],
                 "detected_clis": cfg["detected_clis"],
                 "tts_provider": cfg["settings"]["TTS_PROVIDER"],
@@ -222,14 +241,35 @@ class Handler(SimpleHTTPRequestHandler):
             urls = offer_bundle.write_run_output(agent, run_sub_id, bundle)
             return self._send_json({
                 "ok": True,
+                "run_sub_id": run_sub_id,
                 "mode": bundle["mode"],
                 "entrega": bundle["AGENT"]["entrega"],
                 "bumps": bundle["BUMPS"],
                 "upsell": bundle["UPSELL"],
+                "checkout_models": [
+                    {"id": "1step", "name": "Checkout 1-Step (Pix/Cartão + Order Bumps)"},
+                    {"id": "2step", "name": "Checkout 2-Step (Cadastro + Bumps + Upsell 1-Click)"},
+                ],
                 "paginaUrl": urls["paginaUrl"],
                 "membrosUrl": urls["membrosUrl"],
+                "checkoutUrl": urls["checkoutUrl"],
                 "bannerUrl": urls["bannerUrl"],
             })
+
+        if parsed == "/api/generate-creatives":
+            payload = self._read_json(length)
+            agent = payload.get("agent") or "amazon"
+            run_sub_id = payload.get("run_sub_id")
+            if not run_sub_id:
+                return self._send_json({"error": "missing run_sub_id"}, 400)
+            res = offer_bundle.finalize_creatives(
+                agent,
+                run_sub_id,
+                approved_bumps=payload.get("approved_bumps"),
+                approved_upsell=payload.get("approved_upsell"),
+                checkout_model=payload.get("checkout_model", "1step"),
+            )
+            return self._send_json(res)
 
         if parsed == "/api/angulos/generate":
             payload = self._read_json(length)
@@ -294,11 +334,19 @@ class Handler(SimpleHTTPRequestHandler):
         return self._send_json({"error": "unknown endpoint"}, 404)
 
 
+class ThreadingHTTPServerV6(ThreadingHTTPServer):
+    address_family = socket.AF_INET6
+
 def main():
     port = int(os.environ.get("PORT", "8765"))
-    srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"Agentes ASVI local server running on http://127.0.0.1:{port} (openai={llm.has_key()})", flush=True)
-    srv.serve_forever()
+    srv4 = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    try:
+        srv6 = ThreadingHTTPServerV6(("::1", port), Handler)
+        threading.Thread(target=srv6.serve_forever, daemon=True).start()
+    except Exception:
+        pass
+    print(f"Agentes ASVI local server running on http://localhost:{port} (IPv4+IPv6, openai={llm.has_key()})", flush=True)
+    srv4.serve_forever()
 
 if __name__ == "__main__":
     main()

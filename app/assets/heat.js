@@ -5,7 +5,7 @@
 const COLETA = '17/11/2026';
 // [termo pesquisado, país, buscas/mês, volume 0-100, concorrência 0-100, nota geral 0-100, tendência %]
 const H = {
-  amazon: [['self help books','EUA',26534,66,45,62,-75.5],['parenting books','EUA',11928,61,22,68,null],['personal finance','EUA',1467950,92,56,73,null],['weight loss diet','EUA',66725,72,47,64,null],['relationship advice','EUA',242872,80,56,66,null]],
+  amazon: [['self help books','EUA',26534,66,45,62,-75.5],['parenting books','EUA',11928,61,22,68,null],['personal finance','EUA',1467950,92,56,73,null],['weight loss diet','EUA',66725,72,47,64,null],['relationship advice','EUA',242872,80,56,66,null],['digital products','EUA',90500,74,48,67,22.4],['software engineering','EUA',165000,79,58,64,18.2],['saas business','EUA',110000,75,51,66,31.5]],
   dores: [['cachorro','Brasil',78959,73,52,63,40.8],['como emagrecer','Brasil',27632,66,53,59,-72.4],['finanças pessoais','Brasil',172654,78,44,69,56],['maternidade','Brasil',45334,70,74,52,-49.2],['concurso público','Brasil',13932,62,59,54,null]],
   reclama: [['curso de inglês','Brasil',6199,57,55,52,null],['suplementos','Brasil',13976,62,70,49,-35.7],['ead','Brasil',4620,55,36,59,null],['curso técnico','Brasil',7094,57,41,58,97.9],['skincare','Brasil',184692,79,71,59,34.1]],
   nutra: [['colágeno','Brasil',6970,57,71,46,null],['como emagrecer','Brasil',27632,66,53,59,-72.4],['sinusite','Brasil',8058,58,65,49,null],['insônia','Brasil',3771,53,61,48,null],['queda de cabelo','Brasil',29530,67,56,58,-66.7]],

@@ -1,6 +1,8 @@
+![Agentes ASVI](docs/banner-agentes-asvi.svg)
+
 # Agentes ASVI
 
-Clone idêntico 1:1 da estrutura, design system e fluxos de **Agentes Asvi**, evoluído com raspadores reais via **Playwright** e camada de geração pronta para **OpenAI**.
+Clone idêntico 1:1 da estrutura, design system e fluxos de **Agentes Asvi**, evoluído com raspadores reais via **Playwright**, aprovação de funil (Order Bumps + Upsell + Checkout), voz **Gemini 3.8 Flash TTS** / **MiniMax** e motor de vídeo **Fábrica de Criativos**.
 
 ## Estrutura do Projeto
 

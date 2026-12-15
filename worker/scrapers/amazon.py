@@ -23,9 +23,8 @@ NICHE_NODES = {
         "Diets & Weight Loss": "4613",
         "Relationships (Relacionamentos)": "4729",
     },
-    "br": {
-        "Self-Help (Autoajuda)": "7842710011",
-    },
+    # On BR, use exact Portuguese popularity-ranked book search so every niche returns 100% on-topic PT-BR titles
+    "br": {},
     "gb": {"Self-Help (Autoajuda)": "275645", "Personal Finance (Finanças)": "268167"},
     "es": {"Self-Help (Autoajuda)": "902503031"},
     "mx": {"Self-Help (Autoajuda)": "9565864011"},
@@ -34,11 +33,14 @@ NICHE_NODES = {
 }
 
 NICHE_KEYWORDS = {
-    "Self-Help (Autoajuda)": {"us": "self help", "br": "autoajuda", "gb": "self help", "es": "autoayuda", "mx": "autoayuda", "fr": "développement personnel", "de": "ratgeber"},
-    "Parenting (Criação de filhos)": {"us": "parenting", "br": "criação de filhos", "gb": "parenting", "es": "crianza", "mx": "crianza", "fr": "parentalité", "de": "erziehung"},
-    "Personal Finance (Finanças)": {"us": "personal finance", "br": "finanças pessoais", "gb": "personal finance", "es": "finanzas personales", "mx": "finanzas personales", "fr": "finances personnelles", "de": "finanzen"},
-    "Diets & Weight Loss": {"us": "weight loss diet", "br": "dieta emagrecimento", "gb": "weight loss", "es": "dieta adelgazar", "mx": "dieta", "fr": "régime minceur", "de": "abnehmen diät"},
-    "Relationships (Relacionamentos)": {"us": "relationships", "br": "relacionamentos", "gb": "relationships", "es": "relaciones de pareja", "mx": "relaciones", "fr": "relations amoureuses", "de": "beziehung"},
+    "Self-Help (Autoajuda)": {"us": "self help", "br": "autoajuda desenvolvimento pessoal", "gb": "self help", "es": "autoayuda", "mx": "autoayuda", "fr": "développement personnel", "de": "ratgeber"},
+    "Parenting (Criação de filhos)": {"us": "parenting", "br": "criação de filhos maternidade paternidade", "gb": "parenting", "es": "crianza", "mx": "crianza", "fr": "parentalité", "de": "erziehung"},
+    "Personal Finance (Finanças)": {"us": "personal finance", "br": "finanças pessoais investimentos", "gb": "personal finance", "es": "finanzas personales", "mx": "finanzas personales", "fr": "finances personnelles", "de": "finanzen"},
+    "Diets & Weight Loss": {"us": "weight loss diet", "br": "dieta emagrecimento nutrição", "gb": "weight loss", "es": "dieta adelgazar", "mx": "dieta", "fr": "régime minceur", "de": "abnehmen diät"},
+    "Relationships (Relacionamentos)": {"us": "relationships", "br": "relacionamento amoroso casal", "gb": "relationships", "es": "relaciones de pareja", "mx": "relaciones", "fr": "relations amoureuses", "de": "beziehung"},
+    "Produtos Digitais": {"us": "digital products online business", "br": "produtos digitais infoprodutos marketing digital", "gb": "digital products", "es": "productos digitales", "mx": "productos digitales", "fr": "produits numériques", "de": "digitale produkte"},
+    "Software": {"us": "software engineering development", "br": "engenharia de software programação", "gb": "software engineering", "es": "ingeniería de software", "mx": "desarrollo de software", "fr": "génie logiciel", "de": "softwareentwicklung"},
+    "SaaS": {"us": "saas software as a service business", "br": "saas negócios digitais startups", "gb": "saas business", "es": "saas negocios digitales", "mx": "saas negocios", "fr": "saas entreprise", "de": "saas geschäftsmodell"},
 }
 
 class Blocked(Exception):

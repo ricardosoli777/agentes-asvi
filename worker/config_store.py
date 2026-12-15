@@ -8,7 +8,7 @@ from generators import video_bridge
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 ENV_PATH = os.path.join(ROOT, ".env")
 
-SECRET_KEYS = ("OPENAI_API_KEY", "GEMINI_API_KEY", "MINIMAX_API_KEY", "MINIMAX_GROUP_ID")
+SECRET_KEYS = ("OPENAI_API_KEY", "GEMINI_API_KEY", "MINIMAX_API_KEY", "MINIMAX_GROUP_ID", "ETSY_API_KEY")
 SETTING_KEYS = ("ACTIVE_AGENT", "TTS_PROVIDER", "VIDEO_ENGINE", "FABRICA_DIR")
 
 DEFAULTS = {
