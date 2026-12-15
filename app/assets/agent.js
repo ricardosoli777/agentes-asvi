@@ -149,15 +149,18 @@ $('#go').onclick=async()=>{
    return;
   }
  }
- if(!worker&&isLocalHost){
-  toast('Worker local offline! Inicie "python worker/server.py" na porta 8765.');
-  st(1,'on');$('#s1').classList.remove('hide');
-  con.innerHTML='<div class="l y">✗ Worker local (localhost:8765/api/health) não respondeu. Rode: python worker/server.py</div>';
+ const chosenNiche=nicho===-1?($('#custom')?.value.trim()||A.nichos[0]):(A.nichos[nicho]||A.nichos[0]);
+ if(!worker){
+  toast('Worker local (porta 8765) offline. Abra "iniciar-worker.bat" no PC e clique em Tentar novamente.');
+  st(1,'on');$('#s1').classList.remove('hide');$('#s1').scrollIntoView({behavior:'smooth'});
+  con.innerHTML=`<div class="l y">✗ Worker local offline em http://localhost:8765 — seu nicho “${esc(chosenNiche)}” foi mantido.</div><div class="l">▶ No Windows, dê dois cliques em <b>D:\\Geral\\Apps\\agentes ASVI\\iniciar-worker.bat</b> (deixe a janela minimizada) e clique em Tentar novamente.</div>`;
+  const fb=document.createElement('div');fb.id='fb-demo';fb.style.cssText='margin-top:12px;display:flex;gap:10px;flex-wrap:wrap';
+  fb.innerHTML=`<button type="button" class="btn" id="retry-live" style="padding:10px 16px;font-size:13px">🔄 Tentar novamente em “${esc(chosenNiche)}”</button><button type="button" class="btn ghost" id="force-demo" style="padding:10px 16px;font-size:13px">▶ Ver demonstração estática (${esc(A.nichos[0])})</button>`;
+  fb.querySelector('#retry-live').onclick=()=>{fb.remove();$('#go').click()};
+  fb.querySelector('#force-demo').onclick=()=>{fb.remove();runStaticDemo()};
+  $('#s1').appendChild(fb);
   return;
  }
- if(nicho===-1){const v=norm($('#custom').value.trim());if(!T.ok.some(w=>v.includes(norm(w)))){toast('Nesta demonstração o agente rodou em: '+A.nichos[0]);$('#custom').value='';document.querySelectorAll('.chip')[0].click();await sleep(900)}}
- else if(nicho!==0&&!A.allNiches){toast('Nesta demonstração o agente rodou em: '+A.nichos[0]);document.querySelectorAll('.chip')[0].click();await sleep(700)}
- await runStaticDemo();
 };
 function renderRes(){
  const R=A.results,el=$('#res');

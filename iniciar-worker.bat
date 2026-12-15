@@ -1,4 +1,11 @@
 @echo off
+title Agentes ASVI - Worker Local (porta 8765)
 cd /d "%~dp0"
-start "" /B pythonw.exe "%~dp0worker\server.py"
-echo Agentes ASVI worker iniciado em http://localhost:8765 (IPv4+IPv6)
+echo ========================================================
+echo   AGENTES ASVI · WORKER LOCAL (http://localhost:8765)
+echo   Mantenha esta janela aberta (pode minimizar).
+echo ========================================================
+python "%~dp0worker\server.py"
+echo.
+echo [AVISO] O worker parou. Pressione qualquer tecla para fechar...
+pause
