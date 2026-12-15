@@ -1,6 +1,5 @@
 (function(){
-const A=window.AGENT;(function(){const B=(window.BUMPS||{})[A.id];if(B&&A.build&&!A.build.some(x=>/order bump/i.test(x)))A.build.splice(Math.max(0,A.build.length-1),0,'Criando '+B.itens.length+' order bumps: título, promessa, preço, capa e conteúdo (já dentro do entregável)')const s=document.createElement('script');s.src='../assets/settings.js';document.body.appendChild(s);
-})(); const $=s=>document.querySelector(s); const sleep=ms=>new Promise(r=>setTimeout(r,ms/1.5));
+const A=window.AGENT;(function(){const B=(window.BUMPS||{})[A.id];if(B&&A.build&&!A.build.some(x=>/order bump/i.test(x)))A.build.splice(Math.max(0,A.build.length-1),0,'Criando '+B.itens.length+' order bumps: título, promessa, preço, capa e conteúdo (já dentro do entregável)')})(); const $=s=>document.querySelector(s); const sleep=ms=>new Promise(r=>setTimeout(r,ms/1.5));
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const TH={
 amazon:{d:['amazon.com'],w:['GET /gp/bestsellers/books/4736','rank:#2 reviews:49832','parse(title,author,rating)','cluster(theme)','overthinking ↑','offer.build()','ASIN','stars:4.6'],i:'📚',c:'#ff9f1c',k:'Amazon Best Sellers',h:'Minerador de <span>best-sellers</span> da Amazon',s:'Livro mais vendido vira low ticket pronto pra gringa.',bg:'bg-grid',ok:['self','autoajuda','help','overthinking','ansiedade','desenvolvimento pessoal'],ph:'ex.: autoajuda, overthinking…'},
@@ -42,8 +41,7 @@ ${A.refLabel&&!A.refFlags?`<div class="lbl" style="margin-top:20px">${A.refLabel
   let y=0,dir=1,pause=1200,last=performance.now();
   const tick=t=>{const dt=t-last;last=t;const max=Math.max(0,w.document.documentElement.scrollHeight-w.innerHeight);
    if(pause>0){pause-=dt}else if(!hold){y+=dir*(dir>0?0.09:1.2)*dt;if(y>=max){y=max;dir=-1;pause=1800}if(y<=0){y=0;dir=1;pause=1500}w.scrollTo(0,y)}
-   requestAnimationFrame(tick)};requestAnimationFrame(tick)}const s=document.createElement('script');s.src='../assets/settings.js';document.body.appendChild(s);
-})();
+   requestAnimationFrame(tick)};requestAnimationFrame(tick)}})();
 document.querySelectorAll('.flag').forEach(b=>b.onclick=()=>{document.querySelectorAll('.flag').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#ref').value=b.dataset.v;const nl=$('#nlbl');if(nl)nl.textContent=A.nichoLabel+' ('+b.dataset.p+')';});
 let nicho=0; document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');nicho=+c.dataset.i;const cu=$('#custom');if(cu)cu.value='';});
 const norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
