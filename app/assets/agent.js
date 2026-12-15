@@ -188,18 +188,23 @@ document.addEventListener('click',async e=>{if(e.target.id!=='mk')return;
   const br=await fetch(API_BASE+'/api/build-offer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:A.id,job_id:currentRun.job_id,idea_index:pick,idea:A.ideas[pick],niche:currentRun.niche})});
   const bd=await br.json();
   applyLiveOffer(bd);currentRun.builtIdx=pick;currentRun.run_sub_id=bd.run_sub_id;
-  const bumpsList=(bd.bumps&&bd.bumps.itens)||[];
-  const ups=bd.upsell;
+  let bumpsList=(bd.bumps&&bd.bumps.itens)||[];
+  let ups=bd.upsell;
+  let th=bd.theme||{};
   const models=bd.checkout_models||[{id:'1step',name:'Checkout 1-Step (Pix/Cartão + Bumps)'},{id:'2step',name:'Checkout 2-Step + Upsell 1-Click'}];
   $('#s4 .lbl').textContent='4. Revise e aprove o funil antes de gerar os criativos';
   bl.innerHTML=`
    <div style="background:#0d1017;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px">
-    <span class="tag g">OFERTA SELECIONADA</span>
-    <h3 style="margin:8px 0 4px;font-size:19px">${esc(bd.entrega.nome)}</h3>
-    <p class="sub" style="font-size:13px;margin:0 0 10px">${esc(bd.entrega.resumo)}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+     <span class="tag g">OFERTA SELECIONADA</span>
+     <span class="tag" id="pv-theme-badge" style="display:inline-flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:50%;background:${esc(th.cor||'#22c55e')};display:inline-block"></i>${esc(th.label||'Visual Personalizado')}</span>
+    </div>
+    <h3 id="pv-offer-nome" style="margin:8px 0 4px;font-size:19px">${esc(bd.entrega.nome)}</h3>
+    <p id="pv-offer-resumo" class="sub" style="font-size:13px;margin:0 0 10px">${esc(bd.entrega.resumo)}</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-     <a class="btn ghost" href="${toApiUrl(bd.paginaUrl)}" target="_blank" style="padding:8px 14px;font-size:12px">👁️ Prévia da Página de Vendas</a>
-     <a class="btn ghost" href="${toApiUrl(bd.checkoutUrl)}" target="_blank" style="padding:8px 14px;font-size:12px">🛒 Prévia do Checkout</a>
+     <a id="pv-pag-btn" class="btn ghost" href="${toApiUrl(bd.paginaUrl)}" target="_blank" style="padding:8px 14px;font-size:12px">👁️ Prévia da Página de Vendas</a>
+     <a id="pv-chk-btn" class="btn ghost" href="${toApiUrl(bd.checkoutUrl)}" target="_blank" style="padding:8px 14px;font-size:12px">🛒 Prévia do Checkout</a>
+     <a id="pv-mem-btn" class="btn ghost" href="${toApiUrl(bd.membrosUrl)}" target="_blank" style="padding:8px 14px;font-size:12px">🔐 Área de Membros</a>
     </div>
    </div>
    <div style="margin-bottom:14px">
@@ -224,8 +229,56 @@ document.addEventListener('click',async e=>{if(e.target.id!=='mk')return;
      </label>`).join('')}
     </div>
    </div>
+   <div style="background:#0d1017;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:16px">
+    <div style="font:700 12px Poppins,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px">💬 Conversar com o Agente (editar Página de Vendas e Checkout)</div>
+    <p class="sub" style="font-size:12px;margin:0 0 10px">Peça ajustes de cor, modo escuro/claro, headline, preço, garantia ou CTA antes de gerar os criativos.</p>
+    <div id="refine-log" style="max-height:170px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+     <button type="button" class="chip ref-q" data-q="Ativa tema escuro no checkout e na página" style="font-size:11px;padding:5px 10px">🌙 Tema escuro</button>
+     <button type="button" class="chip ref-q" data-q="Muda a cor principal para azul #2563eb" style="font-size:11px;padding:5px 10px">🎨 Cor azul</button>
+     <button type="button" class="chip ref-q" data-q="Muda o preço para R$ 29,90" style="font-size:11px;padding:5px 10px">💲 Preço R$ 29,90</button>
+     <button type="button" class="chip ref-q" data-q="Deixa a headline mais direta e muda garantia para 30 dias" style="font-size:11px;padding:5px 10px">🛡️ Garantia 30 dias</button>
+    </div>
+    <div style="display:flex;gap:8px">
+     <input id="refine-inp" class="inp" type="text" placeholder="Ex.: Deixa o checkout escuro, cor roxa #7c3aed e preço R$ 27,00" style="flex:1;padding:10px 12px;font-size:13px">
+     <button type="button" class="btn ghost" id="refine-send" style="padding:10px 16px;font-size:13px;white-space:nowrap">✨ Aplicar ajuste</button>
+    </div>
+   </div>
    <button type="button" class="btn" id="approve-gen">✅ Aprovar funil e gerar criativos</button>
   `;
+  const rLog=$('#refine-log'),rInp=$('#refine-inp'),rBtn=$('#refine-send');
+  const sendRefine=async text=>{
+   const msg=(text||'').trim();if(!msg)return;
+   rBtn.disabled=true;rBtn.textContent='⏳ Aplicando…';
+   const uDiv=document.createElement('div');
+   uDiv.style.cssText='align-self:flex-end;background:#1a2233;border:1px solid #2b3854;border-radius:10px;padding:8px 11px;font-size:12.5px;max-width:88%';
+   uDiv.textContent=msg;rLog.appendChild(uDiv);rLog.scrollTop=1e9;
+   try{
+    const rr=await fetch(API_BASE+'/api/refine-offer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:A.id,run_sub_id:currentRun.run_sub_id,message:msg})});
+    const rd=await rr.json();
+    if(!rd.ok)throw new Error(rd.error||'Falha ao aplicar ajuste');
+    applyLiveOffer(rd);
+    if(rd.bumps&&Array.isArray(rd.bumps.itens))bumpsList=rd.bumps.itens;
+    if('upsell' in rd)ups=rd.upsell;
+    if(rd.theme)th=rd.theme;
+    const pagBtn=$('#pv-pag-btn'),chkBtn=$('#pv-chk-btn'),memBtn=$('#pv-mem-btn'),tb=$('#pv-theme-badge');
+    if(pagBtn&&rd.paginaUrl)pagBtn.href=toApiUrl(rd.paginaUrl);
+    if(chkBtn&&rd.checkoutUrl)chkBtn.href=toApiUrl(rd.checkoutUrl);
+    if(memBtn&&rd.membrosUrl)memBtn.href=toApiUrl(rd.membrosUrl);
+    if(rd.entrega){const on=$('#pv-offer-nome'),or=$('#pv-offer-resumo');if(on)on.textContent=rd.entrega.nome;if(or)or.textContent=rd.entrega.resumo}
+    if(tb&&th)tb.innerHTML=`<i style="width:10px;height:10px;border-radius:50%;background:${esc(th.cor||'#22c55e')};display:inline-block"></i>${esc(th.label||'Visual Personalizado')}`;
+    if(rd.checkout_model){const rdo=bl.querySelector(`input[name="chk-model"][value="${rd.checkout_model}"]`);if(rdo)rdo.checked=true}
+    const aDiv=document.createElement('div');
+    aDiv.style.cssText='align-self:flex-start;background:#101b16;border:1px solid #22c55e55;border-radius:10px;padding:8px 11px;font-size:12.5px;max-width:92%;color:#d1fae5';
+    aDiv.innerHTML=`<div>${esc(rd.reply||'✓ Ajustado!')}</div>${(rd.changes&&rd.changes.length)?`<small style="display:block;margin-top:4px;color:#86efac">• ${rd.changes.map(esc).join(' · ')}</small>`:''}`;
+    rLog.appendChild(aDiv);rLog.scrollTop=1e9;rInp.value='';
+   }catch(err){
+    const eDiv=document.createElement('div');eDiv.style.cssText='font-size:12px;color:#fca5a5';eDiv.textContent='✗ '+err.message;rLog.appendChild(eDiv);
+   }finally{rBtn.disabled=false;rBtn.textContent='✨ Aplicar ajuste'}
+  };
+  rBtn.onclick=()=>sendRefine(rInp.value);
+  rInp.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();sendRefine(rInp.value)}};
+  bl.querySelectorAll('.ref-q').forEach(b=>b.onclick=()=>{rInp.value=b.dataset.q;sendRefine(b.dataset.q)});
   $('#approve-gen').onclick=async()=>{
    const btn=$('#approve-gen');btn.disabled=true;btn.textContent='⏳ Gerando 5 criativos em imagem + 5 vídeos 9:16…';
    const approvedBumps=bumpsList.filter((_,idx)=>bl.querySelector(`.ap-bump[data-i="${idx}"]`)?.checked);

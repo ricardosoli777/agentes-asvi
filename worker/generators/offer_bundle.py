@@ -32,6 +32,201 @@ THEME_META = {
     "modela": ("#e2557b", "#fff", "#fff6f8", "#2b1220", "#f3e3e8", "🧬"),
 }
 
+PRODUCT_THEMES = {
+    "tech_dev": {
+        "id": "tech_dev",
+        "label": "Tech & Código (Dark Ciano)",
+        "cor": "#38bdf8",
+        "cor2": "#6366f1",
+        "btn_txt": "#04121f",
+        "bg": "#0b1020",
+        "escuro": "#070a14",
+        "fundo_desk": "#05070e",
+        "cor_preco": "#38bdf8",
+        "icon": "💻",
+        "page_dark": True,
+        "checkout_dark": True,
+        "font_display": "Space Grotesk",
+        "font_body": "Plus Jakarta Sans",
+        "google_fonts": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap",
+        "btn_radius": "12px",
+        "motif": "grid",
+        "badge": "TECH · CÓDIGO & SISTEMA",
+    },
+    "relationships": {
+        "id": "relationships",
+        "label": "Relacionamentos (Editorial Carmesim)",
+        "cor": "#c83e5b",
+        "cor2": "#f472b6",
+        "btn_txt": "#ffffff",
+        "bg": "#fdf6f5",
+        "escuro": "#2b1019",
+        "fundo_desk": "#f5e8ea",
+        "cor_preco": "#c83e5b",
+        "icon": "❤️",
+        "page_dark": False,
+        "checkout_dark": False,
+        "font_display": "Playfair Display",
+        "font_body": "Plus Jakarta Sans",
+        "google_fonts": "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap",
+        "btn_radius": "99px",
+        "motif": "editorial",
+        "badge": "RELACIONAMENTO & CONEXÃO",
+    },
+    "finance": {
+        "id": "finance",
+        "label": "Finanças & Negócios (Esmeralda + Ouro)",
+        "cor": "#0f766e",
+        "cor2": "#c89b3c",
+        "btn_txt": "#ffffff",
+        "bg": "#f6f8f6",
+        "escuro": "#0b1f1c",
+        "fundo_desk": "#e5ecea",
+        "cor_preco": "#0f766e",
+        "icon": "💼",
+        "page_dark": False,
+        "checkout_dark": False,
+        "font_display": "Playfair Display",
+        "font_body": "Inter",
+        "google_fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap",
+        "btn_radius": "10px",
+        "motif": "executive",
+        "badge": "ESTRATÉGIA & PATRIMÔNIO",
+    },
+    "health_wellness": {
+        "id": "health_wellness",
+        "label": "Saúde & Corpo (Botânico Fresh)",
+        "cor": "#059669",
+        "cor2": "#34d399",
+        "btn_txt": "#ffffff",
+        "bg": "#f3faf6",
+        "escuro": "#0d261d",
+        "fundo_desk": "#e0efe6",
+        "cor_preco": "#059669",
+        "icon": "🌿",
+        "page_dark": False,
+        "checkout_dark": False,
+        "font_display": "Outfit",
+        "font_body": "Plus Jakarta Sans",
+        "google_fonts": "https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap",
+        "btn_radius": "99px",
+        "motif": "organic",
+        "badge": "SAÚDE & VITALIDADE",
+    },
+    "beauty_nutra": {
+        "id": "beauty_nutra",
+        "label": "Beleza & Skincare (Editorial Luxo)",
+        "cor": "#be185d",
+        "cor2": "#f472b6",
+        "btn_txt": "#ffffff",
+        "bg": "#fff6f9",
+        "escuro": "#310d20",
+        "fundo_desk": "#f5e3eb",
+        "cor_preco": "#be185d",
+        "icon": "✨",
+        "page_dark": False,
+        "checkout_dark": False,
+        "font_display": "Cormorant Garamond",
+        "font_body": "Poppins",
+        "google_fonts": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Poppins:wght@400;600;700;800&display=swap",
+        "btn_radius": "99px",
+        "motif": "editorial",
+        "badge": "ESTÉTICA & AUTOCUIDADO",
+    },
+    "family_edu": {
+        "id": "family_edu",
+        "label": "Educação, Família & Pets (Cobalto)",
+        "cor": "#2563eb",
+        "cor2": "#f59e0b",
+        "btn_txt": "#ffffff",
+        "bg": "#f7f9fc",
+        "escuro": "#101e3d",
+        "fundo_desk": "#e4ebf5",
+        "cor_preco": "#2563eb",
+        "icon": "🎓",
+        "page_dark": False,
+        "checkout_dark": False,
+        "font_display": "Nunito",
+        "font_body": "Poppins",
+        "google_fonts": "https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Poppins:wght@400;600;700;800&display=swap",
+        "btn_radius": "16px",
+        "motif": "organic",
+        "badge": "APRENDIZADO GUIADO",
+    },
+    "creative_digital": {
+        "id": "creative_digital",
+        "label": "Produtos Digitais & Planners (Papelaria)",
+        "cor": "#7c3aed",
+        "cor2": "#5b8c6e",
+        "btn_txt": "#ffffff",
+        "bg": "#f7f4ec",
+        "escuro": "#1f1636",
+        "fundo_desk": "#ebe6d8",
+        "cor_preco": "#7c3aed",
+        "icon": "🧾",
+        "page_dark": False,
+        "checkout_dark": False,
+        "font_display": "DM Serif Display",
+        "font_body": "DM Sans",
+        "google_fonts": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap",
+        "btn_radius": "14px",
+        "motif": "editorial",
+        "badge": "TEMPLATES & PAPELARIA DIGITAL",
+    },
+    "mindset_selfhelp": {
+        "id": "mindset_selfhelp",
+        "label": "Literário & Autoajuda (Terracota Tátil)",
+        "cor": "#c85a17",
+        "cor2": "#f59e0b",
+        "btn_txt": "#ffffff",
+        "bg": "#fbf7f0",
+        "escuro": "#24140a",
+        "fundo_desk": "#efe5d8",
+        "cor_preco": "#c85a17",
+        "icon": "📚",
+        "page_dark": False,
+        "checkout_dark": False,
+        "font_display": "Fraunces",
+        "font_body": "Poppins",
+        "google_fonts": "https://fonts.googleapis.com/css2?family=Fraunces:wght@700;800;900&family=Poppins:wght@400;600;700;800&display=swap",
+        "btn_radius": "99px",
+        "motif": "editorial",
+        "badge": "MÉTODO & CLAREZA MENTAL",
+    },
+}
+
+_THEME_KEYWORDS = {
+    "tech_dev": ("python", "código", "codigo", "programa", "software", "saas", "dados", "automação", "automacao", "excel", "sql", "javascript", "react", "api", "algoritmo", "inteligência artificial", "inteligencia artificial", "dev", "tecnologia", "app "),
+    "relationships": ("relacionamento", "amor", "casal", "casamento", "sedução", "seducao", "conquista", "namoro", "paixão", "paixao", "marido", "esposa"),
+    "finance": ("finança", "financa", "dinheiro", "renda", "investir", "investimento", "bolsa", "orçamento", "orcamento", "vendas", "negócio", "negocio", "lucro", "trade", "milion", "riqueza"),
+    "health_wellness": ("dieta", "emagrec", "saúde", "saude", "treino", "fitness", "sono", "jejum", "mounjaro", "nutrição", "nutricao", "pilates", "yoga", "barriga", "peso"),
+    "beauty_nutra": ("rejuvenesc", "pele", "colágeno", "colageno", "gelatina", "beleza", "skincare", "cabelo", "estética", "estetica", "cosmético", "cosmetico", "rugas"),
+    "family_edu": ("filho", "pais", "criança", "crianca", "bebê", "bebe", "educação", "educacao", "idioma", "inglês", "ingles", "cachorro", "pet", "cão", "cao", "adestra", "escola"),
+    "creative_digital": ("planner", "etsy", "template", "planilha", "convite", "canva", "design", "arte", "imprimível", "imprimivel", "produto digital", "produtos digitais", "notion"),
+    "mindset_selfhelp": ("autoajuda", "self-help", "hábito", "habito", "overthinking", "foco", "ansiedade", "produtividade", "mente", "psicologia", "liderança", "lideranca", "let them"),
+}
+
+_AGENT_THEME_DEFAULT = {
+    "amazon": "mindset_selfhelp",
+    "dores": "family_edu",
+    "reclama": "family_edu",
+    "etsy": "creative_digital",
+    "app": "health_wellness",
+    "nutra": "beauty_nutra",
+    "modela": "health_wellness",
+}
+
+def resolve_product_theme(agent_id, offer_title="", niche="", offer_desc=""):
+    hay = f" {offer_title} {niche} {offer_desc} ".lower()
+    best_id, best_hits = None, 0
+    for tid, kws in _THEME_KEYWORDS.items():
+        hits = sum(1 for k in kws if k in hay)
+        if hits > best_hits:
+            best_id, best_hits = tid, hits
+    if not best_id:
+        best_id = _AGENT_THEME_DEFAULT.get(agent_id, "mindset_selfhelp")
+    return dict(PRODUCT_THEMES[best_id])
+
 def load_sample(agent_id):
     return json.load(open(os.path.join(SAMPLES, f"{agent_id}.json"), encoding="utf-8"))
 
@@ -136,7 +331,13 @@ def _extract_price(formato, default_price):
 def _fallback_cohesive_content(agent_id, offer_title, offer_desc, offer_price, niche, country, scraped_items, sample):
     lang = resolve_lang(agent_id, country)
     cur, p_basic, p_mid, p_old_b, p_old_c, p_b1, p_b2, p_up, _ = _currency_tuple(lang, country)
-    cor, btn_txt, bg, escuro, fundo_desk, icon = THEME_META.get(agent_id, THEME_META["amazon"])
+    theme = resolve_product_theme(agent_id, offer_title, niche, offer_desc)
+    cor = theme["cor"]
+    btn_txt = theme["btn_txt"]
+    bg = theme["bg"]
+    escuro = theme["escuro"]
+    fundo_desk = theme["fundo_desk"]
+    icon = theme["icon"]
     clean_niche = (niche or offer_title).split("(")[0].strip()
     top_refs = [it.get("h", "").split("—")[0].strip()[:45] for it in (scraped_items or [])[:3] if it.get("h")]
     ref_line = ", ".join(top_refs) if top_refs else clean_niche
@@ -198,7 +399,7 @@ def _fallback_cohesive_content(agent_id, offer_title, offer_desc, offer_price, n
             "fundoDesk": fundo_desk,
             "porBasico": f"{cur} {p_basic}",
             "garDias": "7",
-            "corPreco": "#16a34a",
+            "corPreco": theme["cor_preco"],
             "barra": f"🔥 {offer_title} · acesso imediato · pagamento único",
             "selo": f"✨ {clean_niche} • 7 dias práticos",
             "checks": ["10 minutos por dia no celular", "Baseado nos líderes do tema", "Área de membros com login por e-mail", "Pagamento único, sem assinatura"],
@@ -303,7 +504,7 @@ def _fallback_cohesive_content(agent_id, offer_title, offer_desc, offer_price, n
         bumps = dict(sample.get("BUMPS") or {"lang": "en", "itens": []})
         upsell = {"titulo": f"{clean_niche} 30-Day Mastery Bundle", "formato": f"Upsell · {cur} {p_up}", "sub": f"Advanced toolkit for {offer_title}.", "de": f"{cur} 97", "por": f"{cur} {p_up}", "beneficios": ["4 deep-dive lessons", "30-day continuity roadmap", "Instant access"]}
 
-    return {"PAGE": page, "PX": px, "MEMB": memb, "BUMPS": bumps, "UPSELL": upsell, "lang": lang}
+    return {"PAGE": page, "PX": px, "MEMB": memb, "BUMPS": bumps, "UPSELL": upsell, "THEME": theme, "lang": lang}
 
 def build_cohesive_offer(agent_id, idea, niche, country, scraped_items, sample):
     offer_title = idea.get("titulo") or sample["AGENT"]["entrega"]["nome"]
@@ -321,6 +522,7 @@ def build_cohesive_offer(agent_id, idea, niche, country, scraped_items, sample):
     )
     if is_default and not llm.has_key():
         lang = resolve_lang(agent_id, country)
+        theme = resolve_product_theme(agent_id, offer_title, niche, offer_desc)
         upsell = {
             "titulo": f"{offer_title} · Próximo Nível (30 Dias)" if lang == "pt-BR" else f"{offer_title} · 30-Day Pro Pack",
             "formato": f"Upsell · {cur} {CURRENCIES.get(country, CURRENCIES['us'])[7]}",
@@ -336,6 +538,7 @@ def build_cohesive_offer(agent_id, idea, niche, country, scraped_items, sample):
             "MEMB": dict(sample["MEMB"]),
             "BUMPS": dict(sample.get("BUMPS") or {"lang": lang[:2], "itens": []}),
             "UPSELL": upsell,
+            "THEME": theme,
             "lang": lang,
         }
 
@@ -386,30 +589,50 @@ def build_cohesive_offer(agent_id, idea, niche, country, scraped_items, sample):
     fb["mode"] = mode
     return fb
 
-def render_banner_svg(title, niche, price, cor, out_path):
+def render_banner_svg(title, niche, price, cor, out_path, theme=None):
+    th = theme or {}
+    c1 = th.get("cor") or cor or "#f26b1d"
+    c2 = th.get("cor2") or c1
+    bg_dark = th.get("escuro") or "#0b0d12"
+    motif = th.get("motif", "editorial")
+    badge = _html.escape((th.get("badge") or (niche or "").split("(")[0].strip()[:36]).upper())
     t = _html.escape(title[:52])
-    n = _html.escape((niche or "").split("(")[0].strip()[:36].upper())
     p = _html.escape(price)
+    fdisp = _html.escape(th.get("font_display", "Poppins"))
+
+    motif_svg = ""
+    if motif == "grid":
+        lines = "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="768" stroke="{c1}" stroke-opacity="0.11" stroke-width="1"/>' for x in range(80, 1376, 80))
+        lines += "".join(f'<line x1="0" y1="{y}" x2="1376" y2="{y}" stroke="{c1}" stroke-opacity="0.11" stroke-width="1"/>' for y in range(80, 768, 80))
+        motif_svg = lines + '<circle cx="1210" cy="110" r="9" fill="#ef4444"/><circle cx="1238" cy="110" r="9" fill="#f59e0b"/><circle cx="1266" cy="110" r="9" fill="#22c55e"/>'
+    elif motif == "executive":
+        motif_svg = f'<rect x="82" y="82" width="1212" height="604" rx="22" fill="none" stroke="{c2}" stroke-opacity="0.38" stroke-width="1.5"/>'
+    elif motif == "organic":
+        motif_svg = f'<circle cx="1180" cy="160" r="220" fill="{c2}" fill-opacity="0.12"/><circle cx="180" cy="680" r="190" fill="{c1}" fill-opacity="0.10"/>'
+    else:
+        motif_svg = f'<line x1="110" y1="215" x2="1266" y2="215" stroke="{c2}" stroke-opacity="0.24" stroke-width="1.5"/>'
+
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1376" height="768" viewBox="0 0 1376 768">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b0d12"/>
-      <stop offset="100%" stop-color="#171c26"/>
+      <stop offset="0%" stop-color="{bg_dark}"/>
+      <stop offset="100%" stop-color="#151b28"/>
     </linearGradient>
     <radialGradient id="gl" cx="80%" cy="25%" r="60%">
-      <stop offset="0%" stop-color="{cor}" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="{cor}" stop-opacity="0"/>
+      <stop offset="0%" stop-color="{c1}" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="{c2}" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="1376" height="768" fill="url(#bg)"/>
   <rect width="1376" height="768" fill="url(#gl)"/>
-  <rect x="64" y="64" width="1248" height="640" rx="28" fill="none" stroke="{cor}" stroke-opacity="0.35" stroke-width="2"/>
-  <rect x="110" y="130" width="380" height="44" rx="22" fill="{cor}" fill-opacity="0.18" stroke="{cor}" stroke-opacity="0.5"/>
-  <text x="300" y="159" text-anchor="middle" fill="{cor}" font-family="Poppins,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2">{n or "OFERTA LOW TICKET"}</text>
-  <text x="110" y="295" fill="#eef1f6" font-family="Poppins,Arial,sans-serif" font-size="60" font-weight="800">{t}</text>
-  <text x="110" y="370" fill="#8b93a5" font-family="Poppins,Arial,sans-serif" font-size="28" font-weight="500">Acesso imediato · Área de membros inclusa · Pagamento único</text>
-  <rect x="110" y="460" width="290" height="106" rx="20" fill="{cor}"/>
-  <text x="255" y="527" text-anchor="middle" fill="#0b0d12" font-family="Poppins,Arial,sans-serif" font-size="44" font-weight="900">{p}</text>
+  {motif_svg}
+  <rect x="64" y="64" width="1248" height="640" rx="28" fill="none" stroke="{c1}" stroke-opacity="0.42" stroke-width="2.5"/>
+  <rect x="110" y="130" width="440" height="44" rx="22" fill="{c1}" fill-opacity="0.18" stroke="{c1}" stroke-opacity="0.5"/>
+  <text x="330" y="159" text-anchor="middle" fill="{c1}" font-family="Poppins,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2">{badge}</text>
+  <text x="110" y="295" fill="#eef1f6" font-family="{fdisp},Poppins,Arial,sans-serif" font-size="58" font-weight="800">{t}</text>
+  <text x="110" y="370" fill="#9aa4b5" font-family="Poppins,Arial,sans-serif" font-size="27" font-weight="500">Acesso imediato · Área de membros inclusa · Pagamento único</text>
+  <rect x="110" y="460" width="290" height="106" rx="20" fill="{c1}"/>
+  <text x="255" y="527" text-anchor="middle" fill="{_html.escape(th.get('btn_txt', '#0b0d12'))}" font-family="Poppins,Arial,sans-serif" font-size="44" font-weight="900">{p}</text>
   <text x="440" y="505" fill="#3ddc84" font-family="Poppins,Arial,sans-serif" font-size="24" font-weight="700">✓ Entrega automática por e-mail</text>
   <text x="440" y="545" fill="#cfd5e2" font-family="Poppins,Arial,sans-serif" font-size="22">✓ Garantia total · Compra segura</text>
 </svg>'''
@@ -435,13 +658,35 @@ def write_checkout_page(out_dir, bundle, checkout_model="1step"):
     chk_dir = os.path.join(out_dir, "checkout")
     os.makedirs(chk_dir, exist_ok=True)
     page = bundle["PAGE"]
+    theme = bundle.get("THEME") or resolve_product_theme(bundle.get("agent_id", "amazon"), page.get("nome", ""), bundle.get("niche", ""))
     bumps = bundle["BUMPS"].get("itens", [])
     upsell = bundle.get("UPSELL") or {}
-    cor = page.get("cor", "#22c55e")
+    cor = theme.get("cor") or page.get("cor", "#22c55e")
+    cor2 = theme.get("cor2") or cor
+    btn_txt = theme.get("btn_txt") or page.get("btnTxt", "#ffffff")
+    btn_radius = theme.get("btn_radius", "12px")
+    fdisp = theme.get("font_display", "Poppins")
+    fbody = theme.get("font_body", "Poppins")
+    gfonts = theme.get("google_fonts") or "https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap"
+    dark = bool(theme.get("checkout_dark"))
+
+    body_bg = theme.get("fundo_desk", "#070b14") if dark else (theme.get("fundo_desk") or "#f4f6f9")
+    wrap_bg = "#101726" if dark else "#ffffff"
+    wrap_bdr = "#1f2a40" if dark else "#e4e8ef"
+    txt_col = "#eef2f8" if dark else "#141923"
+    mut_col = "#94a3b8" if dark else "#5a6577"
+    inp_bg = "#0b1120" if dark else "#ffffff"
+    inp_bdr = "#24324b" if dark else "#d7dde6"
+    tab_bg = "#0f172a" if dark else "#ffffff"
+    tab_bdr = "#24324b" if dark else "#e2e6ee"
+    ob_bg = "#141e33" if dark else f"{cor}0d"
+    ob_bdr = cor2 if dark else cor
+
     nome = _html.escape(page["nome"])
     por = _html.escape(page["por"])
     banner = page["banner"]
     base_val = _parse_money(page["por"])
+    gar_dias = str((bundle.get("PX") or {}).get("garDias") or "7")
 
     bumps_html = ""
     for i, b in enumerate(bumps):
@@ -460,36 +705,37 @@ def write_checkout_page(out_dir, bundle, checkout_model="1step"):
 
     html = f'''<!DOCTYPE html><html lang="{page.get('lang','pt-BR')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checkout · {nome}</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="{_html.escape(gfonts)}" rel="stylesheet">
 <style>
-*{{box-sizing:border-box}}body{{margin:0;background:#f4f6f9;color:#141923;font-family:Poppins,sans-serif;padding:24px 16px}}
-.wrap{{max-width:540px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.08);border:1px solid #e4e8ef}}
+*{{box-sizing:border-box}}body{{margin:0;background:{body_bg};color:{txt_col};font-family:'{fbody}',Poppins,sans-serif;padding:24px 16px}}
+.wrap{{max-width:540px;margin:0 auto;background:{wrap_bg};border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.22);border:1px solid {wrap_bdr}}}
 .ban{{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#0b0d12}}
-.bd{{padding:22px}}.tag{{display:inline-block;background:{cor}22;color:{cor};font:700 11px Poppins,sans-serif;padding:4px 10px;border-radius:99px}}
-h1{{font-size:21px;margin:8px 0 4px}}.sub{{color:#5a6577;font-size:13px;margin:0 0 16px}}
-.sec{{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:#5a6577;font-weight:700;margin:18px 0 8px}}
-input.inp{{width:100%;padding:11px 13px;border:1px solid #d7dde6;border-radius:10px;font:400 14px Poppins,sans-serif;margin-bottom:10px}}
+.bd{{padding:22px}}.tag-row{{display:flex;gap:8px;flex-wrap:wrap;align-items:center}}.tag{{display:inline-block;background:{cor}22;color:{cor};font:700 11px '{fbody}',Poppins,sans-serif;padding:4px 10px;border-radius:99px}}
+.tbadge{{font:600 11px '{fbody}',Poppins,sans-serif;color:{mut_col}}}
+h1,h3{{font-family:'{fdisp}',Poppins,sans-serif}}h1{{font-size:22px;margin:10px 0 4px}}.sub{{color:{mut_col};font-size:13px;margin:0 0 16px}}
+.sec{{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:{mut_col};font-weight:700;margin:18px 0 8px}}
+input.inp{{width:100%;padding:11px 13px;border:1px solid {inp_bdr};background:{inp_bg};color:{txt_col};border-radius:10px;font:400 14px '{fbody}',Poppins,sans-serif;margin-bottom:10px}}
 .tabs{{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}}
-.tab{{padding:10px;border:2px solid #e2e6ee;border-radius:10px;background:#fff;font:700 13px Poppins,sans-serif;cursor:pointer}}
-.tab.on{{border-color:{cor};background:{cor}12;color:{cor}}}
-.ob-chk{{display:flex;gap:12px;align-items:center;padding:12px;border:2px dashed #f59e0b;background:#fffbeb;border-radius:12px;margin-bottom:10px;cursor:pointer}}
-.ob-chk img{{width:54px;height:54px;border-radius:8px;object-fit:cover}}.ob-chk b{{display:block;font-size:13.5px}}.ob-chk small{{display:block;font-size:12px;color:#5a6577}}.ob-chk .pr{{font-weight:800;color:#16a34a;font-size:13px}}
-.tot{{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid #e6eaf0;margin-top:12px;font-size:16px}}
-.cta{{width:100%;padding:15px;border:0;border-radius:12px;background:#22c55e;color:#05210f;font:800 16px Poppins,sans-serif;cursor:pointer}}
-.up-box{{position:fixed;inset:0;background:rgba(10,13,20,.78);display:none;align-items:center;justify-content:center;padding:18px;z-index:99}}
-.up-box.open{{display:flex}}.up-card{{background:#fff;border-radius:18px;padding:24px;max-width:440px;width:100%}}.up-card ul{{padding-left:18px;font-size:13px}}.up-pr{{font-size:18px;margin:12px 0}}
-.skip{{margin-top:8px;width:100%;background:transparent;border:0;color:#64748b;font:600 13px Poppins,sans-serif;cursor:pointer}}
+.tab{{padding:10px;border:2px solid {tab_bdr};border-radius:10px;background:{tab_bg};color:{txt_col};font:700 13px '{fbody}',Poppins,sans-serif;cursor:pointer}}
+.tab.on{{border-color:{cor};background:{cor}18;color:{cor}}}
+.ob-chk{{display:flex;gap:12px;align-items:center;padding:12px;border:2px dashed {ob_bdr};background:{ob_bg};border-radius:12px;margin-bottom:10px;cursor:pointer}}
+.ob-chk img{{width:54px;height:54px;border-radius:8px;object-fit:cover}}.ob-chk b{{display:block;font-size:13.5px;color:{txt_col}}}.ob-chk small{{display:block;font-size:12px;color:{mut_col}}}.ob-chk .pr{{font-weight:800;color:{cor};font-size:13px}}
+.tot{{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid {wrap_bdr};margin-top:12px;font-size:16px}}
+.cta{{width:100%;padding:15px;border:0;border-radius:{btn_radius};background:{cor};color:{btn_txt};font:800 16px '{fbody}',Poppins,sans-serif;cursor:pointer;box-shadow:0 10px 26px {cor}44}}
+.up-box{{position:fixed;inset:0;background:rgba(10,13,20,.82);display:none;align-items:center;justify-content:center;padding:18px;z-index:99}}
+.up-box.open{{display:flex}}.up-card{{background:{wrap_bg};color:{txt_col};border:1px solid {wrap_bdr};border-radius:18px;padding:24px;max-width:440px;width:100%}}.up-card ul{{padding-left:18px;font-size:13px}}.up-pr{{font-size:18px;margin:12px 0}}
+.skip{{margin-top:8px;width:100%;background:transparent;border:0;color:{mut_col};font:600 13px '{fbody}',Poppins,sans-serif;cursor:pointer}}
 </style></head><body>
 <div class="wrap"><img class="ban" src="{banner}" alt="">
-<div class="bd"><span class="tag">MODELO DE CHECKOUT · {checkout_model.upper()}</span>
-<h1>{nome}</h1><p class="sub">Acesso imediato no seu e-mail · Garantia total</p>
+<div class="bd"><div class="tag-row"><span class="tag">MODELO DE CHECKOUT · {checkout_model.upper()}</span><span class="tbadge">{_html.escape(theme.get('icon',''))} {_html.escape(theme.get('label',''))}</span></div>
+<h1>{nome}</h1><p class="sub">Acesso imediato no seu e-mail · Garantia total de {gar_dias} dias</p>
 <div class="sec">1. Seus dados</div>
 <input class="inp" type="text" placeholder="Seu nome completo"><input class="inp" type="email" placeholder="Seu melhor e-mail (para receber o acesso)">
 <div class="sec">2. Pagamento</div>
 <div class="tabs"><button type="button" class="tab on" onclick="this.classList.add('on');this.nextElementSibling.classList.remove('on')">⚡ Pix (aprovação na hora)</button><button type="button" class="tab" onclick="this.classList.add('on');this.previousElementSibling.classList.remove('on')">💳 Cartão de Crédito</button></div>
 {f'<div class="sec">3. Aproveite também (Order Bumps)</div>{bumps_html}' if bumps_html else ''}
 <div class="tot"><span>Total hoje</span><b id="tot">{por}</b></div>
-<button type="button" class="cta" onclick="const m=document.getElementById('up-modal');if(m)m.classList.add('open');else alert('Checkout de demonstração concluído!')">Finalizar compra →</button>
+<button type="button" class="cta" onclick="const m=document.getElementById('up-modal');if(m)m.classList.add('open');else alert('Checkout de demonstração concluído!')">{_html.escape(page.get('cta') or 'Finalizar compra →')}</button>
 </div></div>{up_html}
 <script>
 const base={base_val}, ref={json.dumps(page['por'])};
@@ -500,6 +746,31 @@ document.querySelectorAll('.bchk').forEach(c=>c.onchange=()=>{{let t=base;docume
 
 def _write_data_and_html(out_dir, agent_id, bundle, mp_patch):
     px_out = dict(bundle["PX"])
+    theme = bundle.get("THEME") or resolve_product_theme(agent_id, bundle["PAGE"].get("nome", ""), bundle.get("niche", ""))
+    gfonts = theme.get("google_fonts") or "https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap"
+    fdisp = theme.get("font_display", "Poppins")
+    fbody = theme.get("font_body", "Poppins")
+    bradius = theme.get("btn_radius", "99px")
+    cor = theme.get("cor") or bundle["PAGE"].get("cor", "#2f9e6b")
+    dark_css = ""
+    if theme.get("page_dark"):
+        dark_css = f"""
+body{{color:#eef2f8 !important;background:{theme.get('fundo_desk','#05070e')} !important}}
+.pg{{background:{theme.get('bg','#0b1020')} !important;border:1px solid #1e293b;box-shadow:0 0 80px rgba(0,0,0,.65) !important}}
+.alt{{background:#0f172a !important}}
+.tint{{background:color-mix(in srgb,{cor} 10%,#0b1020) !important}}
+.lead,.hero p,.mods p,.faq p,.nums span,.seg{{color:#94a3b8 !important}}
+.checks div,.nums div,.ben div,.mods details,.passos div,.calc,.faq details,.gar,.card,.plan,.bump{{background:#111827 !important;border-color:#1f2a40 !important;color:#e2e8f0 !important}}
+.mq span{{background:#111827 !important;border-color:#26334d !important;color:#e2e8f0 !important}}
+.selo{{background:color-mix(in srgb,{cor} 18%,#0b1020) !important}}
+"""
+    theme_style = f"""<style id="theme-override">
+body{{font-family:'{fbody}',Poppins,system-ui,sans-serif !important}}
+h1,h2,h3,.hero h1,.mods summary{{font-family:'{fdisp}',Poppins,system-ui,sans-serif !important}}
+.cta{{border-radius:{bradius} !important}}
+{dark_css}
+</style>"""
+
     js_lines = [
         f"window.PAGE = {json.dumps(bundle['PAGE'], ensure_ascii=False)};",
         f"window.PX = {json.dumps(px_out, ensure_ascii=False)};",
@@ -511,13 +782,13 @@ def _write_data_and_html(out_dir, agent_id, bundle, mp_patch):
     ]
     open(os.path.join(out_dir, "data.js"), "w", encoding="utf-8").write("\n".join(js_lines) + "\n")
 
-    pag_html = """<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet"></head>
-<body><script src="/assets/media.js"></script><script src="/assets/px-lang.js"></script><script src="/assets/media-paginas.js"></script><script src="/assets/bumps.js"></script><script src="../data.js"></script><script src="/assets/page.js"></script></body></html>"""
+    pag_html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="{_html.escape(gfonts)}" rel="stylesheet"></head>
+<body><script src="/assets/media.js"></script><script src="/assets/px-lang.js"></script><script src="/assets/media-paginas.js"></script><script src="/assets/bumps.js"></script><script src="../data.js"></script><script src="/assets/page.js"></script>{theme_style}</body></html>"""
     open(os.path.join(out_dir, "pagina", "index.html"), "w", encoding="utf-8").write(pag_html)
 
-    mem_html = """<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"></head>
+    mem_html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="{_html.escape(gfonts)}" rel="stylesheet"></head>
 <body><script src="/assets/media.js"></script><script src="/assets/bumps.js"></script><script src="../data.js"></script><script src="/assets/members.js"></script></body></html>"""
     open(os.path.join(out_dir, "membros", "index.html"), "w", encoding="utf-8").write(mem_html)
 
@@ -536,6 +807,7 @@ def write_run_site(agent_id, run_id, bundle):
         bundle["PAGE"]["por"],
         bundle["PAGE"]["cor"],
         banner_path,
+        theme=bundle.get("THEME"),
     )
     if bundle.get("AGENT", {}).get("entrega"):
         bundle["AGENT"]["entrega"]["banner"] = banner_url
@@ -661,7 +933,235 @@ def generate_bundle(agent_id, scraped_partial, niche="", country="us", idea_inde
         "MEMB": cohesive["MEMB"],
         "BUMPS": cohesive["BUMPS"],
         "UPSELL": cohesive["UPSELL"],
+        "THEME": cohesive.get("THEME") or resolve_product_theme(agent_id, cohesive["PAGE"]["nome"], niche),
         "QUIZ": dict(sample["QUIZ"]) if sample.get("QUIZ") else None,
+    }
+
+_COLOR_WORDS = {
+    "azul": ("#2563eb", "#ffffff"),
+    "ciano": ("#06b6d4", "#04161c"),
+    "roxo": ("#7c3aed", "#ffffff"),
+    "violeta": ("#7c3aed", "#ffffff"),
+    "verde": ("#10b981", "#052116"),
+    "esmeralda": ("#059669", "#ffffff"),
+    "vermelho": ("#dc2626", "#ffffff"),
+    "carmesim": ("#c83e5b", "#ffffff"),
+    "rosa": ("#ec4899", "#ffffff"),
+    "dourado": ("#d97706", "#ffffff"),
+    "ouro": ("#ca8a04", "#0f0a00"),
+    "laranja": ("#f26b1d", "#ffffff"),
+    "amarelo": ("#eab308", "#111111"),
+    "preto": ("#0f172a", "#ffffff"),
+}
+
+def _apply_deterministic_refinement(bundle, message):
+    msg_low = message.lower()
+    changes = []
+    theme = bundle.setdefault("THEME", resolve_product_theme(bundle.get("agent_id", "amazon"), bundle["PAGE"].get("nome", ""), bundle.get("niche", "")))
+    page = bundle["PAGE"]
+    px = bundle["PX"]
+    memb = bundle["MEMB"]
+
+    # Explicit hex color
+    m_hex = re.search(r"#([0-9a-fA-F]{6})\b", message)
+    if m_hex:
+        hx = "#" + m_hex.group(1).lower()
+        theme["cor"] = hx
+        theme["cor_preco"] = hx
+        changes.append(f"Cor principal alterada para {hx}")
+    else:
+        for word, (hx, btxt) in _COLOR_WORDS.items():
+            if re.search(rf"\b{word}\b", msg_low):
+                theme["cor"] = hx
+                theme["btn_txt"] = btxt
+                theme["cor_preco"] = hx
+                changes.append(f"Paleta ajustada para {word} ({hx})")
+                break
+
+    # Dark / light mode triggers
+    want_dark = any(w in msg_low for w in ("escuro", "dark", "noturno", "preto"))
+    want_light = any(w in msg_low for w in ("claro", "light", "branco"))
+    on_chk = "checkout" in msg_low
+    on_pag = "página" in msg_low or "pagina" in msg_low or "vendas" in msg_low
+    if want_dark:
+        if on_chk or not on_pag:
+            theme["checkout_dark"] = True
+            changes.append("Modo escuro ativado no Checkout")
+        if on_pag or not on_chk:
+            theme["page_dark"] = True
+            theme["bg"] = "#0b1020"
+            theme["fundo_desk"] = "#05070e"
+            changes.append("Modo escuro ativado na Página de Vendas")
+    elif want_light:
+        if on_chk or not on_pag:
+            theme["checkout_dark"] = False
+            changes.append("Modo claro ativado no Checkout")
+        if on_pag or not on_chk:
+            theme["page_dark"] = False
+            theme["bg"] = "#fbf8f3"
+            theme["fundo_desk"] = "#eceef2"
+            changes.append("Modo claro ativado na Página de Vendas")
+
+    # Price change
+    m_price = re.search(r"(R\$\s*\d+(?:[.,]\d{2})?|US\$\s*\d+(?:[.,]\d{2})?|€\s*\d+(?:[.,]\d{2})?)", message, re.I)
+    if m_price:
+        new_p = m_price.group(1).strip()
+        page["por"] = new_p
+        if isinstance(px.get("planos"), dict) and isinstance(px["planos"].get("premium"), dict):
+            px["planos"]["premium"]["por"] = new_p
+        if bundle.get("AGENT", {}).get("entrega"):
+            bundle["AGENT"]["entrega"]["resumo"] = f"{new_p} · {bundle['AGENT']['entrega'].get('resumo', '').split('·')[-1].strip()}"
+        changes.append(f"Preço atualizado para {new_p}")
+
+    # Guarantee days
+    m_gar = re.search(r"(\d+)\s*dias\s*(?:de\s*)?garantia|garantia\s*(?:de\s*)?(\d+)\s*dias", msg_low)
+    if m_gar:
+        dias = m_gar.group(1) or m_gar.group(2)
+        px["garDias"] = dias
+        page["garTitulo"] = f"Garantia incondicional de {dias} dias"
+        changes.append(f"Garantia atualizada para {dias} dias")
+
+    # 1-step / 2-step checkout
+    if "2-step" in msg_low or "2 step" in msg_low or "duas etapas" in msg_low:
+        bundle["checkout_model"] = "2step"
+        changes.append("Modelo de Checkout alterado para 2-Step")
+    elif "1-step" in msg_low or "1 step" in msg_low or "uma etapa" in msg_low:
+        bundle["checkout_model"] = "1step"
+        changes.append("Modelo de Checkout alterado para 1-Step")
+
+    # Sync theme properties to PAGE/PX/MEMB
+    page["cor"] = theme["cor"]
+    page["btnTxt"] = theme["btn_txt"]
+    page["bg"] = theme["bg"]
+    px["escuro"] = theme.get("escuro", px.get("escuro", "#14141a"))
+    px["fundoDesk"] = theme.get("fundo_desk", px.get("fundo_desk", "#ececec"))
+    px["corPreco"] = theme.get("cor_preco", theme["cor"])
+    memb["cor"] = theme["cor"]
+    memb["btnTxt"] = theme["btn_txt"]
+    return changes
+
+def refine_offer(agent_id, run_id, message):
+    import time
+    from generators import creatives as cr
+    out_dir = os.path.join(ROOT, "worker", "out", agent_id, run_id)
+    bpath = os.path.join(out_dir, "bundle.json")
+    if not os.path.exists(bpath):
+        raise FileNotFoundError(f"Bundle não encontrado para {agent_id}/{run_id}")
+    bundle = json.load(open(bpath, encoding="utf-8"))
+    if not bundle.get("THEME"):
+        bundle["THEME"] = resolve_product_theme(agent_id, bundle["PAGE"].get("nome", ""), bundle.get("niche", ""))
+
+    changes = []
+    reply = ""
+    if llm.has_key():
+        try:
+            snap = {
+                "nome": bundle["PAGE"].get("nome"),
+                "headline": bundle["PAGE"].get("headline"),
+                "sub": bundle["PAGE"].get("sub"),
+                "cta": bundle["PAGE"].get("cta"),
+                "por": bundle["PAGE"].get("por"),
+                "de": bundle["PAGE"].get("de"),
+                "topo": bundle["PAGE"].get("topo"),
+                "garDias": bundle["PX"].get("garDias", "7"),
+                "checkout_model": bundle.get("checkout_model", "1step"),
+                "theme": {k: bundle["THEME"].get(k) for k in ("id", "label", "cor", "cor2", "btn_txt", "bg", "escuro", "fundo_desk", "page_dark", "checkout_dark", "btn_radius")},
+                "bumps": [{"t": b.get("t"), "p": b.get("p"), "por": b.get("por")} for b in bundle.get("BUMPS", {}).get("itens", [])],
+                "upsell": {"titulo": (bundle.get("UPSELL") or {}).get("titulo"), "sub": (bundle.get("UPSELL") or {}).get("sub"), "por": (bundle.get("UPSELL") or {}).get("por")},
+            }
+            res = llm.generate_json(
+                "Você é o agente diretor de oferta de Agentes ASVI. Aplique exatamente os ajustes pedidos pelo usuário na Página de Vendas e no Checkout.",
+                f"Pedido do usuário: {message}\n\nEstado atual (JSON):\n{json.dumps(snap, ensure_ascii=False)}\n\n"
+                "Retorne JSON com: 'reply' (curta em pt-BR confirmando o que mudou), 'changes' (lista de strings curtas), "
+                "'page_patch' (apenas chaves alteradas de nome, headline, sub, cta, por, de, topo, garTitulo), "
+                "'garDias' (string opcional), 'checkout_model' ('1step' ou '2step' opcional), "
+                "'theme_patch' (chaves opcionais: cor, cor2, btn_txt, bg, escuro, fundo_desk, page_dark bool, checkout_dark bool, btn_radius), "
+                "'bumps_patch' (lista opcional), 'upsell_patch' (objeto opcional).",
+                "{reply, changes, page_patch, garDias, checkout_model, theme_patch, bumps_patch, upsell_patch}",
+            )
+            if isinstance(res, dict):
+                reply = res.get("reply") or ""
+                if isinstance(res.get("changes"), list):
+                    changes.extend([str(x) for x in res["changes"] if x])
+                tp = res.get("theme_patch") or {}
+                for k, v in tp.items():
+                    if k in bundle["THEME"] and v is not None:
+                        bundle["THEME"][k] = v
+                if "cor" in tp and "cor_preco" not in tp:
+                    bundle["THEME"]["cor_preco"] = tp["cor"]
+                pp = res.get("page_patch") or {}
+                for k in ("nome", "headline", "sub", "cta", "por", "de", "topo", "garTitulo"):
+                    if pp.get(k):
+                        bundle["PAGE"][k] = pp[k]
+                if pp.get("nome"):
+                    bundle["MEMB"]["nome"] = pp["nome"]
+                    if bundle.get("AGENT", {}).get("entrega"):
+                        bundle["AGENT"]["entrega"]["nome"] = pp["nome"]
+                if pp.get("por") and isinstance(bundle["PX"].get("planos"), dict) and isinstance(bundle["PX"]["planos"].get("premium"), dict):
+                    bundle["PX"]["planos"]["premium"]["por"] = pp["por"]
+                if res.get("garDias"):
+                    bundle["PX"]["garDias"] = str(res["garDias"])
+                if res.get("checkout_model") in ("1step", "2step"):
+                    bundle["checkout_model"] = res["checkout_model"]
+                if isinstance(res.get("bumps_patch"), list):
+                    itens = bundle.get("BUMPS", {}).get("itens", [])
+                    for idx, bp in enumerate(res["bumps_patch"][:len(itens)]):
+                        if isinstance(bp, dict):
+                            for k in ("t", "p", "por", "de"):
+                                if bp.get(k):
+                                    itens[idx][k] = bp[k]
+                if isinstance(res.get("upsell_patch"), dict) and bundle.get("UPSELL"):
+                    for k in ("titulo", "sub", "por", "de"):
+                        if res["upsell_patch"].get(k):
+                            bundle["UPSELL"][k] = res["upsell_patch"][k]
+        except Exception:
+            pass
+
+    det_changes = _apply_deterministic_refinement(bundle, message)
+    for c in det_changes:
+        if c not in changes:
+            changes.append(c)
+
+    if not changes:
+        changes.append("Visual e copy sincronizados com a identidade do produto")
+    if not reply:
+        reply = "✓ Ajustes aplicados na Página de Vendas e no Checkout: " + "; ".join(changes) + "."
+
+    url_prefix = f"/out/{agent_id}/{run_id}"
+    banner_path = os.path.join(out_dir, "banner.svg")
+    render_banner_svg(
+        bundle["PAGE"]["nome"],
+        bundle.get("niche") or agent_id,
+        bundle["PAGE"]["por"],
+        bundle["PAGE"]["cor"],
+        banner_path,
+        theme=bundle.get("THEME"),
+    )
+    if bundle.get("mode") != "default_sample":
+        mp_patch, _ = cr.generate_page_visuals(bundle, out_dir, url_prefix)
+        bundle["PAGE"]["imgs"] = mp_patch["paginas"]
+        bundle["mp_patch"] = mp_patch
+    else:
+        mp_patch = bundle.get("mp_patch")
+
+    _write_data_and_html(out_dir, agent_id, bundle, mp_patch)
+    write_checkout_page(out_dir, bundle, checkout_model=bundle.get("checkout_model", "1step"))
+    json.dump(bundle, open(bpath, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+    ts = int(time.time())
+    return {
+        "ok": True,
+        "reply": reply,
+        "changes": changes,
+        "theme": bundle["THEME"],
+        "entrega": bundle["AGENT"]["entrega"],
+        "bumps": bundle["BUMPS"],
+        "upsell": bundle.get("UPSELL"),
+        "checkout_model": bundle.get("checkout_model", "1step"),
+        "paginaUrl": f"{url_prefix}/pagina/?v={ts}",
+        "checkoutUrl": f"{url_prefix}/checkout/?v={ts}",
+        "membrosUrl": f"{url_prefix}/membros/?v={ts}",
+        "bannerUrl": f"{url_prefix}/banner.svg?v={ts}",
     }
 
 def write_run_output(agent_id, run_id, bundle):

@@ -16,28 +16,50 @@ def _wrap(txt, width=24, max_lines=3):
     lines = textwrap.wrap(str(txt or "").strip(), width=width)
     return lines[:max_lines] or [""]
 
-def _svg_card(w, h, badge, title, subtitle, footer, cor="#f26b1d", bg1="#0b0d12", bg2="#171c26", light=False):
+def _svg_card(w, h, badge, title, subtitle, footer, cor="#f26b1d", bg1="#0b0d12", bg2="#171c26", light=False, cor2=None, motif="editorial", font_display="Poppins"):
     fg = "#11161f" if light else "#eef1f6"
     mut = "#536073" if light else "#9aa4b5"
     b_fg = "#fff" if light else "#0b0d12"
+    c2 = cor2 or cor
+    ff = f"{_html.escape(font_display)}, Poppins, Arial, sans-serif"
     fill_bg = f'<rect width="{w}" height="{h}" fill="#ffffff"/>' if light else (
         f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="{bg1}"/><stop offset="100%" stop-color="{bg2}"/></linearGradient>'
-        f'<radialGradient id="r" cx="82%" cy="18%" r="60%"><stop offset="0%" stop-color="{cor}" stop-opacity="0.32"/><stop offset="100%" stop-color="{cor}" stop-opacity="0"/></radialGradient></defs>'
+        f'<radialGradient id="r" cx="82%" cy="18%" r="60%"><stop offset="0%" stop-color="{cor}" stop-opacity="0.32"/><stop offset="100%" stop-color="{c2}" stop-opacity="0"/></radialGradient></defs>'
         f'<rect width="{w}" height="{h}" fill="url(#g)"/><rect width="{w}" height="{h}" fill="url(#r)"/>'
     )
     pad = int(w * 0.08)
+    motif_svg = ""
+    if motif == "grid":
+        step = max(48, w // 14)
+        grid_lines = "".join(
+            f'<line x1="{x}" y1="0" x2="{x}" y2="{h}" stroke="{cor}" stroke-opacity="0.09" stroke-width="1"/>'
+            for x in range(step, w, step)
+        ) + "".join(
+            f'<line x1="0" y1="{y}" x2="{w}" y2="{y}" stroke="{cor}" stroke-opacity="0.09" stroke-width="1"/>'
+            for y in range(step, h, step)
+        )
+        dx = w - pad - 54
+        dy = pad // 2 + 24
+        dots = f'<circle cx="{dx}" cy="{dy}" r="6" fill="#ef4444" fill-opacity="0.8"/><circle cx="{dx+20}" cy="{dy}" r="6" fill="#f59e0b" fill-opacity="0.8"/><circle cx="{dx+40}" cy="{dy}" r="6" fill="#22c55e" fill-opacity="0.8"/>'
+        motif_svg = grid_lines + dots
+    elif motif == "executive":
+        motif_svg = f'<rect x="{pad//2+10}" y="{pad//2+10}" width="{w-pad-20}" height="{h-pad-20}" rx="28" fill="none" stroke="{c2}" stroke-opacity="0.32" stroke-width="1.5"/>'
+    elif motif == "organic":
+        motif_svg = f'<circle cx="{int(w*0.86)}" cy="{int(h*0.16)}" r="{int(w*0.18)}" fill="{c2}" fill-opacity="0.11"/><circle cx="{int(w*0.14)}" cy="{int(h*0.86)}" r="{int(w*0.22)}" fill="{cor}" fill-opacity="0.09"/>'
+
     fs_title = int(w * 0.068)
     fs_sub = int(w * 0.036)
     fs_badge = max(18, int(w * 0.024))
     t_lines = _wrap(title, width=18, max_lines=3)
     s_lines = _wrap(subtitle, width=32, max_lines=4)
     y_t = int(h * 0.30)
-    t_svg = "".join(f'<text x="{pad}" y="{y_t + i * int(fs_title * 1.18)}" fill="{fg}" font-family="Poppins,Arial,sans-serif" font-size="{fs_title}" font-weight="800">{_html.escape(ln)}</text>' for i, ln in enumerate(t_lines))
+    t_svg = "".join(f'<text x="{pad}" y="{y_t + i * int(fs_title * 1.18)}" fill="{fg}" font-family="{ff}" font-size="{fs_title}" font-weight="800">{_html.escape(ln)}</text>' for i, ln in enumerate(t_lines))
     y_s = y_t + len(t_lines) * int(fs_title * 1.18) + int(h * 0.04)
     s_svg = "".join(f'<text x="{pad}" y="{y_s + i * int(fs_sub * 1.35)}" fill="{mut}" font-family="Poppins,Arial,sans-serif" font-size="{fs_sub}" font-weight="500">{_html.escape(ln)}</text>' for i, ln in enumerate(s_lines))
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
   {fill_bg}
+  {motif_svg}
   <rect x="{pad//2}" y="{pad//2}" width="{w - pad}" height="{h - pad}" rx="34" fill="none" stroke="{cor}" stroke-opacity="0.45" stroke-width="3"/>
   <rect x="{pad}" y="{int(h*0.10)}" width="{min(w - 2*pad, max(240, len(badge)*int(fs_badge*0.72) + 60))}" height="{int(fs_badge*2.1)}" rx="{int(fs_badge*1.05)}" fill="{cor}"/>
   <text x="{pad + 28}" y="{int(h*0.10) + int(fs_badge*1.4)}" fill="{b_fg}" font-family="Poppins,Arial,sans-serif" font-size="{fs_badge}" font-weight="800" letter-spacing="1.2">{_html.escape(badge.upper())}</text>
@@ -77,8 +99,14 @@ def generate_page_visuals(bundle, out_dir, url_prefix):
     os.makedirs(media_dir, exist_ok=True)
     page = bundle["PAGE"]
     px = bundle["PX"]
+    theme = bundle.get("THEME") or {}
     bumps = bundle["BUMPS"].get("itens", [])
-    cor = page.get("cor", "#f26b1d")
+    cor = theme.get("cor") or page.get("cor", "#f26b1d")
+    cor2 = theme.get("cor2") or cor
+    bg1 = theme.get("escuro") or "#0b0d12"
+    motif = theme.get("motif", "editorial")
+    fdisp = theme.get("font_display", "Poppins")
+    is_dark = bool(theme.get("page_dark"))
     nome = page.get("nome", "Oferta")
     niche = (bundle.get("niche") or nome).split("(")[0].strip()
     por = page.get("por", "")
@@ -88,38 +116,38 @@ def generate_page_visuals(bundle, out_dir, url_prefix):
         open(p, "w", encoding="utf-8").write(svg)
         return f"{url_prefix}/media/{fname}"
 
-    hero_url = write_svg("hero.svg", _svg_card(1128, 1400, niche, nome, page.get("sub", ""), f"Acesso imediato · {por}", cor=cor))
+    hero_url = write_svg("hero.svg", _svg_card(1128, 1400, niche, nome, page.get("sub", ""), f"Acesso imediato · {por}", cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp))
     paginas = []
     for i, m in enumerate(page.get("modulos", [])[:4], 1):
-        paginas.append(write_svg(f"pg-{i}.svg", _svg_card(896, 1200, f"Módulo {i}", m[0], m[1], nome, cor=cor, light=True)))
+        paginas.append(write_svg(f"pg-{i}.svg", _svg_card(896, 1200, f"Módulo {i}", m[0], m[1], nome, cor=cor, bg1=bg1, light=(not is_dark), cor2=cor2, motif=motif, font_display=fdisp)))
     while len(paginas) < 4:
         i = len(paginas) + 1
-        paginas.append(write_svg(f"pg-{i}.svg", _svg_card(896, 1200, f"Dia {i}", nome, "Passo a passo diário", por, cor=cor, light=True)))
+        paginas.append(write_svg(f"pg-{i}.svg", _svg_card(896, 1200, f"Dia {i}", nome, "Passo a passo diário", por, cor=cor, bg1=bg1, light=(not is_dark), cor2=cor2, motif=motif, font_display=fdisp)))
 
     vida = []
     for i, item in enumerate(px.get("praQuem", [])[:3], 1):
-        vida.append(write_svg(f"vida-{i}.svg", _svg_card(928, 1152, f"Para quem é #{i}", item, nome, f"10 min/dia · {por}", cor=cor)))
+        vida.append(write_svg(f"vida-{i}.svg", _svg_card(928, 1152, f"Para quem é #{i}", item, nome, f"10 min/dia · {por}", cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp)))
     while len(vida) < 3:
         i = len(vida) + 1
-        vida.append(write_svg(f"vida-{i}.svg", _svg_card(928, 1152, niche, nome, "Rotina prática diária", por, cor=cor)))
+        vida.append(write_svg(f"vida-{i}.svg", _svg_card(928, 1152, niche, nome, "Rotina prática diária", por, cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp)))
 
     bonus_urls = []
     for i, b in enumerate(px.get("bonus", [])[:4], 1):
-        bonus_urls.append(write_svg(f"bonus-{i}.svg", _svg_card(1400, 1400, f"Bônus #{i} Grátis", b[0], b[1], f"De {b[2]} → GRÁTIS", cor=cor)))
+        bonus_urls.append(write_svg(f"bonus-{i}.svg", _svg_card(1400, 1400, f"Bônus #{i} Grátis", b[0], b[1], f"De {b[2]} → GRÁTIS", cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp)))
     while len(bonus_urls) < 4:
         i = len(bonus_urls) + 1
-        bonus_urls.append(write_svg(f"bonus-{i}.svg", _svg_card(1400, 1400, f"Bônus #{i}", nome, "Material complementar", "GRÁTIS HOJE", cor=cor)))
+        bonus_urls.append(write_svg(f"bonus-{i}.svg", _svg_card(1400, 1400, f"Bônus #{i}", nome, "Material complementar", "GRÁTIS HOJE", cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp)))
 
     obj_urls = []
     for i, o in enumerate(px.get("objecoes", [])[:4], 1):
-        obj_urls.append(write_svg(f"obj-{i}.svg", _svg_card(1400, 1400, "Dúvida comum", o[0], o[1], nome, cor=cor, light=True)))
+        obj_urls.append(write_svg(f"obj-{i}.svg", _svg_card(1400, 1400, "Dúvida comum", o[0], o[1], nome, cor=cor, bg1=bg1, light=(not is_dark), cor2=cor2, motif=motif, font_display=fdisp)))
     while len(obj_urls) < 4:
         i = len(obj_urls) + 1
-        obj_urls.append(write_svg(f"obj-{i}.svg", _svg_card(1400, 1400, "Garantia", nome, "7 dias de garantia total", por, cor=cor, light=True)))
+        obj_urls.append(write_svg(f"obj-{i}.svg", _svg_card(1400, 1400, "Garantia", nome, "7 dias de garantia total", por, cor=cor, bg1=bg1, light=(not is_dark), cor2=cor2, motif=motif, font_display=fdisp)))
 
     bump_urls = []
     for i, b in enumerate(bumps[:2], 1):
-        bu = write_svg(f"bump-{i}.svg", _svg_card(1024, 1024, f"Order Bump #{i}", b["t"], b["p"], f"Só hoje: {b['por']}", cor="#22c55e"))
+        bu = write_svg(f"bump-{i}.svg", _svg_card(1024, 1024, f"Order Bump #{i}", b["t"], b["p"], f"Só hoje: {b['por']}", cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp))
         b["img"] = bu
         bump_urls.append(bu)
 
@@ -240,7 +268,12 @@ def generate_creatives(bundle, out_dir, url_prefix):
     media_dir = os.path.join(out_dir, "media")
     os.makedirs(media_dir, exist_ok=True)
     page = bundle["PAGE"]
-    cor = page.get("cor", "#f26b1d")
+    theme = bundle.get("THEME") or {}
+    cor = theme.get("cor") or page.get("cor", "#f26b1d")
+    cor2 = theme.get("cor2") or cor
+    bg1 = theme.get("escuro") or "#0b0d12"
+    motif = theme.get("motif", "editorial")
+    fdisp = theme.get("font_display", "Poppins")
     nome = page.get("nome", "Oferta")
     niche = (bundle.get("niche") or nome).split("(")[0].strip()
     por = page.get("por", "")
@@ -263,7 +296,7 @@ def generate_creatives(bundle, out_dir, url_prefix):
         png_path = os.path.join(media_dir, png_name)
         mp4_path = os.path.join(media_dir, mp4_name)
 
-        open(svg_path, "w", encoding="utf-8").write(_svg_card(928, 1152, badge, title, sub, foot, cor=cor))
+        open(svg_path, "w", encoding="utf-8").write(_svg_card(928, 1152, badge, title, sub, foot, cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp))
         _svg_to_png(svg_path, png_path, 720, 1280)
 
         # Optional live OpenAI upgrade on first 2 image creatives if key is configured

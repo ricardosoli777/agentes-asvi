@@ -259,6 +259,7 @@ class Handler(SimpleHTTPRequestHandler):
                 "entrega": bundle["AGENT"]["entrega"],
                 "bumps": bundle["BUMPS"],
                 "upsell": bundle["UPSELL"],
+                "theme": bundle.get("THEME"),
                 "checkout_models": [
                     {"id": "1step", "name": "Checkout 1-Step (Pix/Cartão + Order Bumps)"},
                     {"id": "2step", "name": "Checkout 2-Step (Cadastro + Bumps + Upsell 1-Click)"},
@@ -268,6 +269,19 @@ class Handler(SimpleHTTPRequestHandler):
                 "checkoutUrl": urls["checkoutUrl"],
                 "bannerUrl": urls["bannerUrl"],
             })
+
+        if parsed == "/api/refine-offer":
+            payload = self._read_json(length)
+            agent = payload.get("agent") or "amazon"
+            run_sub_id = payload.get("run_sub_id")
+            message = (payload.get("message") or "").strip()
+            if not run_sub_id or not message:
+                return self._send_json({"error": "run_sub_id e message são obrigatórios"}, 400)
+            try:
+                res = offer_bundle.refine_offer(agent, run_sub_id, message)
+                return self._send_json(res)
+            except Exception as e:
+                return self._send_json({"ok": False, "error": str(e)}, 500)
 
         if parsed == "/api/generate-creatives":
             payload = self._read_json(length)
