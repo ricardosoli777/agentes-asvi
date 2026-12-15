@@ -1,0 +1,8 @@
+worker
+contract
+docs
+original-site
+requirements.txt
+.env
+.env.example
+.git

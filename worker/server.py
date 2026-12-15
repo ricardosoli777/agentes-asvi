@@ -14,10 +14,10 @@ OUT_DIR = os.path.join(WORKER_DIR, "out")
 RAW_DIR = os.path.join(WORKER_DIR, "raw")
 sys.path.insert(0, WORKER_DIR)
 
-import llm
+import llm, config_store, tts
 from scrapers import amazon as sc_amazon, youtube as sc_youtube, reclameaqui as sc_reclama, etsy as sc_etsy, appstores as sc_app, meta_adlibrary as sc_meta
 from builders import amazon_agent, dores_agent, reclama_agent, etsy_agent, app_agent, nutra_agent, modela_agent
-from generators import offer_bundle, pdf_members, angulos
+from generators import offer_bundle, pdf_members, angulos, video_bridge
 
 JOBS = {}
 JOBS_LOCK = threading.Lock()
@@ -137,11 +137,21 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         parsed = urlparse(self.path).path
         if parsed == "/api/health":
+            cfg = config_store.get_public_config()
             return self._send_json({
                 "ok": True,
-                "openai": llm.has_key(),
+                "openai": cfg["secrets"]["OPENAI_API_KEY"]["set"],
+                "gemini": cfg["secrets"]["GEMINI_API_KEY"]["set"],
+                "minimax": cfg["secrets"]["MINIMAX_API_KEY"]["set"],
+                "active_agent": cfg["active_agent"],
+                "detected_clis": cfg["detected_clis"],
+                "tts_provider": cfg["settings"]["TTS_PROVIDER"],
+                "video_engine": cfg["settings"]["VIDEO_ENGINE"],
+                "fabrica": cfg["fabrica"],
                 "scrapers": ["amazon", "dores", "reclama", "etsy", "app", "nutra", "modela"],
             })
+        if parsed == "/api/config":
+            return self._send_json(config_store.get_public_config())
         if parsed.startswith("/api/run/"):
             job_id = parsed[len("/api/run/"):].strip("/")
             with JOBS_LOCK:
@@ -204,6 +214,32 @@ class Handler(SimpleHTTPRequestHandler):
             open(tmp_pdf, "wb").write(pdf_bytes)
             r = pdf_members.build_pdf_members(tmp_pdf)
             return self._send_json({"ok": True, "url": f"/out/pdf/{r['slug']}/", "pages": r["pages"], "chapters": r["chapters"], "mode": r["mode"]})
+
+        if parsed == "/api/config":
+            payload = self._read_json(length)
+            return self._send_json({"ok": True, "config": config_store.save_config(payload)})
+
+        if parsed == "/api/video/plan":
+            payload = self._read_json(length)
+            cfg = config_store.get_public_config()
+            r = video_bridge.route_engine(
+                payload.get("description", "anúncio 15s motion com tipografia e oferta sem rosto"),
+                duration=int(payload.get("duration", 15)),
+                pessoa=bool(payload.get("pessoa", False)),
+                variacoes=int(payload.get("variacoes", 5)),
+                engine_override=cfg["settings"].get("VIDEO_ENGINE"),
+            )
+            return self._send_json(r)
+
+        if parsed == "/api/tts/test":
+            payload = self._read_json(length)
+            text = payload.get("text") or "Olá! Narração configurada no painel Agentes Asvi."
+            out_file = os.path.join(OUT_DIR, "tts_test.wav")
+            try:
+                r = tts.synthesize(text, out_file, provider=payload.get("provider", "auto"))
+                return self._send_json({"ok": True, **r, "url": "/out/" + os.path.basename(r["path"])})
+            except Exception as e:
+                return self._send_json({"ok": False, "error": str(e)}, 400)
 
         return self._send_json({"error": "unknown endpoint"}, 404)
 

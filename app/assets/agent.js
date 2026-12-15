@@ -1,5 +1,6 @@
 (function(){
-const A=window.AGENT;(function(){const B=(window.BUMPS||{})[A.id];if(B&&A.build&&!A.build.some(x=>/order bump/i.test(x)))A.build.splice(Math.max(0,A.build.length-1),0,'Criando '+B.itens.length+' order bumps: título, promessa, preço, capa e conteúdo (já dentro do entregável)')})(); const $=s=>document.querySelector(s); const sleep=ms=>new Promise(r=>setTimeout(r,ms/1.5));
+const A=window.AGENT;(function(){const B=(window.BUMPS||{})[A.id];if(B&&A.build&&!A.build.some(x=>/order bump/i.test(x)))A.build.splice(Math.max(0,A.build.length-1),0,'Criando '+B.itens.length+' order bumps: título, promessa, preço, capa e conteúdo (já dentro do entregável)')const s=document.createElement('script');s.src='../assets/settings.js';document.body.appendChild(s);
+})(); const $=s=>document.querySelector(s); const sleep=ms=>new Promise(r=>setTimeout(r,ms/1.5));
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const TH={
 amazon:{d:['amazon.com'],w:['GET /gp/bestsellers/books/4736','rank:#2 reviews:49832','parse(title,author,rating)','cluster(theme)','overthinking ↑','offer.build()','ASIN','stars:4.6'],i:'📚',c:'#ff9f1c',k:'Amazon Best Sellers',h:'Minerador de <span>best-sellers</span> da Amazon',s:'Livro mais vendido vira low ticket pronto pra gringa.',bg:'bg-grid',ok:['self','autoajuda','help','overthinking','ansiedade','desenvolvimento pessoal'],ph:'ex.: autoajuda, overthinking…'},
@@ -17,7 +18,7 @@ const agentes=[['amazon','📚','Amazon → Low Ticket'],['dores','💬','Dores 
 const LOGO_LOCAL={'hubgen.app':'../assets/hubgen-icone.png'};
 document.body.innerHTML=`<div class="app"><aside class="side"><div class="brand"><div class="logo">A</div><div><b>AGENTES ASVI</b><small>OFERTAS COM IA</small></div></div>
 ${agentes.map(a=>`<a class="nav ${a[0]===A.id?'on':''}" href="../${a[0]}/">${a[1]} ${a[2]}</a>`).join('')}
-<div class="foot"><b>Rodando no seu computador</b><br>O agente roda no Claude da sua máquina e você acompanha tudo por este painel. Sem domínio, sem configurar nada.<br><br>Rodada registrada em <b>${A.data}</b> · dados coletados ao vivo.</div></aside>
+<div class="foot"><b>Conectando…</b></div></aside>
 <main class="main ${T.bg}"><header class="hero"><div class="ticon ${T.d.length>1?'duo':''} ${T.d.every(x=>LOGO_LOCAL[x])?'tr':''}">${T.d.map(x=>`<img src="${LOGO_LOCAL[x]||'https://www.google.com/s2/favicons?domain='+x+'&sz=128'}" alt="">`).join('<b class="plus">+</b>')}</div><div class="htxt"><div class="kick">AGENTE · ${esc(T.k)} <small>fonte: ${T.d.join(" + ")}</small></div><h1>${T.h}</h1><p class="sub">${T.s}</p></div><span class="pill"><i></i>Conectado</span></header>
 <div id="demo" class="demo"></div>
 <div class="steps">${['Nicho','Mineração','Análise','Ofertas','Produção','Entrega'].map((s,i)=>`<span class="st" id="st${i}">${i+1}. ${s}</span>`).join('')}</div>
@@ -41,7 +42,8 @@ ${A.refLabel&&!A.refFlags?`<div class="lbl" style="margin-top:20px">${A.refLabel
   let y=0,dir=1,pause=1200,last=performance.now();
   const tick=t=>{const dt=t-last;last=t;const max=Math.max(0,w.document.documentElement.scrollHeight-w.innerHeight);
    if(pause>0){pause-=dt}else if(!hold){y+=dir*(dir>0?0.09:1.2)*dt;if(y>=max){y=max;dir=-1;pause=1800}if(y<=0){y=0;dir=1;pause=1500}w.scrollTo(0,y)}
-   requestAnimationFrame(tick)};requestAnimationFrame(tick)}})();
+   requestAnimationFrame(tick)};requestAnimationFrame(tick)}const s=document.createElement('script');s.src='../assets/settings.js';document.body.appendChild(s);
+})();
 document.querySelectorAll('.flag').forEach(b=>b.onclick=()=>{document.querySelectorAll('.flag').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#ref').value=b.dataset.v;const nl=$('#nlbl');if(nl)nl.textContent=A.nichoLabel+' ('+b.dataset.p+')';});
 let nicho=0; document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');nicho=+c.dataset.i;const cu=$('#custom');if(cu)cu.value='';});
 const norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -147,4 +149,5 @@ function renderEnt(){const E=A.entrega;
  <div class="lbl sec">Banner do checkout</div><div class="banner"><img src="${E.banner}" alt=""></div>
  <div class="lbl sec">5 criativos em vídeo</div><div class="grid5">${E.vids.map(v=>`<div class="media v"><video src="${v}" autoplay muted loop playsinline></video></div>`).join('')}</div>
  <div class="lbl sec">5 criativos em imagem</div><div class="grid5">${E.imgs.map(v=>`<div class="media"><img src="${v}" alt=""></div>`).join('')}</div>`}
+const s=document.createElement('script');s.src='../assets/settings.js';document.body.appendChild(s);
 })();

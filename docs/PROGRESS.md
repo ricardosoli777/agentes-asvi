@@ -20,6 +20,13 @@
   - `worker/server.py` na porta `8765` servindo `app/`, `/out/` e APIs `/api/health`, `/api/run`, `/api/run/<id>`, `/api/pdf/upload`, `/api/angulos/generate`.
   - Adicionados `requirements.txt`, `.env.example`, `.gitignore`, `vercel.json`, `README.md`.
 
+## 2026-12-15 (Parte 2) — Fábrica de Criativos + Gemini 3.8 TTS + Painel de Configuração + Vercel
+- `worker/tts.py`: Voz primária **Gemini 3.8 Flash TTS** (`gemini-3.8-flash-tts` via `v1beta/interactions`), fallback **MiniMax TTS** (`speech-02-hd`) e **OpenAI TTS**.
+- `worker/generators/video_bridge.py`: Integração com `D:\Geral\Fabrica-de-Criativos` (`bin/motor-video.py` + `kit/` Remotion + `acervo/` + `ffmpeg` 9:16).
+- `worker/config_store.py` + `/api/config`, `/api/video/plan`, `/api/tts/test`: Detecção automática de CLIs locais (`agy`, `claude`, `codex`, `gemini`, `ffmpeg`) e gravação segura no `.env`.
+- `app/assets/settings.js` + `agent.js` + `pdf.js`: Rodapé dinâmico na barra lateral e modal **⚙️ Configurar APIs & Motores** dentro do app.
+- `.vercelignore` + `vercel.json`: Configurados para deploy estático limpo de `app/` (evitando `[PYTHON_ENTRYPOINT_NOT_FOUND]` em `worker/server.py`).
+
 ## Pendente (depende apenas de credenciais do dono)
 - Preencher `OPENAI_API_KEY` no `.env` para geração ao vivo de copies, imagens e áudio.
 - `vercel login` e `vercel --prod` (token atual da CLI estava inválido/expirado).

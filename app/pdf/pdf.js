@@ -8,8 +8,8 @@ const ARQ = 'protocolo-sozinho-e-tranquilo.pdf';
 
 document.body.innerHTML = `<div class="app"><aside class="side"><div class="brand"><div class="logo">A</div><div><b>AGENTES ASVI</b><small>OFERTAS COM IA</small></div></div>
 ${agentes.map(a => `<a class="nav ${a[0]==='pdf'?'on':''}" href="../${a[0]}/">${a[1]} ${a[2]}</a>`).join('')}
-<div class="foot"><b>Rodando no seu computador</b><br>O agente roda no Claude da sua máquina e você acompanha tudo por este painel.<br><br>Voz: <b>MiniMax</b> · Animação: <b>HyperFrames</b></div></aside>
-<main class="main bg-grid"><header class="hero"><div class="ticon" style="font-size:40px">📄</div><div class="htxt"><div class="kick">AGENTE · PDF → ÁREA DE MEMBROS <small>voz MiniMax + animação HyperFrames</small></div>
+<div class="foot"><b>Conectando…</b></div></aside>
+<main class="main bg-grid"><header class="hero"><div class="ticon" style="font-size:40px">📄</div><div class="htxt"><div class="kick">AGENTE · PDF → ÁREA DE MEMBROS <small>voz Gemini 3.8 TTS / MiniMax + Fábrica de Criativos</small></div>
 <h1>Transformador de <span>PDF em área de membros</span></h1><p class="sub">Qualquer PDF vira um curso com login, aulas curtas animadas, gráficos, gincana com pontos, vídeos do YouTube e certificado.</p></div><span class="pill"><i></i>Conectado</span></header>
 <section class="card" style="margin-bottom:18px"><div class="lbl">▶ Veja como funciona · animação HyperFrames (20 s)</div>
 <div class="demo2"><video src="media/como-funciona.mp4" poster="media/como-funciona.jpg" controls playsinline muted loop autoplay></video>
@@ -113,4 +113,5 @@ async function rodar(){
   flow.appendChild(r); await sleep(200); r.scrollIntoView({ behavior: 'smooth', block: 'start' });
   st(5, 'ok'); $('#fase').innerHTML = '<i></i>Concluído';
 }
+const s = document.createElement('script'); s.src = '../assets/settings.js'; document.body.appendChild(s);
 })();
