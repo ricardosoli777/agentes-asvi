@@ -506,6 +506,72 @@ def _fallback_cohesive_content(agent_id, offer_title, offer_desc, offer_price, n
 
     return {"PAGE": page, "PX": px, "MEMB": memb, "BUMPS": bumps, "UPSELL": upsell, "THEME": theme, "lang": lang}
 
+def _norm_str(x):
+    if isinstance(x, dict):
+        for k in ("t", "titulo", "title", "texto", "text", "desc", "p", "nome"):
+            if x.get(k):
+                return str(x[k]).strip()
+        vals = [str(v).strip() for v in x.values() if v]
+        return vals[0] if vals else ""
+    if isinstance(x, (list, tuple)):
+        return str(x[0]).strip() if x else ""
+    return str(x or "").strip()
+
+def _norm_pair(x, d1="", d2=""):
+    if isinstance(x, (list, tuple)):
+        a = _norm_str(x[0]) if len(x) > 0 else d1
+        b = _norm_str(x[1]) if len(x) > 1 else d2
+        return [a or d1, b or d2]
+    if isinstance(x, dict):
+        a = ""
+        for k in ("titulo", "t", "title", "pergunta", "q", "question", "dia", "nome"):
+            if x.get(k):
+                a = str(x[k]).strip()
+                break
+        b = ""
+        for k in ("desc", "descricao", "p", "resposta", "a", "answer", "texto", "text", "sub"):
+            if x.get(k):
+                b = str(x[k]).strip()
+                break
+        if not a or not b:
+            vals = [str(v).strip() for v in x.values() if v]
+            if not a and len(vals) > 0: a = vals[0]
+            if not b and len(vals) > 1: b = vals[1]
+        return [a or d1, b or d2]
+    s = _norm_str(x)
+    return [s or d1, d2]
+
+def _norm_trio(x, d1="", d2="", d3="R$ 27,00"):
+    if isinstance(x, (list, tuple)):
+        a = _norm_str(x[0]) if len(x) > 0 else d1
+        b = _norm_str(x[1]) if len(x) > 1 else d2
+        c = _norm_str(x[2]) if len(x) > 2 else d3
+        return [a or d1, b or d2, c or d3]
+    if isinstance(x, dict):
+        a = next((str(x[k]).strip() for k in ("titulo", "t", "title", "nome") if x.get(k)), "")
+        b = next((str(x[k]).strip() for k in ("desc", "descricao", "p", "texto") if x.get(k)), "")
+        c = next((str(x[k]).strip() for k in ("de_preco", "de", "preco", "valor", "price") if x.get(k)), "")
+        if not a or not b or not c:
+            vals = [str(v).strip() for v in x.values() if v]
+            if not a and len(vals) > 0: a = vals[0]
+            if not b and len(vals) > 1: b = vals[1]
+            if not c and len(vals) > 2: c = vals[2]
+        return [a or d1, b or d2, c or d3]
+    return [_norm_str(x) or d1, d2, d3]
+
+def _norm_dia(d, idx):
+    if isinstance(d, dict):
+        t = _norm_str(d.get("t") or d.get("titulo") or d.get("title") or f"Dia {idx + 1}")
+        raw_s = d.get("s") or d.get("passos") or d.get("steps") or []
+        s = [_norm_str(it) for it in raw_s if _norm_str(it)] if isinstance(raw_s, list) else [_norm_str(raw_s)]
+        if not s:
+            s = [f"Aplicar o passo prático do Dia {idx + 1} por 10 minutos."]
+        tip = _norm_str(d.get("tip") or d.get("dica") or "Consistência de 10 minutos por dia supera intensidade de um único dia.")
+        return {"t": t, "s": s, "tip": tip}
+    if isinstance(d, (list, tuple)) and d:
+        return {"t": _norm_str(d[0]), "s": [_norm_str(x) for x in d[1:] if _norm_str(x)] or [_norm_str(d[0])], "tip": "Aplicar por 10 minutos hoje."}
+    return {"t": _norm_str(d) or f"Dia {idx + 1}", "s": [f"Missão prática do Dia {idx + 1}."], "tip": "Aplicar por 10 minutos hoje."}
+
 def build_cohesive_offer(agent_id, idea, niche, country, scraped_items, sample):
     offer_title = idea.get("titulo") or sample["AGENT"]["entrega"]["nome"]
     offer_desc = idea.get("desc") or sample["AGENT"]["entrega"]["resumo"]
@@ -561,27 +627,33 @@ def build_cohesive_offer(agent_id, idea, niche, country, scraped_items, sample):
                 "{headline, sub, dores, modulos, dias, bumps, upsell, bonus, faq}",
             )
             if isinstance(res, dict) and res.get("headline") and res.get("modulos"):
-                fb["PAGE"]["headline"] = res["headline"]
-                fb["PAGE"]["sub"] = res.get("sub", fb["PAGE"]["sub"])
-                if res.get("dores"):
-                    fb["PAGE"]["dores"] = res["dores"][:6]
-                    fb["PX"]["espelho"]["itens"] = res["dores"][:5]
-                fb["PAGE"]["modulos"] = res["modulos"][:7]
-                if res.get("dias"):
-                    fb["MEMB"]["dias"] = res["dias"][:7]
-                if res.get("bumps") and len(res["bumps"]) >= 2:
+                fb["PAGE"]["headline"] = str(res["headline"])
+                fb["PAGE"]["sub"] = str(res.get("sub") or fb["PAGE"]["sub"])
+                if res.get("dores") and isinstance(res["dores"], list):
+                    dores_clean = [_norm_str(x) for x in res["dores"] if _norm_str(x)]
+                    if dores_clean:
+                        fb["PAGE"]["dores"] = dores_clean[:6]
+                        fb["PX"]["espelho"]["itens"] = dores_clean[:5]
+                mods_clean = [_norm_pair(m, f"Dia {i+1}", "Passo prático guiado") for i, m in enumerate(res["modulos"][:7])]
+                if mods_clean:
+                    fb["PAGE"]["modulos"] = mods_clean
+                if res.get("dias") and isinstance(res["dias"], list):
+                    fb["MEMB"]["dias"] = [_norm_dia(d, i) for i, d in enumerate(res["dias"][:7])]
+                if isinstance(res.get("bumps"), list) and len(res["bumps"]) >= 2:
                     for idx in range(2):
                         b_src = res["bumps"][idx]
-                        b_dst = fb["BUMPS"]["itens"][idx]
-                        b_dst.update({k: b_src[k] for k in ("t", "p", "de", "por", "capa", "oque") if k in b_src})
-                if res.get("upsell"):
+                        if isinstance(b_src, dict):
+                            b_dst = fb["BUMPS"]["itens"][idx]
+                            b_dst.update({k: b_src[k] for k in ("t", "p", "de", "por", "capa", "oque") if k in b_src})
+                if isinstance(res.get("upsell"), dict):
                     fb["UPSELL"].update(res["upsell"])
                     fb["UPSELL"]["formato"] = f"Upsell · {fb['UPSELL'].get('por', '')}"
-                if res.get("bonus"):
-                    fb["PX"]["bonus"] = res["bonus"][:4]
-                if res.get("faq"):
-                    fb["PAGE"]["faq"] = res["faq"][:4]
-                    fb["PX"]["faq"] = res["faq"][:4]
+                if res.get("bonus") and isinstance(res["bonus"], list):
+                    fb["PX"]["bonus"] = [_norm_trio(b, f"Bônus #{i+1}", "Material complementar", "R$ 27,00") for i, b in enumerate(res["bonus"][:4])]
+                if res.get("faq") and isinstance(res["faq"], list):
+                    faq_clean = [_norm_pair(f, "Como funciona?", "Acesso imediato após a confirmação.") for f in res["faq"][:4]]
+                    fb["PAGE"]["faq"] = faq_clean
+                    fb["PX"]["faq"] = faq_clean
                 mode = "openai"
         except Exception:
             pass

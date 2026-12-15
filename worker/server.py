@@ -242,36 +242,41 @@ class Handler(SimpleHTTPRequestHandler):
             return self._send_json({"job_id": job_id})
 
         if parsed == "/api/build-offer":
-            payload = self._read_json(length)
-            job_id = payload.get("job_id")
-            idea_idx = int(payload.get("idea_index", 0) or 0)
-            custom_idea = payload.get("idea")
-            with JOBS_LOCK:
-                job = JOBS.get(job_id) or {}
-            agent = payload.get("agent") or job.get("agent") or "amazon"
-            niche = payload.get("niche") or job.get("niche") or ""
-            country = payload.get("country") or job.get("country") or "us"
-            partial = job.get("partial") or {}
-            run_sub_id = f"{job_id or uuid.uuid4().hex[:8]}_i{idea_idx}"
-            bundle = offer_bundle.generate_bundle(agent, partial, niche=niche, country=country, idea_index=idea_idx, custom_idea=custom_idea)
-            urls = offer_bundle.write_run_output(agent, run_sub_id, bundle)
-            return self._send_json({
-                "ok": True,
-                "run_sub_id": run_sub_id,
-                "mode": bundle["mode"],
-                "entrega": bundle["AGENT"]["entrega"],
-                "bumps": bundle["BUMPS"],
-                "upsell": bundle["UPSELL"],
-                "theme": bundle.get("THEME"),
-                "checkout_models": [
-                    {"id": "1step", "name": "Checkout 1-Step (Pix/Cartão + Order Bumps)"},
-                    {"id": "2step", "name": "Checkout 2-Step (Cadastro + Bumps + Upsell 1-Click)"},
-                ],
-                "paginaUrl": urls["paginaUrl"],
-                "membrosUrl": urls["membrosUrl"],
-                "checkoutUrl": urls["checkoutUrl"],
-                "bannerUrl": urls["bannerUrl"],
-            })
+            try:
+                payload = self._read_json(length)
+                job_id = payload.get("job_id")
+                idea_idx = int(payload.get("idea_index", 0) or 0)
+                custom_idea = payload.get("idea")
+                with JOBS_LOCK:
+                    job = JOBS.get(job_id) or {}
+                agent = payload.get("agent") or job.get("agent") or "amazon"
+                niche = payload.get("niche") or job.get("niche") or ""
+                country = payload.get("country") or job.get("country") or "us"
+                partial = job.get("partial") or {}
+                run_sub_id = f"{job_id or uuid.uuid4().hex[:8]}_i{idea_idx}"
+                bundle = offer_bundle.generate_bundle(agent, partial, niche=niche, country=country, idea_index=idea_idx, custom_idea=custom_idea)
+                urls = offer_bundle.write_run_output(agent, run_sub_id, bundle)
+                return self._send_json({
+                    "ok": True,
+                    "run_sub_id": run_sub_id,
+                    "mode": bundle["mode"],
+                    "entrega": bundle["AGENT"]["entrega"],
+                    "bumps": bundle["BUMPS"],
+                    "upsell": bundle["UPSELL"],
+                    "theme": bundle.get("THEME"),
+                    "checkout_models": [
+                        {"id": "1step", "name": "Checkout 1-Step (Pix/Cartão + Order Bumps)"},
+                        {"id": "2step", "name": "Checkout 2-Step (Cadastro + Bumps + Upsell 1-Click)"},
+                    ],
+                    "paginaUrl": urls["paginaUrl"],
+                    "membrosUrl": urls["membrosUrl"],
+                    "checkoutUrl": urls["checkoutUrl"],
+                    "bannerUrl": urls["bannerUrl"],
+                })
+            except Exception as e:
+                import traceback
+                traceback.print_exc()
+                return self._send_json({"ok": False, "error": str(e)}, 500)
 
         if parsed == "/api/refine-offer":
             payload = self._read_json(length)
@@ -287,19 +292,24 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._send_json({"ok": False, "error": str(e)}, 500)
 
         if parsed == "/api/generate-creatives":
-            payload = self._read_json(length)
-            agent = payload.get("agent") or "amazon"
-            run_sub_id = payload.get("run_sub_id")
-            if not run_sub_id:
-                return self._send_json({"error": "missing run_sub_id"}, 400)
-            res = offer_bundle.finalize_creatives(
-                agent,
-                run_sub_id,
-                approved_bumps=payload.get("approved_bumps"),
-                approved_upsell=payload.get("approved_upsell"),
-                checkout_model=payload.get("checkout_model", "1step"),
-            )
-            return self._send_json(res)
+            try:
+                payload = self._read_json(length)
+                agent = payload.get("agent") or "amazon"
+                run_sub_id = payload.get("run_sub_id")
+                if not run_sub_id:
+                    return self._send_json({"error": "missing run_sub_id"}, 400)
+                res = offer_bundle.finalize_creatives(
+                    agent,
+                    run_sub_id,
+                    approved_bumps=payload.get("approved_bumps"),
+                    approved_upsell=payload.get("approved_upsell"),
+                    checkout_model=payload.get("checkout_model", "1step"),
+                )
+                return self._send_json(res)
+            except Exception as e:
+                import traceback
+                traceback.print_exc()
+                return self._send_json({"ok": False, "error": str(e)}, 500)
 
         if parsed == "/api/angulos/generate":
             payload = self._read_json(length)

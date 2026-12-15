@@ -116,40 +116,81 @@ def generate_page_visuals(bundle, out_dir, url_prefix):
         open(p, "w", encoding="utf-8").write(svg)
         return f"{url_prefix}/media/{fname}"
 
+    def _txt(x, fallback=""):
+        if isinstance(x, dict):
+            vals = [str(v).strip() for v in x.values() if v]
+            return vals[0] if vals else fallback
+        if isinstance(x, (list, tuple)):
+            return str(x[0]).strip() if x else fallback
+        return str(x or fallback).strip()
+
+    def _pair(x, d1="", d2=""):
+        if isinstance(x, (list, tuple)):
+            return (_txt(x[0], d1) if len(x) > 0 else d1, _txt(x[1], d2) if len(x) > 1 else d2)
+        if isinstance(x, dict):
+            a = next((str(x[k]).strip() for k in ("titulo", "t", "title", "pergunta", "q", "nome") if x.get(k)), "")
+            b = next((str(x[k]).strip() for k in ("desc", "descricao", "p", "resposta", "a", "texto") if x.get(k)), "")
+            vals = [str(v).strip() for v in x.values() if v]
+            return (a or (vals[0] if vals else d1), b or (vals[1] if len(vals) > 1 else d2))
+        return (_txt(x, d1), d2)
+
+    def _trio(x, d1="", d2="", d3="R$ 27,00"):
+        if isinstance(x, (list, tuple)):
+            return (
+                _txt(x[0], d1) if len(x) > 0 else d1,
+                _txt(x[1], d2) if len(x) > 1 else d2,
+                _txt(x[2], d3) if len(x) > 2 else d3,
+            )
+        if isinstance(x, dict):
+            a = next((str(x[k]).strip() for k in ("titulo", "t", "title", "nome") if x.get(k)), "")
+            b = next((str(x[k]).strip() for k in ("desc", "descricao", "p", "texto") if x.get(k)), "")
+            c = next((str(x[k]).strip() for k in ("de_preco", "de", "preco", "valor") if x.get(k)), "")
+            vals = [str(v).strip() for v in x.values() if v]
+            return (
+                a or (vals[0] if vals else d1),
+                b or (vals[1] if len(vals) > 1 else d2),
+                c or (vals[2] if len(vals) > 2 else d3),
+            )
+        return (_txt(x, d1), d2, d3)
+
     hero_url = write_svg("hero.svg", _svg_card(1128, 1400, niche, nome, page.get("sub", ""), f"Acesso imediato · {por}", cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp))
     paginas = []
     for i, m in enumerate(page.get("modulos", [])[:4], 1):
-        paginas.append(write_svg(f"pg-{i}.svg", _svg_card(896, 1200, f"Módulo {i}", m[0], m[1], nome, cor=cor, bg1=bg1, light=(not is_dark), cor2=cor2, motif=motif, font_display=fdisp)))
+        mt, md = _pair(m, f"Módulo {i}", "Passo prático")
+        paginas.append(write_svg(f"pg-{i}.svg", _svg_card(896, 1200, f"Módulo {i}", mt, md, nome, cor=cor, bg1=bg1, light=(not is_dark), cor2=cor2, motif=motif, font_display=fdisp)))
     while len(paginas) < 4:
         i = len(paginas) + 1
         paginas.append(write_svg(f"pg-{i}.svg", _svg_card(896, 1200, f"Dia {i}", nome, "Passo a passo diário", por, cor=cor, bg1=bg1, light=(not is_dark), cor2=cor2, motif=motif, font_display=fdisp)))
 
     vida = []
     for i, item in enumerate(px.get("praQuem", [])[:3], 1):
-        vida.append(write_svg(f"vida-{i}.svg", _svg_card(928, 1152, f"Para quem é #{i}", item, nome, f"10 min/dia · {por}", cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp)))
+        vida.append(write_svg(f"vida-{i}.svg", _svg_card(928, 1152, f"Para quem é #{i}", _txt(item, nome), nome, f"10 min/dia · {por}", cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp)))
     while len(vida) < 3:
         i = len(vida) + 1
         vida.append(write_svg(f"vida-{i}.svg", _svg_card(928, 1152, niche, nome, "Rotina prática diária", por, cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp)))
 
     bonus_urls = []
     for i, b in enumerate(px.get("bonus", [])[:4], 1):
-        bonus_urls.append(write_svg(f"bonus-{i}.svg", _svg_card(1400, 1400, f"Bônus #{i} Grátis", b[0], b[1], f"De {b[2]} → GRÁTIS", cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp)))
+        bt, bd, bp = _trio(b, f"Bônus #{i}", "Material complementar", "R$ 27,00")
+        bonus_urls.append(write_svg(f"bonus-{i}.svg", _svg_card(1400, 1400, f"Bônus #{i} Grátis", bt, bd, f"De {bp} → GRÁTIS", cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp)))
     while len(bonus_urls) < 4:
         i = len(bonus_urls) + 1
         bonus_urls.append(write_svg(f"bonus-{i}.svg", _svg_card(1400, 1400, f"Bônus #{i}", nome, "Material complementar", "GRÁTIS HOJE", cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp)))
 
     obj_urls = []
     for i, o in enumerate(px.get("objecoes", [])[:4], 1):
-        obj_urls.append(write_svg(f"obj-{i}.svg", _svg_card(1400, 1400, "Dúvida comum", o[0], o[1], nome, cor=cor, bg1=bg1, light=(not is_dark), cor2=cor2, motif=motif, font_display=fdisp)))
+        oq, oa = _pair(o, "Dúvida comum", "Acesso imediato com garantia.")
+        obj_urls.append(write_svg(f"obj-{i}.svg", _svg_card(1400, 1400, "Dúvida comum", oq, oa, nome, cor=cor, bg1=bg1, light=(not is_dark), cor2=cor2, motif=motif, font_display=fdisp)))
     while len(obj_urls) < 4:
         i = len(obj_urls) + 1
         obj_urls.append(write_svg(f"obj-{i}.svg", _svg_card(1400, 1400, "Garantia", nome, "7 dias de garantia total", por, cor=cor, bg1=bg1, light=(not is_dark), cor2=cor2, motif=motif, font_display=fdisp)))
 
     bump_urls = []
     for i, b in enumerate(bumps[:2], 1):
-        bu = write_svg(f"bump-{i}.svg", _svg_card(1024, 1024, f"Order Bump #{i}", b["t"], b["p"], f"Só hoje: {b['por']}", cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp))
-        b["img"] = bu
-        bump_urls.append(bu)
+        if isinstance(b, dict):
+            bu = write_svg(f"bump-{i}.svg", _svg_card(1024, 1024, f"Order Bump #{i}", b.get("t", f"Bônus #{i}"), b.get("p", ""), f"Só hoje: {b.get('por', '')}", cor=cor, bg1=bg1, cor2=cor2, motif=motif, font_display=fdisp))
+            b["img"] = bu
+            bump_urls.append(bu)
 
     mp_patch = {
         "hero": hero_url,
