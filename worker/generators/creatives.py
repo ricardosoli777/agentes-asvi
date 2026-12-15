@@ -6,7 +6,7 @@ Generates 100% niche- and offer-matched visuals inside worker/out/<agent>/<run_i
 - 5 vertical 9:16 video creatives: ad-vid-1..5.mp4 (720x1280, 3s loopable via PyMuPDF + FFmpeg)
 When OPENAI_API_KEY is present, optionally upgrades ad images via gpt-image-1."""
 import html as _html
-import os, shutil, subprocess, sys, textwrap
+import json, os, shutil, subprocess, sys, textwrap
 import fitz  # PyMuPDF
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -132,8 +132,111 @@ def generate_page_visuals(bundle, out_dir, url_prefix):
     }
     return mp_patch, bump_urls
 
+def write_flow_media_plan(bundle, out_dir):
+    """Writes flow_media_plan.json following the Antigravity Media Pipeline Policy:
+    - Primary images: Flow Gemini (Nano Banana 3) | Fallback: OpenAI gpt-2.6
+    - Short 40s video: Flow Gemini (Omni 1.2 Flash), 9:16, 360p, 8 clips x 5s (or 10 x 4s)
+    - Voiceover: Google AI Studio Gemini 3.8 Flash TTS"""
+    page = bundle.get("PAGE", {})
+    nome = page.get("nome", "Oferta")
+    niche = (bundle.get("niche") or nome).split("(")[0].strip()
+    por = page.get("por", "")
+    dores = page.get("dores") or [f"Travado em {niche}?"]
+    sub = (page.get("sub") or f"Passo a passo prático de 7 dias em {niche}")[:120]
+
+    flow_images = [
+        {
+            "type": "image",
+            "model": "Nano Banana 3",
+            "aspect_ratio": "9:16",
+            "prompt": f"Vertical 9:16 high-contrast editorial cover visual for digital product '{nome}' in niche '{niche}', expressing the transformation from '{dores[0]}', studio lighting, clean composition, no text.",
+        },
+        {
+            "type": "image",
+            "model": "Nano Banana 3",
+            "aspect_ratio": "9:16",
+            "prompt": f"Minimalist lifestyle scene in 9:16 representing the daily 10-minute routine of '{nome}' ({niche}), warm tactile atmosphere, shallow depth of field, no text overlays.",
+        },
+        {
+            "type": "image",
+            "model": "Nano Banana 3",
+            "aspect_ratio": "9:16",
+            "prompt": f"Clean smartphone and digital workbook flatlay in 9:16 showcasing a practical 7-day checklist method for '{niche}', crisp modern design, no illegible text.",
+        },
+        {
+            "type": "image",
+            "model": "Nano Banana 3",
+            "aspect_ratio": "9:16",
+            "prompt": f"Before-and-after mood contrast in 9:16 for '{niche}': stressed clutter shifting toward calm clarity and confidence, cinematic soft lighting, no text.",
+        },
+        {
+            "type": "image",
+            "model": "Nano Banana 3",
+            "aspect_ratio": "9:16",
+            "prompt": f"Bold vertical 9:16 product bundle visualization for '{nome}' with digital guides and bonus checklists on an architectural stone desk, no text.",
+        },
+    ]
+
+    clip_beats = [
+        f"Close-up vertical shot evoking the frustration of '{dores[0]}' in '{niche}', moody natural window light, slow push-in camera, no text.",
+        f"Subject pauses, takes a deep breath, and opens a digital checklist on a smartphone, warm morning sunlight shifting in, subtle handheld motion, no text.",
+        f"Clean overhead tracking shot across a minimalist desk as structured 7-day plan cards organize neatly into place, crisp focus, no text.",
+        f"Person calmly practicing the 10-minute daily ritual of '{nome}' in a peaceful home setting, soft dolly left, no text.",
+        f"Detail shot of steady daily progress marks on a clean tracker, warm accent glow, shallow depth of field, no text.",
+        f"Confident relaxed portrait in natural daylight showing visible relief and focus in '{niche}', slow orbit camera move, no text.",
+        f"Dynamic vertical montage reveal of digital guides, templates, and bonus resources floating cleanly over a dark studio surface, no text.",
+        f"Hero product frame of '{nome}' bathed in golden rim light holding steady for final CTA overlay, no burned-in text.",
+    ]
+    flow_video_40s = []
+    for idx, prompt in enumerate(clip_beats, 1):
+        sc = {
+            "scene": idx,
+            "type": "video",
+            "model": "Omni 1.2 Flash",
+            "aspect_ratio": "9:16",
+            "resolution": "360p",
+            "duration": 5,
+            "on_screen_text": False,
+            "prompt": prompt,
+        }
+        if idx > 1:
+            sc["chain_previous"] = True
+        flow_video_40s.append(sc)
+
+    plan = {
+        "policy": {
+            "image_primary": "Flow Gemini · Nano Banana 3",
+            "image_fallback": f"OpenAI Images · {os.environ.get('OPENAI_IMAGE_MODEL', 'gpt-2.6')}",
+            "video_primary": "Flow Gemini · Omni 1.2 Flash",
+            "video_aspect_ratio": "9:16",
+            "video_resolution": "360p",
+            "video_target_seconds": 40,
+            "video_clips_spec": "8 to 10 frames/clips of 4s or 5s each (default 8 x 5s = 40s)",
+            "voice_primary": "Google AI Studio · gemini-3.8-flash-tts",
+        },
+        "flow_images": flow_images,
+        "flow_video_40s": flow_video_40s,
+        "voice_ai_studio": {
+            "provider": "Google AI Studio",
+            "model": "gemini-3.8-flash-tts",
+            "voice": "Kore",
+            "style": "natural, clear and persuasive Brazilian Portuguese",
+            "script": (
+                f"Você ainda trava com {dores[0].rstrip('.?')}? "
+                f"Conheça {nome}: {sub}. "
+                f"Com apenas 10 minutos por dia durante 7 dias, você aplica um método direto ao ponto e já recebe checklists e bônus imediatos. "
+                f"Toque abaixo e garanta o seu acesso hoje por {por or 'valor promocional'}."
+            ),
+        },
+    }
+    plan_path = os.path.join(out_dir, "flow_media_plan.json")
+    open(plan_path, "w", encoding="utf-8").write(json.dumps(plan, ensure_ascii=False, indent=2))
+    return plan_path
+
 def generate_creatives(bundle, out_dir, url_prefix):
-    """Generates 5 matched vertical image creatives + 5 matched 9:16 MP4 video creatives."""
+    """Generates 5 matched vertical image creatives + 5 matched 9:16 MP4 video creatives
+    and writes flow_media_plan.json (Nano Banana 3 + Omni 1.2 Flash 360p 9:16 + AI Studio TTS)."""
+    write_flow_media_plan(bundle, out_dir)
     media_dir = os.path.join(out_dir, "media")
     os.makedirs(media_dir, exist_ok=True)
     page = bundle["PAGE"]

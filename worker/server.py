@@ -201,7 +201,9 @@ class Handler(SimpleHTTPRequestHandler):
                 "active_agent": cfg["active_agent"],
                 "detected_clis": cfg["detected_clis"],
                 "tts_provider": cfg["settings"]["TTS_PROVIDER"],
+                "image_engine": cfg["settings"]["IMAGE_ENGINE"],
                 "video_engine": cfg["settings"]["VIDEO_ENGINE"],
+                "media_policy": cfg["media_policy"],
                 "fabrica": cfg["fabrica"],
                 "scrapers": ["amazon", "dores", "reclama", "etsy", "app", "nutra", "modela"],
             })

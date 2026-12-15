@@ -60,15 +60,24 @@ def generate_json(system_prompt, user_prompt, schema_hint="", model="gpt-4o-mini
     content = data["choices"][0]["message"]["content"]
     return json.loads(content)
 
-def generate_image(prompt, size="1024x1536", out_path="out.png", model="gpt-image-1"):
+def generate_image(prompt, size="1024x1536", out_path="out.png", model=None):
     if not has_key():
         raise RuntimeError("OPENAI_API_KEY not set")
+    chosen_model = (model or os.environ.get("OPENAI_IMAGE_MODEL") or "gpt-image-1").strip()
     payload = {
-        "model": model,
+        "model": chosen_model,
         "prompt": prompt,
         "size": size,
     }
-    raw = _post_json("https://api.openai.com/v1/images/generations", payload, timeout=180)
+    try:
+        raw = _post_json("https://api.openai.com/v1/images/generations", payload, timeout=180)
+    except RuntimeError as e:
+        msg = str(e)
+        if chosen_model != "gpt-image-1" and ("HTTP 400" in msg or "HTTP 404" in msg):
+            payload["model"] = "gpt-image-1"
+            raw = _post_json("https://api.openai.com/v1/images/generations", payload, timeout=180)
+        else:
+            raise
     data = json.loads(raw.decode("utf-8"))
     item = data["data"][0]
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)

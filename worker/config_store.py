@@ -9,13 +9,23 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 ENV_PATH = os.path.join(ROOT, ".env")
 
 SECRET_KEYS = ("OPENAI_API_KEY", "GEMINI_API_KEY", "MINIMAX_API_KEY", "MINIMAX_GROUP_ID", "ETSY_API_KEY")
-SETTING_KEYS = ("ACTIVE_AGENT", "TTS_PROVIDER", "VIDEO_ENGINE", "FABRICA_DIR")
+SETTING_KEYS = ("ACTIVE_AGENT", "IMAGE_ENGINE", "OPENAI_IMAGE_MODEL", "TTS_PROVIDER", "VIDEO_ENGINE", "FABRICA_DIR")
 
 DEFAULTS = {
     "ACTIVE_AGENT": "auto",
+    "IMAGE_ENGINE": "flow-nano-banana-3",
+    "OPENAI_IMAGE_MODEL": "gpt-2.6",
     "TTS_PROVIDER": "gemini",
-    "VIDEO_ENGINE": "fabrica-auto",
+    "VIDEO_ENGINE": "flow-omni-1.2-flash",
     "FABRICA_DIR": video_bridge.DEFAULT_FABRICA,
+}
+
+MEDIA_POLICY = {
+    "image_primary": "Flow Gemini · Nano Banana 3",
+    "image_fallback": "OpenAI Images · gpt-2.6 (fallback gpt-image-1)",
+    "video_primary": "Flow Gemini · Omni 1.2 Flash",
+    "video_format": "9:16 · 360p · 8-10 clips x 4-5s (40s)",
+    "voice_primary": "Google AI Studio · Gemini 3.8 Flash TTS",
 }
 
 def _mask(val):
@@ -92,4 +102,5 @@ def get_public_config():
         "active_agent": resolve_active_agent(clis),
         "detected_clis": clis,
         "fabrica": video_bridge.detect_fabrica(),
+        "media_policy": MEDIA_POLICY,
     }

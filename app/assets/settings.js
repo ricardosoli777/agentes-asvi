@@ -13,9 +13,19 @@
     local: 'Worker Local',
   };
   const TTS_NAMES = {
-    gemini: 'Gemini 3.8 Flash TTS',
+    gemini: 'Gemini 3.8 Flash TTS (AI Studio)',
     minimax: 'MiniMax',
     openai: 'OpenAI TTS',
+  };
+  const IMG_NAMES = {
+    'flow-nano-banana-3': 'Flow · Nano Banana 3',
+    'openai-gpt-image': 'OpenAI · GPT 2.6 / gpt-image-1',
+  };
+  const VID_NAMES = {
+    'flow-omni-1.2-flash': 'Flow · Omni 1.2 Flash (9:16 · 360p)',
+    'fabrica-auto': 'Fábrica de Criativos',
+    hyperframes: 'HyperFrames',
+    remotion: 'Remotion',
   };
 
   const css = `
@@ -76,17 +86,29 @@
           <div class="cfg-f">
             <label>Motor de Vídeo</label>
             <select id="cfg-vid">
+              <option value="flow-omni-1.2-flash">Flow · Omni 1.2 Flash (8-10x 4-5s · 360p · 9:16)</option>
               <option value="fabrica-auto">Fábrica de Criativos (Auto)</option>
               <option value="hyperframes">HyperFrames</option>
               <option value="remotion">Remotion</option>
             </select>
           </div>
           <div class="cfg-f">
+            <label>Motor de Imagem</label>
+            <select id="cfg-img">
+              <option value="flow-nano-banana-3">Flow Gemini · Nano Banana 3 (primário)</option>
+              <option value="openai-gpt-image">OpenAI API · GPT 2.6 (fallback)</option>
+            </select>
+          </div>
+          <div class="cfg-f">
+            <label>Modelo Imagem OpenAI (fallback)</label>
+            <input id="cfg-oai-img" type="text" placeholder="gpt-2.6">
+          </div>
+          <div class="cfg-f">
             <label>Pasta Fábrica de Criativos</label>
             <input id="cfg-fab" type="text" placeholder="D:\\Geral\\Fabrica-de-Criativos">
           </div>
           <div class="cfg-f full">
-            <label>OPENAI_API_KEY (Copy + Imagens gpt-image-1) <small id="st-openai"></small></label>
+            <label>OPENAI_API_KEY (Copy + fallback Imagens GPT 2.6) <small id="st-openai"></small></label>
             <input id="cfg-openai" type="password" placeholder="sk-..." autocomplete="off">
           </div>
           <div class="cfg-f full">
@@ -149,8 +171,10 @@
       }
       clisEl.innerHTML = tags.join('');
       document.getElementById('cfg-agent').value = c.settings.ACTIVE_AGENT || 'auto';
+      document.getElementById('cfg-img').value = c.settings.IMAGE_ENGINE || 'flow-nano-banana-3';
+      document.getElementById('cfg-oai-img').value = c.settings.OPENAI_IMAGE_MODEL || 'gpt-2.6';
       document.getElementById('cfg-tts').value = c.settings.TTS_PROVIDER || 'gemini';
-      document.getElementById('cfg-vid').value = c.settings.VIDEO_ENGINE || 'fabrica-auto';
+      document.getElementById('cfg-vid').value = c.settings.VIDEO_ENGINE || 'flow-omni-1.2-flash';
       document.getElementById('cfg-fab').value = c.settings.FABRICA_DIR || '';
       setStatus('st-openai', c.secrets.OPENAI_API_KEY);
       setStatus('st-gemini', c.secrets.GEMINI_API_KEY);
@@ -171,6 +195,8 @@
     msg.className = 'cfg-msg';
     const payload = {
       ACTIVE_AGENT: document.getElementById('cfg-agent').value,
+      IMAGE_ENGINE: document.getElementById('cfg-img').value,
+      OPENAI_IMAGE_MODEL: document.getElementById('cfg-oai-img').value,
       TTS_PROVIDER: document.getElementById('cfg-tts').value,
       VIDEO_ENGINE: document.getElementById('cfg-vid').value,
       FABRICA_DIR: document.getElementById('cfg-fab').value,
@@ -211,9 +237,10 @@
         const h = await r.json();
         const ag = AGENT_NAMES[h.active_agent] || h.active_agent || 'Worker Local';
         const clis = Object.values(h.detected_clis || {}).filter(x => x.installed && x.label !== 'FFmpeg').map(x => x.label);
-        const voz = TTS_NAMES[h.tts_provider] || 'Gemini 3.8 Flash TTS';
-        const fab = h.fabrica && h.fabrica.ok ? 'Fábrica de Criativos' : 'FFmpeg local';
-        html = `<b>Rodando na sua máquina</b><br>Motor: <b>${ag}</b>${clis.length ? `<br>CLIs: <small>${clis.join(' · ')}</small>` : ''}<br>Voz: <b>${voz}</b><br>Vídeo: <b>${fab}</b>`;
+        const img = IMG_NAMES[h.image_engine] || 'Flow · Nano Banana 3';
+        const voz = TTS_NAMES[h.tts_provider] || 'Gemini 3.8 Flash TTS (AI Studio)';
+        const vid = VID_NAMES[h.video_engine] || (h.fabrica && h.fabrica.ok ? 'Fábrica de Criativos' : 'FFmpeg local');
+        html = `<b>Rodando na sua máquina</b><br>Motor: <b>${ag}</b>${clis.length ? `<br>CLIs: <small>${clis.join(' · ')}</small>` : ''}<br>Imagens: <b>${img}</b><br>Voz: <b>${voz}</b><br>Vídeo: <b>${vid}</b>`;
       }
     } catch (e) {}
     foot.innerHTML = html + `<button type="button" class="cfg-btn" id="open-cfg">⚙️ Configurar APIs & Motores</button>`;

@@ -248,5 +248,5 @@ function renderEnt(){const E=A.entrega;const pagHref=A.paginaUrl||'pagina/';cons
  <div class="lbl sec">Banner do checkout</div><div class="banner"><img src="${E.banner}" alt=""></div>
  <div class="lbl sec">5 criativos em vídeo</div><div class="grid5">${E.vids.map(v=>`<div class="media v"><video src="${v}" autoplay muted loop playsinline></video></div>`).join('')}</div>
  <div class="lbl sec">5 criativos em imagem</div><div class="grid5">${E.imgs.map(v=>`<div class="media"><img src="${v}" alt=""></div>`).join('')}</div>`}
-const s=document.createElement('script');s.src='../assets/settings.js?v=5';document.body.appendChild(s);
+const s=document.createElement('script');s.src='../assets/settings.js?v=6';document.body.appendChild(s);
 })();

@@ -17,7 +17,8 @@ Clone idêntico 1:1 da estrutura, design system e fluxos de **Agentes Asvi**, ev
   - `generators/` — `offer_bundle.py`, `pdf_members.py`, `angulos.py`.
   - `llm.py` — Integração OpenAI (`generate_json`, `generate_image`, `generate_tts`) com fallback determinístico offline quando `OPENAI_API_KEY` não está configurada.
 - `contract/` — Contratos JSON extraídos de todos os 7 agentes (`contract/samples/*.json`).
-- `docs/` — Mapeamento completo, spec com waves/loops (`03-SPEC-waves-loops.md`) e registro de progresso (`PROGRESS.md`).
+- `docs/` — Mapeamento completo, spec com waves/loops (`03-SPEC-waves-loops.md`), política de mídia Flow/AI Studio (`04-media-pipeline-policy.md`) e registro de progresso (`PROGRESS.md`).
+- `AGENTS.md` — Instruções permanentes do projeto para geração de mídia via Antigravity (`Flow Gemini · Nano Banana 3` como padrão para imagens, `Omni 1.2 Flash` em `9:16 · 360p` com 8–10 clipes de 4–5s para vídeos de 40s, `Gemini 3.8 Flash TTS` no Google AI Studio e fallback OpenAI `gpt-2.6`).
 
 ## Como Rodar Localmente (com Raspagem Real)
 
