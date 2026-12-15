@@ -113,7 +113,7 @@
           </div>
           <div class="cfg-f full">
             <label>GEMINI_API_KEY (Gemini 3.8 Flash TTS · Google AI Studio) <small id="st-gemini"></small></label>
-            <input id="cfg-gemini" type="password" placeholder="AIza..." autocomplete="off">
+            <input id="cfg-gemini" type="password" placeholder="AIza... ou AQ...." autocomplete="off">
           </div>
           <div class="cfg-f">
             <label>MINIMAX_API_KEY (Voz fallback) <small id="st-minimax"></small></label>

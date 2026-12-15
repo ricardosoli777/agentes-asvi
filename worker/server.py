@@ -365,6 +365,11 @@ class ThreadingHTTPServerV6(ThreadingHTTPServer):
     address_family = socket.AF_INET6
 
 def main():
+    if sys.stdout is None or sys.stderr is None:
+        os.makedirs(RAW_DIR, exist_ok=True)
+        _lf = open(os.path.join(RAW_DIR, "server.log"), "a", encoding="utf-8", buffering=1)
+        if sys.stdout is None: sys.stdout = _lf
+        if sys.stderr is None: sys.stderr = _lf
     port = int(os.environ.get("PORT", "8765"))
     srv4 = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     try:
