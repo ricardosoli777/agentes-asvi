@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>20 ângulos da mesma oferta</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0d12;color:#f2f3f7;font-family:Poppins,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.w{max-width:1180px;margin:0 auto;padding:26px 24px 40px}
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.of{display:flex;align-items:center;gap:14px;background:#151924;border:1px solid #232838;border-radius:16px;padding:12px 16px;flex:1;min-width:300px}
+.of .ic{width:64px;height:64px;border-radius:12px;background:#ffd21f22;display:flex;align-items:center;justify-content:center;font-size:34px}.of img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#222}
+.of small{display:block;color:#8a90a2;font-size:12px;font-family:'JetBrains Mono',monospace}.of b{font-size:18px}
+.of .ads{margin-left:auto;background:#ffd21f;color:#111;font-weight:800;border-radius:99px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.cnt{font-weight:900;font-size:64px;line-height:1;color:#ffd21f;font-variant-numeric:tabular-nums;min-width:190px;text-align:right}.cnt span{font-size:22px;color:#8a90a2;font-weight:700}
+h1{font-size:30px;margin:22px 0 4px;font-weight:900}h1 em{font-style:normal;color:#ffd21f}.sub{color:#8a90a2;margin:0 0 20px}
+.g{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.c{background:#151924;border:1px solid #232838;border-radius:14px;padding:13px 13px 12px;opacity:0;transform:scale(.85) translateY(10px);transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1),border-color .3s;min-height:150px;position:relative}
+.c.in{opacity:1;transform:none}.c.now{border-color:#ffd21f;box-shadow:0 0 0 3px #ffd21f33}
+.c .n{font-family:'JetBrains Mono',monospace;font-size:12px;color:#ffd21f}
+.c h3{font-size:15px;line-height:1.25;margin:5px 0 6px;font-weight:800}
+.c p{font-size:12.5px;color:#b7bccb;margin:0 0 8px;line-height:1.4}
+.c i{font-style:normal;font-size:11px;background:#ffd21f22;color:#ffd21f;border-radius:99px;padding:3px 8px;font-weight:700}
+.end{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b0d1259;opacity:0;pointer-events:none;transition:.4s}
+.end.in{opacity:1}.end div{text-align:center;background:#151924f2;border:2px solid #ffd21f;border-radius:22px;padding:28px 46px;box-shadow:0 24px 70px #000b}.end b{display:block;font-size:72px;font-weight:900;color:#ffd21f;line-height:1}.end span{font-size:22px;font-weight:700}
+@media(max-width:900px){.g{grid-template-columns:repeat(2,1fr)}.cnt{font-size:44px;min-width:0}}
+</style></head><body><div class="w">
+<div class="top"><div class="of"><span class="ic">🧘</span><div><small>oferta escalada · Minera ROI</small><b>Pilates na Parede (BetterMe)</b></div><span class="ads">+6 mil anúncios ativos</span></div><div class="cnt" id="cnt">00<span>/20</span></div></div>
+<h1>A mesma oferta em <em>20 ângulos</em></h1><p class="sub">Mesmo produto, mesma página. Muda o público, a dor e a promessa.</p>
+<div class="g" id="g"></div></div><div class="end" id="end"><div><b>20 ângulos</b><span>pra testar a mesma oferta</span></div></div>
+<script>
+const A=[
+['Mãe sem tempo','15 minutos no quarto enquanto o bebê dorme.','mães'],
+['Joelho sensível','Exercício sem pular e sem impacto.','sem impacto'],
+['Depois dos 50','Força e equilíbrio sem pisar numa academia.','50+'],
+['Pós-parto','Recuperar a barriga em casa, no seu ritmo.','pós-parto'],
+['Quem trabalha sentado','Postura de volta em 10 minutos no fim do dia.','home office'],
+['Desafio de 28 dias','Um calendário, um treino por dia, um check.','desafio'],
+['Só com uma parede','Zero equipamento. Só você e a parede.','sem equipamento'],
+['Nunca treinou','Feito pra quem nunca fez exercício na vida.','iniciante'],
+['Costas soltas','Alongar e fortalecer pra aliviar a tensão do dia.','tensão'],
+['Treino de casal','Os dois na mesma parede, 20 minutos.','casal'],
+['Antes do trabalho','10 minutos de manhã pra começar o dia ligado.','manhã'],
+['Antes de dormir','Alongamento na parede pra desacelerar.','noite'],
+['Noiva','60 dias até o vestido.','casamento'],
+['Projeto verão','Do sofá à praia em 30 dias.','sazonal'],
+['Gamificado','Fases, medalhas e uma sequência pra não quebrar.','jogo'],
+['Vergonha de academia','Em casa, sem ninguém olhando.','privacidade'],
+['Em viagem','Qualquer quarto de hotel vira academia.','viagem'],
+['Menopausa','Um treino pensado pra essa fase.','45+'],
+['Pernas e bumbum','O foco onde você mais quer ver resultado.','foco'],
+['Flexibilidade','Encostar a mão no chão em 30 dias.','flexibilidade']];
+const g=document.getElementById('g'),cnt=document.getElementById('cnt'),end=document.getElementById('end');
+g.innerHTML=A.map((a,i)=>`<div class="c"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${a[0]}</h3><p>${a[1]}</p><i>${a[2]}</i></div>`).join('');
+const cs=[...g.children];const sl=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(){for(;;){cs.forEach(c=>c.classList.remove('in','now'));end.classList.remove('in');cnt.innerHTML='00<span>/20</span>';await sl(800);
+ for(let i=0;i<cs.length;i++){cs[i].classList.add('in','now');if(i)cs[i-1].classList.remove('now');cnt.innerHTML=String(i+1).padStart(2,'0')+'<span>/20</span>';await sl(1000)}
+ cs[cs.length-1].classList.remove('now');await sl(300);
+ for(let i=0;i<cs.length;i++){cs[i].classList.add('now');await sl(45)}
+ cnt.innerHTML='20<span>/20</span>';end.classList.add('in');await sl(5200)}}
+run();
+</script></body></html>

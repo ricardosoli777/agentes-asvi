@@ -1,0 +1,932 @@
+{
+  "AGENT": {
+    "id": "reclama",
+    "nome": "Minerador Reclame Aqui",
+    "data": "16/11/2026",
+    "titulo": "O agente minera o Reclame Aqui e te mostra <em>as ofertas mais vendidas do momento</em>",
+    "sub": "Quem recebe muita reclamação é quem vende muito. O agente pega o segmento que você escolher, ranqueia as empresas por volume de reclamação, lê o mecanismo e a promessa de cada uma e o que o cliente reclama. Atualiza todo dia.",
+    "nichoLabel": "1. Escolha o segmento",
+    "nichos": [
+      "Cursos de Idiomas",
+      "Suplementos Alimentares",
+      "Educação a Distância",
+      "Cursos Profissionalizantes",
+      "Cosméticos (e-commerce)"
+    ],
+    "cta": "⛏️ Minerar o Reclame Aqui",
+    "ctaNote": "Rodada diária · atualizado hoje",
+    "log": [
+      [
+        "> abrindo reclameaqui.com.br/segmentos/educacao/cursos-de-idiomas",
+        "",
+        700
+      ],
+      [
+        "✓ ranking do segmento carregado",
+        "ok",
+        400
+      ],
+      [
+        "> lendo as listas “Melhores” e “Piores”…",
+        "",
+        700
+      ],
+      [
+        "> ordenando por volume de reclamações…",
+        "",
+        600
+      ],
+      [
+        "  Duolingo · 1.006 reclamações",
+        "y",
+        300
+      ],
+      [
+        "  Fluency Academy · 911 reclamações",
+        "y",
+        300
+      ],
+      [
+        "  BeConfident · 359 reclamações",
+        "y",
+        300
+      ],
+      [
+        "  Full English · 290 reclamações",
+        "y",
+        300
+      ],
+      [
+        "  CNA Idiomas · 268 reclamações",
+        "y",
+        300
+      ],
+      [
+        "> abrindo as reclamações recentes do top 2…",
+        "",
+        900
+      ],
+      [
+        "> extraindo mecanismo, promessa e motivo das reclamações…",
+        "",
+        800
+      ],
+      [
+        "✓ brecha encontrada: cobrança recorrente + iniciante do zero",
+        "ok",
+        500
+      ]
+    ],
+    "kpis": [
+      [
+        "empresas lidas no segmento",
+        17
+      ],
+      [
+        "reclamações do nº 1",
+        1006
+      ],
+      [
+        "reclamações somadas no top 5",
+        2834
+      ],
+      [
+        "dias desde a atualização",
+        0
+      ]
+    ],
+    "resultsTitle": "2. Top 5 de Cursos de Idiomas por volume de reclamação (Reclame Aqui, 16/11)",
+    "results": {
+      "type": "list",
+      "items": [
+        {
+          "rank": "1º",
+          "h": "Duolingo · 1.006 reclamações",
+          "p": "<b>Mecanismo:</b> app gamificado grátis com assinatura (Super). <b>Promessa:</b> aprender idioma em poucos minutos por dia.<br><b>O que reclamam:</b> “Fui cobrada indevidamente após teste gratuito”, “Não consigo cancelar cobranças do Duolingo Super”.",
+          "tags": [
+            [
+              "r",
+              "Nota 2,2/10"
+            ],
+            [
+              "",
+              "Assinatura"
+            ]
+          ]
+        },
+        {
+          "rank": "2º",
+          "h": "Fluency Academy · 911 reclamações",
+          "p": "<b>Mecanismo:</b> curso online parcelado em 12x no cartão. <b>Promessa:</b> fluência dentro de 12 meses.<br><b>O que reclamam:</b> “Recusa de cancelamento e multa”, “Curso não atende iniciantes do zero”, “Renovação automática não autorizada”.",
+          "tags": [
+            [
+              "g",
+              "Resolveu 88,5%"
+            ],
+            [
+              "",
+              "Parcelado 12x"
+            ]
+          ]
+        },
+        {
+          "rank": "3º",
+          "h": "BeConfident · 359 reclamações",
+          "p": "<b>Mecanismo:</b> conversação com IA pelo app e pelo WhatsApp, com teste grátis. <b>Promessa:</b> perder a vergonha de falar.",
+          "tags": [
+            [
+              "g",
+              "RA1000 · resolveu 97,4%"
+            ],
+            [
+              "b",
+              "IA"
+            ]
+          ]
+        },
+        {
+          "rank": "4º",
+          "h": "Full English · 290 reclamações",
+          "p": "Curso de inglês. Resolveu 89,3% das reclamações.",
+          "tags": [
+            [
+              "g",
+              "Ótimo"
+            ]
+          ]
+        },
+        {
+          "rank": "5º",
+          "h": "CNA Idiomas · 268 reclamações",
+          "p": "Rede de escolas de idiomas. Resolveu 89,9% das reclamações.",
+          "tags": [
+            [
+              "g",
+              "Ótimo"
+            ]
+          ]
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Reclame Aqui · Cursos de Idiomas",
+        "u": "https://www.reclameaqui.com.br/segmentos/educacao/cursos-de-idiomas/"
+      },
+      {
+        "t": "Duolingo no Reclame Aqui",
+        "u": "https://www.reclameaqui.com.br/empresa/duolingo/"
+      }
+    ],
+    "ideasTitle": "3. Ofertas que resolvem o que o cliente reclama",
+    "ideasLayout": "grid3",
+    "ideas": [
+      {
+        "titulo": "Inglês do Zero em 30 Dias · pagamento único",
+        "formato": "Desafio com login · R$ 47",
+        "desc": "Ataca as duas maiores reclamações do top 2: cobrança recorrente e curso que não serve pra quem começa do zero.",
+        "score": [
+          [
+            "Demanda",
+            "muito alta"
+          ],
+          [
+            "Brecha",
+            "clara"
+          ]
+        ],
+        "built": true
+      },
+      {
+        "titulo": "Primeira Conversa em Inglês: 50 diálogos prontos",
+        "formato": "Guia + áudios · R$ 27",
+        "desc": "Pra quem quer falar e tem vergonha. Entrada barata pro público do 3º lugar.",
+        "score": [
+          [
+            "Demanda",
+            "alta"
+          ],
+          [
+            "Concorrência",
+            "média"
+          ]
+        ]
+      },
+      {
+        "titulo": "Inglês pra Viagem em 7 Dias",
+        "formato": "Mini-curso · R$ 19",
+        "desc": "Frases de aeroporto, hotel e restaurante. Compra por impulso.",
+        "score": [
+          [
+            "Demanda",
+            "média"
+          ],
+          [
+            "Ticket",
+            "baixo"
+          ]
+        ]
+      }
+    ],
+    "build": [
+      "Escrevendo a página de vendas",
+      "Montando o entregável: 30 dias com login por e-mail",
+      "Gerando 5 imagens de anúncio no Hubgen",
+      "Gerando 5 vídeos de anúncio no Hubgen",
+      "Gerando o banner do checkout"
+    ],
+    "entrega": {
+      "nome": "Inglês do Zero em 30 Dias",
+      "resumo": "R$ 47, pagamento único, sem mensalidade. A promessa nasce das reclamações dos maiores do segmento.",
+      "paginaNota": "Página em português com “sem assinatura” na frente.",
+      "membrosNota": "Login por e-mail + 30 dias de lições com progresso.",
+      "imgs": [
+        "/midia/IDXgbIkhVznn9iKz-WTTKmen4iPN-bu3.webp",
+        "/midia/rCuyVYj2oZmehicUcZIHEIS2PYvfeLzf.webp",
+        "/midia/GTG3ZevIB-pl6W2g2YaqqRFPdc0JqDki.webp",
+        "/midia/Ob57gwFgbDxVU33x1Ajoe5Ibfy02yNxj.webp",
+        "/midia/G6QIjLyRn9-HsIIYVfdt6E36uSoupIZg.webp"
+      ],
+      "vids": [
+        "/midia/i_sfA_7coDWW58FXqXmMQcfC6b5OXZ3i.mp4",
+        "/midia/_0cmgvMn1ikMEnVQRNfhvmRg3UP-GPc4.mp4",
+        "/midia/D9C4Fw3ZcNoZ2Ec-cgAoICY0NZAuqGuJ.mp4",
+        "/midia/LVu9bCIp6JCgY-0s1QCABHMkCC-sbHkS.mp4",
+        "/midia/-Lvh8o34JPjWakBjY7HEvT3gwVd9pRwu.mp4"
+      ],
+      "banner": "/midia/1LcNhzupQ1eazzC2jBTfQlLZRfHgOrZx.webp"
+    }
+  },
+  "PAGE": {
+    "lang": "pt-BR",
+    "nome": "Inglês do Zero em 30 Dias",
+    "cor": "#1f6feb",
+    "btnTxt": "#fff",
+    "bg": "#f4f8ff",
+    "topo": "Pagamento único · sem mensalidade · sem fidelidade · garantia de 7 dias",
+    "headline": "Inglês do zero em 30 dias. <span>Paga uma vez, sem mensalidade.</span>",
+    "sub": "15 minutos por dia, começando do absoluto zero, até a sua primeira conversa em inglês. Sem assinatura que renova sozinha, sem multa pra cancelar.",
+    "banner": "/midia/1LcNhzupQ1eazzC2jBTfQlLZRfHgOrZx.webp",
+    "cta": "Quero começar hoje →",
+    "dorTitulo": "Já passou por isso?",
+    "dores": [
+      "💳 Assinatura que continuou cobrando depois do teste grátis",
+      "📄 Curso parcelado em 12x que não deixa cancelar",
+      "😶 Curso que diz ser pra iniciante, mas já começa avançado",
+      "📱 App que vira joguinho e você nunca fala de verdade",
+      "⏳ Prometeram fluência em 1 ano e você não passou do “hello”",
+      "🙈 Vergonha de abrir a boca"
+    ],
+    "modTitulo": "Seus 30 dias",
+    "modulos": [
+      [
+        "Semana 1 · Os sons do inglês",
+        "Pronúncia e as 100 palavras que mais aparecem."
+      ],
+      [
+        "Semana 2 · Montando frases",
+        "Verbo to be, presente e perguntas simples."
+      ],
+      [
+        "Semana 3 · Dia a dia",
+        "Rotina, trabalho, comida e números."
+      ],
+      [
+        "Semana 4 · Sua primeira conversa",
+        "Apresentação, pedidos e um diálogo completo."
+      ],
+      [
+        "Bônus · Ferramentas gratuitas",
+        "Como treinar conversação com IA de graça."
+      ]
+    ],
+    "galTitulo": "Como é por dentro",
+    "imgs": [
+      "/midia/IDXgbIkhVznn9iKz-WTTKmen4iPN-bu3.webp",
+      "/midia/rCuyVYj2oZmehicUcZIHEIS2PYvfeLzf.webp",
+      "/midia/GTG3ZevIB-pl6W2g2YaqqRFPdc0JqDki.webp",
+      "/midia/Ob57gwFgbDxVU33x1Ajoe5Ibfy02yNxj.webp",
+      "/midia/G6QIjLyRn9-HsIIYVfdt6E36uSoupIZg.webp"
+    ],
+    "ofTitulo": "Pague uma vez. Acesse pra sempre.",
+    "de": "R$ 197",
+    "por": "R$ 47",
+    "ofNota": "Pagamento único · sem renovação automática",
+    "demoCheckout": "Checkout de demonstração: conecte o seu gateway pra vender.",
+    "garTitulo": "Garantia de 7 dias, sem burocracia",
+    "garTexto": "Não gostou? Um e-mail e você recebe tudo de volta. Sem multa, sem formulário.",
+    "faqTitulo": "Dúvidas",
+    "faq": [
+      [
+        "Tem mensalidade?",
+        "Não. Você paga uma vez."
+      ],
+      [
+        "Serve pra quem nunca estudou?",
+        "Sim. Começa do absoluto zero."
+      ],
+      [
+        "Quanto tempo por dia?",
+        "15 minutos."
+      ]
+    ],
+    "rodape": "Inglês do Zero em 30 Dias · página gerada pelo agente Asvi"
+  },
+  "PX": {
+    "id": "reclama",
+    "escuro": "#0b1d3a",
+    "fundoDesk": "#e2eaf7",
+    "porBasico": "R$ 27",
+    "barra": "🇺🇸 Pagamento único · sem mensalidade · sem renovação automática",
+    "selo": "🎧 30 dias • do zero à primeira conversa",
+    "checks": [
+      "15 minutos por dia",
+      "Começa do absoluto zero",
+      "Paga uma vez, sem mensalidade",
+      "Sem multa pra cancelar, porque não tem o que cancelar"
+    ],
+    "ctas": [
+      "Quero começar hoje",
+      "Quero falar inglês",
+      "Quero meus 30 dias",
+      "Começar agora"
+    ],
+    "numeros": [
+      [
+        "30",
+        "dias de curso"
+      ],
+      [
+        "15 min",
+        "por dia"
+      ],
+      [
+        "7 dias",
+        "de garantia"
+      ]
+    ],
+    "espelho": {
+      "eb": "Seja sincero",
+      "h": "Já passou <mark>por isso</mark>?",
+      "itens": [
+        "Assinatura que continuou cobrando depois do teste grátis",
+        "Curso parcelado em 12x que não deixa cancelar",
+        "\"Pra iniciante\" que já começa avançado",
+        "App que vira joguinho e você nunca fala",
+        "Vergonha de abrir a boca"
+      ],
+      "verdade": "O que mais aparece nas reclamações dos cursos de idioma não é o conteúdo: é a cobrança. Aqui você paga uma vez e pronto."
+    },
+    "benTitulo": "O que você leva",
+    "beneficios": [
+      [
+        "🔊",
+        "Os sons do inglês"
+      ],
+      [
+        "🧱",
+        "Montar frases do zero"
+      ],
+      [
+        "🍔",
+        "Inglês do dia a dia"
+      ],
+      [
+        "💬",
+        "Sua primeira conversa"
+      ],
+      [
+        "🤖",
+        "Treino com IA de graça"
+      ],
+      [
+        "📱",
+        "No celular"
+      ],
+      [
+        "💳",
+        "Pagamento único"
+      ],
+      [
+        "📄",
+        "Material em PDF"
+      ]
+    ],
+    "recTitulo": "Como é por dentro",
+    "recTexto": "4 semanas com aulas de 15 minutos, frases prontas, áudios de pronúncia e um diálogo completo no fim.",
+    "categorias": [
+      "🔊 Pronúncia",
+      "🧱 Frases",
+      "🍔 Restaurante",
+      "✈️ Viagem",
+      "💼 Trabalho",
+      "🔢 Números",
+      "💬 Conversa"
+    ],
+    "passosTitulo": "3 passos por dia",
+    "passos": [
+      [
+        "Assista a aula",
+        "15 minutos, no celular."
+      ],
+      [
+        "Repita em voz alta",
+        "Com o áudio de pronúncia."
+      ],
+      [
+        "Treine com a IA",
+        "Uma conversa curta, de graça."
+      ]
+    ],
+    "calc": {
+      "eb": "Faça a conta",
+      "h": "Quanto você já <mark>pagou</mark> em mensalidade?",
+      "sub": "Arraste e compare com o pagamento único.",
+      "campos": [
+        {
+          "l": "Mensalidade do curso ou app",
+          "min": 20,
+          "max": 200,
+          "step": 5,
+          "v": 60,
+          "pre": "R$ "
+        },
+        {
+          "l": "Meses pagando",
+          "min": 1,
+          "max": 36,
+          "step": 1,
+          "v": 12,
+          "suf": " meses"
+        }
+      ],
+      "calcular": "[fn] ([m, n]) => [['Você já pagou', 'R$ ' + (m*n).toLocaleString('pt-BR')], ['Este curso, uma vez', 'R$ 47'], ['Diferença', 'R$ ' + Math.max(0, m*n - 47).toLocaleString('pt-BR')]]",
+      "nota": "Conta simples com os valores que você escolheu."
+    },
+    "pqTitulo": "Esse curso é pra você se…",
+    "praQuem": [
+      "Nunca estudou inglês ou travou no básico",
+      "Cansou de assinatura que renova sozinha",
+      "Tem só 15 minutos por dia",
+      "Quer falar, não só fazer exercício",
+      "Tem vergonha de abrir a boca"
+    ],
+    "bonTitulo": "Você ainda leva 4 bônus",
+    "bonus": [
+      [
+        "300 Frases Prontas pra Viagem",
+        "Aeroporto, hotel e restaurante.",
+        "R$ 27,00"
+      ],
+      [
+        "Converse com a IA de Graça",
+        "Passo a passo pra treinar conversação.",
+        "R$ 37,00"
+      ],
+      [
+        "Áudios de Pronúncia",
+        "As 100 palavras que mais aparecem.",
+        "R$ 27,00"
+      ],
+      [
+        "Plano de Estudo de 15 min",
+        "Calendário imprimível dos 30 dias.",
+        "R$ 17,00"
+      ]
+    ],
+    "bonTotal": "Valor dos bônus: <s>R$ 108,00</s> → GRÁTIS no Premium",
+    "planos": {
+      "premium": {
+        "nome": "Plano Premium",
+        "sub": "Curso + 4 bônus",
+        "de": "R$ 197,00",
+        "por": "R$ 47,00",
+        "cta": "Quero o Premium",
+        "itens": [
+          "Inglês do Zero em 30 Dias",
+          "Aulas no celular + PDF",
+          "Acesso vitalício, sem mensalidade",
+          "🎁 300 Frases Prontas pra Viagem",
+          "🎁 Converse com a IA de Graça",
+          "🎁 Áudios de Pronúncia",
+          "🎁 Plano de Estudo de 15 min"
+        ]
+      },
+      "basico": {
+        "nome": "Plano Básico",
+        "sub": "Só o curso",
+        "de": "R$ 97,00",
+        "por": "R$ 27,00",
+        "cta": "Quero só o curso",
+        "itens": [
+          "Inglês do Zero em 30 Dias",
+          "Acesso vitalício",
+          "✗ 4 bônus"
+        ]
+      }
+    },
+    "faq": [
+      [
+        "Tem mensalidade?",
+        "Não. Você paga uma vez."
+      ],
+      [
+        "Serve pra quem nunca estudou?",
+        "Sim. Começa do absoluto zero."
+      ],
+      [
+        "Quanto tempo por dia?",
+        "15 minutos."
+      ],
+      [
+        "Funciona no celular?",
+        "Sim."
+      ],
+      [
+        "Vou sair fluente?",
+        "Não prometemos fluência em 30 dias. A meta é a sua primeira conversa básica."
+      ],
+      [
+        "E se eu não gostar?",
+        "Garantia de 7 dias. Um e-mail e devolvemos tudo."
+      ]
+    ],
+    "ultima": [
+      "Mais um mês pagando mensalidade?",
+      "Pague uma vez e comece hoje."
+    ],
+    "legal": "Os resultados dependem da sua prática. Este site não é afiliado a nenhuma escola citada no Reclame Aqui, nem ao Facebook ou à Meta.",
+    "inclui": [
+      [
+        "🎬",
+        "30 aulas curtas no celular"
+      ],
+      [
+        "📄",
+        "Apostila em PDF"
+      ],
+      [
+        "✈️",
+        "300 frases pra viagem"
+      ],
+      [
+        "🤖",
+        "Conversa com IA de graça"
+      ],
+      [
+        "🎧",
+        "Áudios de pronúncia"
+      ],
+      [
+        "🗓️",
+        "Plano de 15 min por dia"
+      ]
+    ],
+    "objTitulo": "Já pensou em desistir <mark>antes</mark> de começar?",
+    "objecoes": [
+      [
+        "Já comecei várias vezes e desisti.",
+        "Porque era muito por dia. Aqui são 15 minutos, um passo por vez, com o plano pronto. Você só segue."
+      ],
+      [
+        "Não tenho com quem praticar conversação.",
+        "Você pratica com a IA de graça (bônus 2): ela conversa, corrige e não julga. A qualquer hora."
+      ],
+      [
+        "Tenho vergonha da minha pronúncia.",
+        "Os áudios de pronúncia deixam você ouvir e repetir quantas vezes quiser, sozinho, até soar natural."
+      ],
+      [
+        "Vou sair fluente em 30 dias?",
+        "Não. Você sai do zero pra primeira conversa simples. Fluência leva mais tempo, e a gente não promete milagre."
+      ]
+    ],
+    "depoTitulo": "O que os alunos contam",
+    "depo": [
+      [
+        "Analista de RH · Campinas",
+        "A semana 1, dos sons do inglês, foi a primeira vez que eu entendi por que não entendia nada nos filmes.",
+        "Sobre a semana 1 · Os sons do inglês"
+      ],
+      [
+        "Motorista de aplicativo · Fortaleza",
+        "Ouço os áudios de pronúncia entre uma corrida e outra. Quinze minutos por dia cabem na minha rotina.",
+        "Sobre o bônus · Áudios de Pronúncia"
+      ],
+      [
+        "Aposentada · Porto Alegre",
+        "Treinei com a IA antes da viagem e consegui pedir comida e perguntar o caminho sozinha.",
+        "Sobre o bônus · Converse com a IA"
+      ]
+    ]
+  },
+  "MEMB": {
+    "id": "reclama",
+    "nome": "Inglês do Zero em 30 Dias",
+    "icon": "🇺🇸",
+    "cor": "#1f6feb",
+    "btnTxt": "#fff",
+    "t": {
+      "area": "Área de membros",
+      "loginSub": "Entre com o e-mail da compra.",
+      "email": "seu@email.com",
+      "entrar": "Entrar",
+      "loginNota": "Demonstração: qualquer e-mail entra.",
+      "sair": "sair",
+      "prog": "Seu progresso",
+      "unid": "DIA",
+      "concluir": "Concluir dia ✓",
+      "feito": "Feito ✓ (fechar)"
+    },
+    "dias": [
+      {
+        "t": "O alfabeto e os sons que não existem no português",
+        "s": [
+          "Ouça e repita as letras A a Z.",
+          "Treine os sons de TH, R e W.",
+          "Grave um áudio lendo seu nome soletrado."
+        ]
+      },
+      {
+        "t": "As 20 palavras que mais aparecem",
+        "s": [
+          "I, you, the, is, have, do, go…",
+          "Faça 20 cartões de papel com a palavra e a tradução.",
+          "Revise 2 vezes no dia."
+        ]
+      },
+      {
+        "t": "Cumprimentos",
+        "s": [
+          "Hello, Hi, Good morning, How are you?",
+          "Responda: I’m fine, thanks. And you?",
+          "Fale em voz alta 10 vezes."
+        ]
+      },
+      {
+        "t": "Números de 0 a 100",
+        "s": [
+          "Conte de 0 a 20.",
+          "Aprenda as dezenas: twenty, thirty…",
+          "Leia em voz alta 5 preços."
+        ]
+      },
+      {
+        "t": "Verbo to be (1)",
+        "s": [
+          "I am, you are, he/she is.",
+          "Monte 5 frases sobre você.",
+          "Ex.: I am Brazilian."
+        ]
+      },
+      {
+        "t": "Verbo to be (2)",
+        "s": [
+          "We are, they are e a negativa (I am not).",
+          "Monte 3 frases negativas.",
+          "Ex.: I am not tired."
+        ]
+      },
+      {
+        "t": "Revisão da semana 1",
+        "s": [
+          "Revise os cartões.",
+          "Grave um áudio se apresentando em 3 frases.",
+          "Ouça e compare com o modelo."
+        ]
+      },
+      {
+        "t": "Perguntas com to be",
+        "s": [
+          "Are you…? Is she…?",
+          "Escreva 5 perguntas.",
+          "Responda cada uma."
+        ]
+      },
+      {
+        "t": "Presente simples",
+        "s": [
+          "I work, you like, he works.",
+          "Atenção ao S na 3ª pessoa.",
+          "5 frases sobre sua rotina."
+        ]
+      },
+      {
+        "t": "Do e does",
+        "s": [
+          "Do you like…? Does he work…?",
+          "Transforme as frases de ontem em perguntas.",
+          "Responda em voz alta."
+        ]
+      },
+      {
+        "t": "Rotina (1)",
+        "s": [
+          "Wake up, have breakfast, go to work.",
+          "Descreva sua manhã em 5 frases.",
+          "Grave o áudio."
+        ]
+      },
+      {
+        "t": "Rotina (2)",
+        "s": [
+          "Get home, have dinner, go to bed.",
+          "Descreva sua noite.",
+          "Junte manhã e noite."
+        ]
+      },
+      {
+        "t": "Dias e horas",
+        "s": [
+          "Monday… Sunday. What time is it?",
+          "Diga a hora de 5 compromissos seus.",
+          "Ex.: I start work at 8."
+        ]
+      },
+      {
+        "t": "Revisão da semana 2",
+        "s": [
+          "Revise verbos e perguntas.",
+          "Grave 1 minuto falando da sua rotina.",
+          "Sem ler."
+        ]
+      },
+      {
+        "t": "Comida e restaurante",
+        "s": [
+          "I’d like…, Can I have…?",
+          "Peça 3 pratos em voz alta.",
+          "Pergunte o preço."
+        ]
+      },
+      {
+        "t": "Compras",
+        "s": [
+          "How much is it? Do you have…?",
+          "Simule uma compra.",
+          "Use números da semana 1."
+        ]
+      },
+      {
+        "t": "Trabalho",
+        "s": [
+          "What do you do? I work as…",
+          "Descreva seu trabalho em 3 frases.",
+          "Grave."
+        ]
+      },
+      {
+        "t": "Família",
+        "s": [
+          "Mother, father, brother, sister.",
+          "Fale de 3 pessoas da sua família.",
+          "Use he/she is."
+        ]
+      },
+      {
+        "t": "Lugares da cidade",
+        "s": [
+          "Bank, pharmacy, supermarket.",
+          "Where is…? It’s next to…",
+          "Descreva sua rua."
+        ]
+      },
+      {
+        "t": "Passado de to be",
+        "s": [
+          "I was, you were.",
+          "Conte onde você estava ontem.",
+          "3 frases."
+        ]
+      },
+      {
+        "t": "Revisão da semana 3",
+        "s": [
+          "Ouça um diálogo curto.",
+          "Anote 5 palavras novas.",
+          "Repita o diálogo."
+        ]
+      },
+      {
+        "t": "Apresentação completa",
+        "s": [
+          "Nome, idade, cidade, trabalho, hobby.",
+          "Escreva em 6 frases.",
+          "Grave sem ler."
+        ]
+      },
+      {
+        "t": "Fazendo pedidos",
+        "s": [
+          "Could you…? Can you help me?",
+          "Monte 5 pedidos educados.",
+          "Fale em voz alta."
+        ]
+      },
+      {
+        "t": "Pedindo ajuda quando não entende",
+        "s": [
+          "Sorry, can you repeat?, Slowly, please.",
+          "Decore as 5 frases de socorro.",
+          "Use sempre que travar."
+        ]
+      },
+      {
+        "t": "Falando de gostos",
+        "s": [
+          "I like / I don’t like / I love.",
+          "5 coisas que você ama.",
+          "5 coisas que não gosta."
+        ]
+      },
+      {
+        "t": "Planos",
+        "s": [
+          "I’m going to…",
+          "3 planos para o fim de semana.",
+          "Grave."
+        ]
+      },
+      {
+        "t": "Conversando com IA (grátis)",
+        "s": [
+          "Abra um chat de IA e peça: “Talk to me in very simple English”.",
+          "Converse 10 minutos.",
+          "Peça correções no final."
+        ]
+      },
+      {
+        "t": "Diálogo completo (1)",
+        "s": [
+          "Encontro com alguém novo: cumprimento, nome, trabalho.",
+          "Faça os dois papéis.",
+          "Grave."
+        ]
+      },
+      {
+        "t": "Diálogo completo (2)",
+        "s": [
+          "No café: pedido, preço, agradecimento.",
+          "Faça os dois papéis.",
+          "Grave."
+        ]
+      },
+      {
+        "t": "Sua primeira conversa",
+        "s": [
+          "Converse 5 minutos com alguém ou com a IA, só em inglês.",
+          "Anote o que travou.",
+          "Isso vira seu próximo plano de estudo."
+        ]
+      }
+    ]
+  },
+  "MEDIA": {
+    "imgs": [
+      "/midia/IDXgbIkhVznn9iKz-WTTKmen4iPN-bu3.webp",
+      "/midia/rCuyVYj2oZmehicUcZIHEIS2PYvfeLzf.webp",
+      "/midia/GTG3ZevIB-pl6W2g2YaqqRFPdc0JqDki.webp",
+      "/midia/Ob57gwFgbDxVU33x1Ajoe5Ibfy02yNxj.webp",
+      "/midia/G6QIjLyRn9-HsIIYVfdt6E36uSoupIZg.webp"
+    ],
+    "banner": "/midia/1LcNhzupQ1eazzC2jBTfQlLZRfHgOrZx.webp",
+    "vids": [
+      "/midia/i_sfA_7coDWW58FXqXmMQcfC6b5OXZ3i.mp4",
+      "/midia/_0cmgvMn1ikMEnVQRNfhvmRg3UP-GPc4.mp4",
+      "/midia/D9C4Fw3ZcNoZ2Ec-cgAoICY0NZAuqGuJ.mp4",
+      "/midia/LVu9bCIp6JCgY-0s1QCABHMkCC-sbHkS.mp4",
+      "/midia/-Lvh8o34JPjWakBjY7HEvT3gwVd9pRwu.mp4"
+    ]
+  },
+  "BUMPS": {
+    "lang": "pt",
+    "itens": [
+      {
+        "t": "Inglês pra Entrevista de Emprego",
+        "p": "As 60 perguntas e respostas que mais aparecem em entrevista em inglês.",
+        "de": "R$ 47,00",
+        "por": "R$ 17,90",
+        "img": "/midia/0rh3pv4718A1S66dtJa59OmKk_LI911g.webp",
+        "capa": "Maleta e balões de fala em inglês, azul e amarelo",
+        "oque": [
+          "60 perguntas com resposta modelo",
+          "Como falar do seu trabalho em inglês",
+          "Simulado com a IA de graça"
+        ]
+      },
+      {
+        "t": "Pronúncia Turbo 7 Dias",
+        "p": "Treino de 10 minutos por dia pra destravar a pronúncia.",
+        "de": "R$ 37,00",
+        "por": "R$ 14,90",
+        "img": "/midia/r8N4eBBSRGlvOpEelzYVIcDBHg5phejt.webp",
+        "capa": "Microfone e ondas de som, azul",
+        "oque": [
+          "Os 12 sons que o brasileiro mais erra",
+          "Áudios pra repetir",
+          "Desafio de gravar 1 frase por dia"
+        ]
+      }
+    ]
+  }
+}

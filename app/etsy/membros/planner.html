@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Calm Money · ADHD-Friendly Budget Planner</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+body{margin:0;background:#e9e6de;font-family:Poppins,sans-serif;color:#2c3a32}
+.pg{width:210mm;min-height:297mm;background:#f7f5ef;margin:16px auto;padding:16mm;box-sizing:border-box;page-break-after:always;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+h1{font-size:30px;margin:0 0 4px;color:#5b8c6e}h2{font-size:13px;font-weight:600;letter-spacing:3px;color:#9aa89f;margin:0 0 18px}
+.box{border:2px solid #5b8c6e;border-radius:14px;padding:14px;margin-bottom:12px;min-height:30mm}.box b{display:block;color:#5b8c6e;margin-bottom:6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.line{border-bottom:1.5px dashed #b9c4bc;height:28px}
+table{width:100%;border-collapse:collapse}td,th{border:1.5px solid #b9c4bc;padding:8px;font-size:13px;text-align:left}th{background:#e5ede7}
+.jar{width:120px;height:200px;border:3px solid #5b8c6e;border-radius:20px 20px 30px 30px;margin:10px auto;display:grid;grid-template-rows:repeat(10,1fr)}.jar div{border-top:1px dashed #b9c4bc}
+.grid30{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.grid30 div{border:2px solid #b9c4bc;border-radius:10px;height:22mm;font-size:12px;padding:4px;color:#9aa89f}
+.bar{height:22px;border:2px solid #5b8c6e;border-radius:99px;margin:6px 0 14px}
+.tip{background:#e5ede7;border-radius:12px;padding:12px;font-size:13px;margin-top:12px}
+.print{position:fixed;top:14px;right:14px;background:#5b8c6e;color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+@media print{body{background:none}.pg{margin:0;box-shadow:none}.print{display:none}}
+</style></head><body>
+<button class="print" onclick="window.print()">Print / Save as PDF</button>
+<div class="pg"><h2>CALM MONEY · PAGE 1</h2><h1>Paycheck Map</h1><p>Paycheck amount: ____________ &nbsp; Date: ____________</p>
+<div class="g2"><div class="box"><b>Bills</b><div class="line"></div><div class="line"></div><div class="line"></div></div><div class="box"><b>Food</b><div class="line"></div><div class="line"></div><div class="line"></div></div><div class="box"><b>Fun</b><div class="line"></div><div class="line"></div><div class="line"></div></div><div class="box"><b>Future (savings)</b><div class="line"></div><div class="line"></div><div class="line"></div></div></div>
+<div class="tip">Move the money the day it lands. Decide once, not every day.</div></div>
+<div class="pg"><h2>CALM MONEY · PAGE 2</h2><h1>Weekly 10-Minute Check-in</h1><p>Week of: ____________</p>
+<div class="g4"><div class="box"><b>Spent</b></div><div class="box"><b>Left</b></div><div class="box"><b>Saved</b></div><div class="box"><b>Mood</b>😊 😐 😟</div></div>
+<div class="box"><b>One thing to adjust next week</b><div class="line"></div><div class="line"></div></div>
+<div class="box"><b>One thing that went well</b><div class="line"></div><div class="line"></div></div>
+<div class="tip">Timer on. 10 minutes. Done is better than perfect.</div></div>
+<div class="pg"><h2>CALM MONEY · PAGE 3</h2><h1>Bills Checklist</h1>
+<table><tr><th>Bill</th><th>Due day</th><th>Amount</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></div>
+<div class="pg"><h2>CALM MONEY · PAGE 4</h2><h1>Spending Snapshot</h1><p>Only two numbers a week. No receipts needed.</p>
+<table><tr><th>Week</th><th>Food</th><th>Fun</th><th>Note</th></tr><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td></tr></table></div>
+<div class="pg"><h2>CALM MONEY · PAGE 5</h2><h1>Savings Jar</h1><p>Goal: ____________ &nbsp; Amount: ____________</p><div class="jar"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="tip" style="text-align:center">Color one section every 10% you save.</div></div>
+<div class="pg"><h2>CALM MONEY · PAGE 6</h2><h1>Debt Payoff Tracker</h1><p>Smallest first. Color as you pay.</p>
+<b>Debt 1: __________</b><div class="bar"></div><b>Debt 2: __________</b><div class="bar"></div><b>Debt 3: __________</b><div class="bar"></div><b>Debt 4: __________</b><div class="bar"></div><b>Debt 5: __________</b><div class="bar"></div></div>
+<div class="pg"><h2>CALM MONEY · PAGE 7</h2><h1>No-Spend Challenge</h1><p>Mark every day with no extra spending. Goal: 10 days.</p><div class="grid30" id="g"></div></div>
+<div class="pg"><h2>CALM MONEY · PAGE 8</h2><h1>Money Wins</h1><p>One win a week. Small counts.</p><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<script>for(let i=1;i<=30;i++){const d=document.createElement('div');d.textContent=i;document.getElementById('g').appendChild(d)}</script>
+</body></html>

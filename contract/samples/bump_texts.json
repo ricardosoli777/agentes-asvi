@@ -1,0 +1,35 @@
+{
+  "pt": {
+    "q": "🎁 Posso levar algum produto junto com esse?",
+    "sub": "Sim! No checkout você pode adicionar estes extras com desconto:",
+    "add": "Adicionar ao pedido",
+    "copy": "Copiar ideia",
+    "copied": "Copiado!",
+    "inc": "O que vem",
+    "extras": "🎁 Extras do pedido",
+    "extrasSub": "Order bumps produzidos junto com o seu entregável.",
+    "demo": "Demonstração: o botão iria pro checkout com o extra marcado."
+  },
+  "en": {
+    "q": "🎁 Can I add anything else to my order?",
+    "sub": "Yes! At checkout you can add these extras at a discount:",
+    "add": "Add to my order",
+    "copy": "Copy idea",
+    "copied": "Copied!",
+    "inc": "What’s inside",
+    "extras": "🎁 Order extras",
+    "extrasSub": "Order bumps produced together with your main product.",
+    "demo": "Demo: this button would go to checkout with the extra selected."
+  },
+  "es": {
+    "q": "🎁 ¿Puedo llevar algo más con mi pedido?",
+    "sub": "¡Sí! En el checkout puedes sumar estos extras con descuento:",
+    "add": "Añadir al pedido",
+    "copy": "Copiar idea",
+    "copied": "¡Copiado!",
+    "inc": "Qué incluye",
+    "extras": "🎁 Extras del pedido",
+    "extrasSub": "Order bumps producidos junto con tu producto principal.",
+    "demo": "Demo: este botón iría al checkout con el extra marcado."
+  }
+}

@@ -1,0 +1,940 @@
+{
+  "AGENT": {
+    "id": "nutra",
+    "nome": "Transformador de Nutra",
+    "data": "17/11/2026",
+    "titulo": "O agente pega um <em>nutra escalado</em> e transforma num infoproduto com quiz, página e entregável",
+    "sub": "Quem não pode ou não quer vender suplemento usa a demanda que o nutra já provou. O agente lê as ofertas de nutra com mais anúncios, acha a que vira conteúdo e monta tudo: quiz interativo, página de vendas e área de membros.",
+    "nichoLabel": "1. Escolha o nicho do nutra",
+    "nichos": [
+      "Rejuvenescimento",
+      "Emagrecimento",
+      "Saúde respiratória",
+      "Sono",
+      "Cabelo e unhas"
+    ],
+    "cta": "🧪 Transformar em infoproduto",
+    "ctaNote": "Fonte: Swipe da Minera ROI + Biblioteca da Meta",
+    "log": [
+      [
+        "> conectando no MCP da Minera ROI…",
+        "",
+        600
+      ],
+      [
+        "✓ swipe carregado: 411 ofertas de nutra",
+        "ok",
+        400
+      ],
+      [
+        "> ordenando por número de anúncios…",
+        "",
+        700
+      ],
+      [
+        "  Pure Lung · 50.000 anúncios",
+        "y",
+        280
+      ],
+      [
+        "  Gelagen · Gelatina Rosa Coreana · 35.000 anúncios",
+        "y",
+        280
+      ],
+      [
+        "  MaxHeart · 21.000 anúncios",
+        "y",
+        280
+      ],
+      [
+        "  Gumitide · 14.000 anúncios",
+        "y",
+        280
+      ],
+      [
+        "> filtrando o que pode virar conteúdo sem promessa médica…",
+        "",
+        900
+      ],
+      [
+        "> abrindo a VSL e a biblioteca da Gelagen…",
+        "",
+        800
+      ],
+      [
+        "> tráfego da página: 2,6 mil → 12,8 mil",
+        "y",
+        400
+      ],
+      [
+        "> extraindo mecanismo e promessa…",
+        "",
+        700
+      ],
+      [
+        "✓ vira info como: receita da gelatina + rotina de 21 dias",
+        "ok",
+        500
+      ]
+    ],
+    "kpis": [
+      [
+        "ofertas de nutra lidas",
+        411
+      ],
+      [
+        "anúncios da escolhida",
+        35000
+      ],
+      [
+        "crescimento do tráfego (%)",
+        382
+      ],
+      [
+        "etapas do quiz",
+        7
+      ]
+    ],
+    "resultsTitle": "2. Nutras com mais anúncios no Swipe da Minera ROI (17/11)",
+    "results": {
+      "type": "list",
+      "items": [
+        {
+          "rank": "1º",
+          "h": "Pure Lung · 50.000 anúncios",
+          "p": "<b>Mecanismo:</b> “truque do Vick”. <b>Nicho:</b> saúde respiratória.<br><b>Pra virar info:</b> difícil, a promessa é médica.",
+          "tags": [
+            [
+              "r",
+              "Promessa médica"
+            ],
+            [
+              "",
+              "VSL"
+            ]
+          ]
+        },
+        {
+          "rank": "2º",
+          "h": "Gelagen · Gelatina Rosa Coreana · 35.000 anúncios",
+          "p": "<b>Mecanismo:</b> gelatina rosa coreana. <b>Nicho:</b> rejuvenescimento. Tráfego da página subiu de 2,6 mil pra 12,8 mil.<br><b>Pra virar info:</b> fácil. A receita e a rotina viram o produto.",
+          "tags": [
+            [
+              "g",
+              "Escolhida"
+            ],
+            [
+              "b",
+              "Tráfego subindo"
+            ]
+          ]
+        },
+        {
+          "rank": "3º",
+          "h": "MaxHeart · 21.000 anúncios",
+          "p": "<b>Nicho:</b> pressão arterial. Promessa médica, fica de fora.",
+          "tags": [
+            [
+              "r",
+              "Promessa médica"
+            ]
+          ]
+        },
+        {
+          "rank": "4º",
+          "h": "Gumitide · 14.000 anúncios",
+          "p": "<b>Mecanismo:</b> receita da gelatina. <b>Nicho:</b> emagrecimento. Mesmo mecanismo da 2ª: a gelatina tá em alta.",
+          "tags": [
+            [
+              "g",
+              "Confirma o tema"
+            ]
+          ]
+        },
+        {
+          "rank": "5º",
+          "h": "Alka Lean · 9.100 anúncios",
+          "p": "<b>Mecanismo:</b> shot de bicarbonato. <b>Nicho:</b> emagrecimento.",
+          "tags": [
+            [
+              "",
+              "Escalando"
+            ]
+          ]
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Swipe da Minera ROI · nutra por anúncios",
+        "u": "https://mineraroi.com.br/"
+      }
+    ],
+    "ideasTitle": "3. Infoprodutos que nascem dessa demanda",
+    "ideasLayout": "grid3",
+    "ideas": [
+      {
+        "titulo": "O Ritual da Gelatina Rosa · 21 dias",
+        "formato": "Quiz + receitas + rotina com login · R$ 27",
+        "desc": "Pega o mecanismo que tá escalando (gelatina rosa) e entrega como receita caseira e rotina, sem vender suplemento.",
+        "score": [
+          [
+            "Demanda",
+            "muito alta"
+          ],
+          [
+            "Risco de política",
+            "baixo"
+          ]
+        ],
+        "built": true
+      },
+      {
+        "titulo": "Colágeno na Cozinha",
+        "formato": "E-book de 40 receitas · R$ 19",
+        "desc": "Receitas doces e salgadas com colágeno e gelatina. Compra por impulso.",
+        "score": [
+          [
+            "Demanda",
+            "alta"
+          ],
+          [
+            "Ticket",
+            "baixo"
+          ]
+        ]
+      },
+      {
+        "titulo": "Pele de Vidro em 21 dias",
+        "formato": "Desafio de rotina · R$ 37",
+        "desc": "Rotina de cuidados de manhã e de noite inspirada no skincare coreano.",
+        "score": [
+          [
+            "Demanda",
+            "alta"
+          ],
+          [
+            "Concorrência",
+            "média"
+          ]
+        ]
+      }
+    ],
+    "build": [
+      "Montando o quiz interativo de 7 perguntas",
+      "Escrevendo a página de vendas",
+      "Montando o entregável: 21 dias com login por e-mail",
+      "Gerando 5 imagens de anúncio no Hubgen",
+      "Gerando 5 vídeos de anúncio no Hubgen",
+      "Gerando o banner do checkout"
+    ],
+    "entrega": {
+      "nome": "O Ritual da Gelatina Rosa",
+      "resumo": "R$ 27, pagamento único. Quiz na frente, página de vendas e 21 dias de receitas e rotina com login. A demanda vem de um nutra com 35 mil anúncios.",
+      "quizNota": "7 perguntas, análise do perfil e o plano no final.",
+      "paginaNota": "Página em português, com o resultado do quiz no topo.",
+      "membrosNota": "Login por e-mail + 21 dias com receita e rotina.",
+      "imgs": [
+        "/midia/Q1AHtt8VK2WLdejhzaVTN5yQVEHcqVc4.webp",
+        "/midia/y04l8fEvEYdRhH6Q79AeiOI42nVHLPIC.webp",
+        "/midia/RNxqx8mRQh0dYvOOAcUlxBulX9Sc-Dbw.webp",
+        "/midia/DLLa1vVkmcjZ5aJPWe7Y3w-503LNizxw.webp",
+        "/midia/0amy-zW0FaIYAND6Fpowq15qkw-B6P50.webp"
+      ],
+      "vids": [
+        "/midia/bTmB2Jl4_r_Eof11-ZAitQAC0n_IDFYF.mp4",
+        "/midia/jGtKkS_xZmlnwn192jKk3BB7fQ4m4-_T.mp4",
+        "/midia/nGOhwaMs87V5Ev6vDXIoDV4WOEE8jr9D.mp4",
+        "/midia/gtrZw7mkpiTW5s3wdjxtNgXwANuImeur.mp4",
+        "/midia/Xx0MTgrerT7UQ_bGVPa3trcu9LWhm-GD.mp4"
+      ],
+      "banner": "/midia/XUVzbSrACrC2BiyYrx67r9RczToZQ1YM.webp"
+    }
+  },
+  "PAGE": {
+    "lang": "pt-BR",
+    "nome": "O Ritual da Gelatina Rosa",
+    "cor": "#ff5fa2",
+    "btnTxt": "#fff",
+    "bg": "#fff5f9",
+    "topo": "Resultado do seu quiz: Ritual Rosa Essencial · acesso imediato",
+    "headline": "A gelatina rosa coreana que virou mania, <span>em 21 receitas que você faz em casa.</span>",
+    "sub": "Receitas de até 10 minutos com gelatina e colágeno e uma rotina simples de pele, de manhã e de noite. Tudo num plano de 21 dias, no seu celular.",
+    "banner": "/midia/XUVzbSrACrC2BiyYrx67r9RczToZQ1YM.webp",
+    "cta": "Quero o meu ritual →",
+    "dorTitulo": "Se você se identifica…",
+    "dores": [
+      "🪞 Se olha no espelho e sente a pele sem viço",
+      "💸 Já gastou com cremes caros que ficaram na gaveta",
+      "⏰ Não tem tempo pra rotina de 10 passos",
+      "🍮 Viu a gelatina rosa em todo lugar e não sabe por onde começar",
+      "📦 Não quer depender de suplemento importado",
+      "😮‍💨 Começa a se cuidar e para na primeira semana"
+    ],
+    "modTitulo": "O que tem dentro",
+    "modulos": [
+      [
+        "Semana 1 · O começo",
+        "A receita base da gelatina rosa, a lista de compras e a rotina de 5 minutos."
+      ],
+      [
+        "Semana 2 · Variações",
+        "Versões com frutas vermelhas, chá e iogurte, pra não enjoar."
+      ],
+      [
+        "Semana 3 · O hábito",
+        "Receitas salgadas com colágeno e a rotina completa de manhã e de noite."
+      ],
+      [
+        "Bônus · Checklist diário",
+        "Marque cada dia e acompanhe o seu progresso."
+      ],
+      [
+        "Bônus · Lista de compras",
+        "Tudo o que você precisa, separado por semana."
+      ]
+    ],
+    "galTitulo": "Por dentro do ritual",
+    "imgs": [
+      "/midia/Q1AHtt8VK2WLdejhzaVTN5yQVEHcqVc4.webp",
+      "/midia/y04l8fEvEYdRhH6Q79AeiOI42nVHLPIC.webp",
+      "/midia/RNxqx8mRQh0dYvOOAcUlxBulX9Sc-Dbw.webp",
+      "/midia/DLLa1vVkmcjZ5aJPWe7Y3w-503LNizxw.webp",
+      "/midia/0amy-zW0FaIYAND6Fpowq15qkw-B6P50.webp"
+    ],
+    "ofTitulo": "Pagamento único. Acesso pra sempre.",
+    "de": "R$ 97",
+    "por": "R$ 27",
+    "ofNota": "Pagamento único · acesso imediato no e-mail",
+    "demoCheckout": "Checkout de demonstração: conecte o seu gateway pra vender.",
+    "garTitulo": "Garantia de 7 dias",
+    "garTexto": "Se não gostar, um e-mail e você recebe tudo de volta.",
+    "faqTitulo": "Dúvidas",
+    "faq": [
+      [
+        "É suplemento?",
+        "Não. São receitas caseiras e uma rotina de cuidados."
+      ],
+      [
+        "Quanto tempo por dia?",
+        "De 5 a 15 minutos."
+      ],
+      [
+        "Preciso de ingredientes difíceis?",
+        "Não. Tem lista de compras de mercado."
+      ]
+    ],
+    "rodape": "O Ritual da Gelatina Rosa · conteúdo de receitas e rotina, não substitui orientação médica · página gerada pelo agente Asvi"
+  },
+  "PX": {
+    "id": "nutra",
+    "escuro": "#3a0f24",
+    "fundoDesk": "#f7e1ea",
+    "porBasico": "R$ 17,90",
+    "corPreco": "#d6336c",
+    "barra": "🍮 A receita que virou mania · acesso imediato",
+    "selo": "🌸 21 receitas + rotina • acesso imediato",
+    "checks": [
+      "21 receitas de até 10 minutos",
+      "Rotina de pele de manhã e de noite",
+      "Ingredientes de mercado comum",
+      "Tudo no celular"
+    ],
+    "ctas": [
+      "Quero o meu ritual",
+      "Quero começar hoje",
+      "Quero as 21 receitas",
+      "Garantir o meu ritual"
+    ],
+    "numeros": [
+      [
+        "21",
+        "receitas"
+      ],
+      [
+        "10 min",
+        "cada"
+      ],
+      [
+        "7 dias",
+        "de garantia"
+      ]
+    ],
+    "espelho": {
+      "eb": "Seja sincera",
+      "h": "Você também <mark>está assim</mark>?",
+      "itens": [
+        "Viu a gelatina rosa em todo lugar e não sabe por onde começar",
+        "Já gastou com cremes caros que ficaram na gaveta",
+        "Não tem tempo pra rotina de 10 passos",
+        "Começa a se cuidar e para na primeira semana",
+        "Não quer depender de suplemento importado"
+      ],
+      "verdade": "A verdade: o cuidado que dura é o que cabe no seu dia. Uma receita rápida e uma rotina curta, todos os dias."
+    },
+    "benTitulo": "Por que funciona no seu dia a dia",
+    "beneficios": [
+      [
+        "🍮",
+        "Receita base da gelatina rosa"
+      ],
+      [
+        "🍓",
+        "Variações pra não enjoar"
+      ],
+      [
+        "🥣",
+        "Receitas salgadas com colágeno"
+      ],
+      [
+        "🧴",
+        "Rotina de pele curta"
+      ],
+      [
+        "🛒",
+        "Lista de compras"
+      ],
+      [
+        "✅",
+        "Checklist diário"
+      ],
+      [
+        "📱",
+        "No celular"
+      ],
+      [
+        "⏱️",
+        "Até 10 minutos"
+      ]
+    ],
+    "recTitulo": "Por dentro do ritual",
+    "recTexto": "3 semanas de receitas com foto, ingredientes, tempo de preparo e a rotina de manhã e de noite.",
+    "categorias": [
+      "🍮 Gelatina base",
+      "🍓 Frutas vermelhas",
+      "🍵 Chás",
+      "🥛 Iogurte",
+      "🥣 Salgadas",
+      "🧴 Rotina manhã",
+      "🌙 Rotina noite"
+    ],
+    "passosTitulo": "3 passos por dia",
+    "passos": [
+      [
+        "Escolha a receita do dia",
+        "Com foto e ingredientes."
+      ],
+      [
+        "Prepare em até 10 minutos",
+        "Com o que tem no mercado."
+      ],
+      [
+        "Faça a rotina",
+        "5 minutos de manhã e de noite."
+      ]
+    ],
+    "linha": {
+      "eb": "Seus 21 dias",
+      "h": "Do começo ao <mark>hábito</mark>",
+      "itens": [
+        [
+          "Semana 1",
+          "O começo",
+          "Receita base, lista de compras e rotina de 5 minutos"
+        ],
+        [
+          "Semana 2",
+          "Variações",
+          "Frutas vermelhas, chá e iogurte"
+        ],
+        [
+          "Semana 3",
+          "O hábito",
+          "Receitas salgadas e a rotina completa"
+        ]
+      ]
+    },
+    "pqTitulo": "Esse ritual é pra você se…",
+    "praQuem": [
+      "Quer cuidar da pele sem gastar com creme caro",
+      "Tem pouco tempo no dia",
+      "Gosta de receita simples e bonita",
+      "Quer um hábito que você consegue manter",
+      "Não quer tomar suplemento"
+    ],
+    "bonTitulo": "Você ainda leva 4 bônus",
+    "bonus": [
+      [
+        "Lista de Compras das 3 Semanas",
+        "Tudo separado por semana.",
+        "R$ 17,00"
+      ],
+      [
+        "Checklist Diário do Ritual",
+        "Marque cada dia.",
+        "R$ 17,00"
+      ],
+      [
+        "10 Receitas Salgadas com Colágeno",
+        "Pra variar no almoço e no jantar.",
+        "R$ 27,00"
+      ],
+      [
+        "Chás para a Pele",
+        "7 combinações simples.",
+        "R$ 19,00"
+      ]
+    ],
+    "bonTotal": "Valor dos bônus: <s>R$ 80,00</s> → GRÁTIS no Premium",
+    "planos": {
+      "premium": {
+        "nome": "Plano Premium",
+        "sub": "Ritual completo + 4 bônus",
+        "de": "R$ 97,00",
+        "por": "R$ 27,00",
+        "cta": "Quero o Premium",
+        "itens": [
+          "O Ritual da Gelatina Rosa (21 receitas)",
+          "Rotina de pele de manhã e de noite",
+          "Acesso vitalício no celular",
+          "🎁 Lista de Compras das 3 Semanas",
+          "🎁 Checklist Diário",
+          "🎁 10 Receitas Salgadas com Colágeno",
+          "🎁 Chás para a Pele"
+        ]
+      },
+      "basico": {
+        "nome": "Plano Básico",
+        "sub": "Só as receitas",
+        "de": "R$ 47,00",
+        "por": "R$ 17,90",
+        "cta": "Quero só as receitas",
+        "itens": [
+          "O Ritual da Gelatina Rosa (21 receitas)",
+          "Acesso vitalício",
+          "✗ Rotina de pele",
+          "✗ 4 bônus"
+        ]
+      }
+    },
+    "faq": [
+      [
+        "É suplemento?",
+        "Não. São receitas caseiras e uma rotina de cuidados."
+      ],
+      [
+        "Quanto tempo por dia?",
+        "De 5 a 15 minutos."
+      ],
+      [
+        "Preciso de ingrediente importado?",
+        "Não. Tudo se encontra em mercado comum."
+      ],
+      [
+        "Funciona no celular?",
+        "Sim."
+      ],
+      [
+        "Vai rejuvenescer a minha pele?",
+        "Não prometemos resultado estético. É um ritual de receitas e cuidados pra incluir na sua rotina."
+      ],
+      [
+        "E se eu não gostar?",
+        "Garantia de 7 dias."
+      ]
+    ],
+    "ultima": [
+      "A receita que todo mundo está fazendo, no seu celular hoje",
+      "Comece pela receita base: 10 minutos."
+    ],
+    "legal": "Este material não substitui orientação médica, nutricional ou dermatológica. Os resultados variam. Este site não é afiliado ao Facebook ou à Meta.",
+    "inclui": [
+      [
+        "🍮",
+        "21 receitas da gelatina"
+      ],
+      [
+        "🧴",
+        "Rotina de pele manhã e noite"
+      ],
+      [
+        "🛒",
+        "Lista de compras pronta"
+      ],
+      [
+        "✅",
+        "Checklist diário"
+      ],
+      [
+        "🍲",
+        "10 receitas salgadas"
+      ],
+      [
+        "🍵",
+        "Chás para a pele"
+      ]
+    ],
+    "objTitulo": "Antes de decidir, <mark>leia isso</mark>",
+    "objecoes": [
+      [
+        "É suplemento? Vou tomar cápsula?",
+        "Não. São receitas de cozinha com ingredientes de mercado, e uma rotina de pele simples. Nada de cápsula."
+      ],
+      [
+        "Não tenho tempo pra cozinhar.",
+        "Cada receita leva cerca de 10 minutos, e dá pra preparar a semana inteira de uma vez."
+      ],
+      [
+        "Ingrediente importado é caro.",
+        "Tudo de mercado comum, com a lista de compras das 3 semanas já pronta."
+      ],
+      [
+        "Vai rejuvenescer a minha pele?",
+        "A gente não promete milagre. É um ritual de cuidado e hábito, e o resultado na pele varia de pessoa pra pessoa."
+      ]
+    ],
+    "depoTitulo": "O que as alunas contam",
+    "depo": [
+      [
+        "Professora · Goiânia",
+        "A receita de frutas vermelhas da semana 2 virou a sobremesa da família. Faço no domingo e dura a semana.",
+        "Sobre a semana 2 · Variações"
+      ],
+      [
+        "Esteticista · Salvador",
+        "A rotina de pele da noite é curta e fácil de seguir. Indiquei pras minhas clientes.",
+        "Sobre a rotina de pele"
+      ],
+      [
+        "Mãe de gêmeos · São Paulo",
+        "Com a lista de compras pronta eu faço tudo numa ida só ao mercado.",
+        "Sobre o bônus · Lista de Compras"
+      ]
+    ]
+  },
+  "MEMB": {
+    "id": "nutra",
+    "nome": "O Ritual da Gelatina Rosa",
+    "icon": "🍮",
+    "cor": "#ff5fa2",
+    "btnTxt": "#fff",
+    "t": {
+      "area": "Área de membros",
+      "loginSub": "Entre com o e-mail da compra.",
+      "email": "seu@email.com",
+      "entrar": "Entrar",
+      "loginNota": "Demonstração: qualquer e-mail entra.",
+      "sair": "sair",
+      "prog": "Seu progresso",
+      "unid": "DIA",
+      "concluir": "Concluir dia ✓",
+      "feito": "Feito ✓ (fechar)"
+    },
+    "dias": [
+      {
+        "t": "A receita base da gelatina rosa",
+        "s": [
+          "Dissolva 1 envelope de gelatina sem sabor em 100 ml de água morna.",
+          "Junte 400 ml de chá de hibisco frio e mexa.",
+          "Leve à geladeira por 3 horas e corte em cubos."
+        ]
+      },
+      {
+        "t": "Lista de compras da semana 1",
+        "s": [
+          "Gelatina sem sabor, hibisco, frutas vermelhas, iogurte natural.",
+          "Separe 5 potinhos com tampa.",
+          "Deixe a semana pronta em 20 minutos."
+        ]
+      },
+      {
+        "t": "Rotina de 5 minutos de manhã",
+        "s": [
+          "Lave o rosto com água fria.",
+          "Hidratante leve.",
+          "Protetor solar, todo dia."
+        ]
+      },
+      {
+        "t": "Gelatina rosa com morango",
+        "s": [
+          "Siga a receita base.",
+          "Antes de gelar, coloque morangos picados.",
+          "Sirva no café da manhã."
+        ]
+      },
+      {
+        "t": "Rotina da noite",
+        "s": [
+          "Tire a maquiagem com calma.",
+          "Hidratante mais denso.",
+          "Uma porção da gelatina antes de dormir."
+        ]
+      },
+      {
+        "t": "Gelatina com iogurte",
+        "s": [
+          "Metade gelatina rosa, metade iogurte natural.",
+          "Monte em camadas no copo.",
+          "Gele por 2 horas."
+        ]
+      },
+      {
+        "t": "Revisão da semana 1",
+        "s": [
+          "Marque os dias que você fez.",
+          "Tire uma foto do rosto com a mesma luz do dia 1.",
+          "Anote como você se sente."
+        ]
+      },
+      {
+        "t": "Lista de compras da semana 2",
+        "s": [
+          "Chá de hibisco, chá verde, limão, frutas vermelhas.",
+          "Reponha a gelatina.",
+          "Separe os potes."
+        ]
+      },
+      {
+        "t": "Gelatina de chá verde e limão",
+        "s": [
+          "Troque o hibisco por chá verde.",
+          "Raspas de limão por cima.",
+          "Versão refrescante da tarde."
+        ]
+      },
+      {
+        "t": "Água rosa",
+        "s": [
+          "Hibisco gelado com rodelas de limão.",
+          "Leve na garrafa.",
+          "Ajuda a lembrar de beber água."
+        ]
+      },
+      {
+        "t": "Mousse de gelatina rosa",
+        "s": [
+          "Bata a gelatina já firme com iogurte grego.",
+          "Gele por mais 1 hora.",
+          "Sobremesa leve."
+        ]
+      },
+      {
+        "t": "Gelatina de frutas vermelhas",
+        "s": [
+          "Amasse frutas vermelhas.",
+          "Misture na receita base.",
+          "Gele em forminhas."
+        ]
+      },
+      {
+        "t": "Rotina completa de manhã",
+        "s": [
+          "Água fria, sérum, hidratante, protetor.",
+          "5 minutos no total.",
+          "Marque no checklist."
+        ]
+      },
+      {
+        "t": "Revisão da semana 2",
+        "s": [
+          "Compare a foto com a do dia 7.",
+          "Escolha suas 3 receitas favoritas.",
+          "Elas entram na semana 3."
+        ]
+      },
+      {
+        "t": "Lista de compras da semana 3",
+        "s": [
+          "Caldo de ossos, ovos, legumes.",
+          "Gelatina e colágeno.",
+          "As receitas salgadas começam."
+        ]
+      },
+      {
+        "t": "Caldo de ossos rápido",
+        "s": [
+          "Ferva o caldo com legumes por 20 minutos.",
+          "Uma xícara no almoço.",
+          "Congele porções."
+        ]
+      },
+      {
+        "t": "Omelete com colágeno",
+        "s": [
+          "2 ovos batidos com 1 colher de colágeno sem sabor.",
+          "Legumes a gosto.",
+          "Café da manhã salgado."
+        ]
+      },
+      {
+        "t": "Sopa rosa de beterraba",
+        "s": [
+          "Beterraba, cenoura e caldo.",
+          "Bata no liquidificador.",
+          "Jantar leve."
+        ]
+      },
+      {
+        "t": "A sua receita favorita",
+        "s": [
+          "Repita a receita que você mais gostou.",
+          "Ajuste o doce.",
+          "Ela vira a sua base."
+        ]
+      },
+      {
+        "t": "Rotina completa da noite",
+        "s": [
+          "Limpeza, hidratante, gelatina antes de dormir.",
+          "Celular longe 30 minutos antes.",
+          "Marque no checklist."
+        ]
+      },
+      {
+        "t": "Dia 21: o seu ritual",
+        "s": [
+          "Tire a foto final com a mesma luz.",
+          "Compare com o dia 1.",
+          "Escolha a rotina que você vai manter daqui pra frente."
+        ]
+      }
+    ]
+  },
+  "QUIZ": {
+    "nome": "O Ritual da Gelatina Rosa",
+    "cor": "#ff5fa2",
+    "bg": "#fff5f9",
+    "titulo": "Descubra o seu Ritual da Gelatina Rosa",
+    "sub": "Responda 7 perguntas rápidas e receba um plano de 21 dias feito pro seu perfil.",
+    "comecar": "Começar o quiz →",
+    "perguntas": [
+      [
+        "Qual a sua faixa de idade?",
+        [
+          "25 a 34",
+          "35 a 44",
+          "45 a 54",
+          "55 ou mais"
+        ]
+      ],
+      [
+        "O que mais te incomoda quando você se olha no espelho?",
+        [
+          "Pele sem viço",
+          "Linhas finas",
+          "Flacidez",
+          "Manchas"
+        ]
+      ],
+      [
+        "Como é a sua pele no dia a dia?",
+        [
+          "Seca",
+          "Oleosa",
+          "Mista",
+          "Sensível"
+        ]
+      ],
+      [
+        "Você já toma ou já tomou colágeno?",
+        [
+          "Tomo todo dia",
+          "Já tomei e parei",
+          "Nunca tomei"
+        ]
+      ],
+      [
+        "Quanto tempo você tem por dia pra se cuidar?",
+        [
+          "5 minutos",
+          "10 a 15 minutos",
+          "30 minutos ou mais"
+        ]
+      ],
+      [
+        "Você gosta de preparar receitas em casa?",
+        [
+          "Amo",
+          "Se for rápido, sim",
+          "Prefiro o mais simples possível"
+        ]
+      ],
+      [
+        "O que você mais quer sentir em 21 dias?",
+        [
+          "Pele mais firme",
+          "Mais disposição",
+          "Autoestima de volta",
+          "Uma rotina que eu consiga manter"
+        ]
+      ]
+    ],
+    "analise": [
+      "Lendo as suas respostas…",
+      "Montando a sua rotina de 21 dias…",
+      "Escolhendo as receitas pro seu tempo…"
+    ],
+    "resultado": {
+      "t": "Seu perfil: Ritual Rosa Essencial",
+      "p": "Pelo que você respondeu, o seu plano tem receitas de até 10 minutos e uma rotina simples de manhã e de noite, pensada pra você conseguir manter os 21 dias.",
+      "itens": [
+        "21 receitas de gelatina rosa e colágeno",
+        "Rotina de pele de manhã e de noite",
+        "Lista de compras de cada semana",
+        "Checklist diário com progresso"
+      ],
+      "cta": "Ver o meu plano completo →",
+      "link": "../pagina/"
+    },
+    "rodape": "Conteúdo de receitas e rotina de cuidados. Não substitui orientação médica."
+  },
+  "MEDIA": {
+    "imgs": [
+      "/midia/Q1AHtt8VK2WLdejhzaVTN5yQVEHcqVc4.webp",
+      "/midia/y04l8fEvEYdRhH6Q79AeiOI42nVHLPIC.webp",
+      "/midia/RNxqx8mRQh0dYvOOAcUlxBulX9Sc-Dbw.webp",
+      "/midia/DLLa1vVkmcjZ5aJPWe7Y3w-503LNizxw.webp",
+      "/midia/0amy-zW0FaIYAND6Fpowq15qkw-B6P50.webp"
+    ],
+    "banner": "/midia/XUVzbSrACrC2BiyYrx67r9RczToZQ1YM.webp",
+    "vids": [
+      "/midia/bTmB2Jl4_r_Eof11-ZAitQAC0n_IDFYF.mp4",
+      "/midia/jGtKkS_xZmlnwn192jKk3BB7fQ4m4-_T.mp4",
+      "/midia/nGOhwaMs87V5Ev6vDXIoDV4WOEE8jr9D.mp4",
+      "/midia/gtrZw7mkpiTW5s3wdjxtNgXwANuImeur.mp4",
+      "/midia/Xx0MTgrerT7UQ_bGVPa3trcu9LWhm-GD.mp4"
+    ]
+  },
+  "BUMPS": {
+    "lang": "pt",
+    "itens": [
+      {
+        "t": "Gelatinas Fit para a Noite",
+        "p": "7 receitas leves pra matar a vontade de doce depois do jantar.",
+        "de": "R$ 29,00",
+        "por": "R$ 12,90",
+        "img": "/midia/V1rpZEGaB_DFikVfo7EvOh_UZqaVeT80.webp",
+        "capa": "Taças de gelatina rosa com uma lua, rosa e lilás",
+        "oque": [
+          "7 receitas de até 10 minutos",
+          "Versões sem açúcar",
+          "Lista de compras da semana"
+        ]
+      },
+      {
+        "t": "Ritual de Cabelos e Unhas",
+        "p": "Rotina simples de 5 minutos pro cuidado com cabelos e unhas.",
+        "de": "R$ 37,00",
+        "por": "R$ 14,90",
+        "img": "/midia/XaeiJpixazzZtF8I4NwkAk_Ea844NGRU.webp",
+        "capa": "Cabelos e mãos com unhas feitas, rosa e dourado",
+        "oque": [
+          "Rotina de 5 minutos",
+          "Receitas caseiras de máscara",
+          "Checklist semanal"
+        ]
+      }
+    ]
+  }
+}

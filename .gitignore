@@ -1,0 +1,7 @@
+original-site/
+.env
+__pycache__/
+*.pyc
+worker/raw/
+worker/out/
+.vercel/

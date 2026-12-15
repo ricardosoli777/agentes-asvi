@@ -1,0 +1,861 @@
+{
+  "AGENT": {
+    "id": "amazon",
+    "nome": "Minerador Amazon → Low Ticket",
+    "data": "16/11/2026",
+    "titulo": "Livros mais vendidos da Amazon → <em>low ticket pronto</em> pra vender na gringa",
+    "sub": "Escolha o nicho. O agente minera o ranking de mais vendidos da Amazon, lê o que os campeões prometem, te dá 5 ideias de oferta e monta a escolhida: página, entregável com login e criativos.",
+    "nichoLabel": "2. Escolha o nicho na Amazon",
+    "nichos": [
+      "Self-Help (Autoajuda)",
+      "Parenting (Criação de filhos)",
+      "Personal Finance (Finanças)",
+      "Diets & Weight Loss",
+      "Relationships (Relacionamentos)"
+    ],
+    "refLabel": "1. Escolha o país da loja",
+    "refValue": "amazon.com · Estados Unidos",
+    "refFlags": [
+      [
+        "us",
+        "Estados Unidos",
+        "amazon.com"
+      ],
+      [
+        "br",
+        "Brasil",
+        "amazon.com.br"
+      ],
+      [
+        "gb",
+        "Inglaterra",
+        "amazon.co.uk"
+      ],
+      [
+        "es",
+        "Espanha",
+        "amazon.es"
+      ],
+      [
+        "mx",
+        "México",
+        "amazon.com.mx"
+      ],
+      [
+        "fr",
+        "França",
+        "amazon.fr"
+      ],
+      [
+        "de",
+        "Alemanha",
+        "amazon.de"
+      ]
+    ],
+    "cta": "⛏️ Minerar a Amazon",
+    "ctaNote": "Leva menos de 1 minuto.",
+    "log": [
+      [
+        "> conectando ao navegador…",
+        "m",
+        500
+      ],
+      [
+        "> abrindo amazon.com/gp/bestsellers/books/4736 (Best Sellers · Self-Help)",
+        "",
+        700
+      ],
+      [
+        "✓ ranking carregado: 50 títulos",
+        "ok",
+        500
+      ],
+      [
+        "> lendo título, autor, nota e nº de avaliações do top 12…",
+        "",
+        800
+      ],
+      [
+        "  #2 The Let Them Theory · 4,6★ · 49.832 avaliações",
+        "y",
+        350
+      ],
+      [
+        "  #3 Atomic Habits · 4,8★ · 150.518 avaliações",
+        "y",
+        350
+      ],
+      [
+        "  #9 Stop Letting Everything Affect You (overthinking)",
+        "y",
+        350
+      ],
+      [
+        "  #12 Making Peace with What I Can’t Control (overthinking)",
+        "y",
+        350
+      ],
+      [
+        "> agrupando promessas por tema…",
+        "",
+        700
+      ],
+      [
+        "✓ tema dominante: parar de pensar demais / soltar o controle",
+        "ok",
+        500
+      ],
+      [
+        "> lendo resumos e sumários dos 4 líderes do tema…",
+        "",
+        800
+      ],
+      [
+        "> cruzando com ofertas low ticket ativas no Meta Ads…",
+        "",
+        700
+      ],
+      [
+        "✓ 5 ideias de oferta geradas",
+        "ok",
+        400
+      ]
+    ],
+    "kpis": [
+      [
+        "títulos lidos no ranking",
+        12
+      ],
+      [
+        "avaliações do maior campeão",
+        150518
+      ],
+      [
+        "livros do top 12 sobre pensar demais",
+        3
+      ],
+      [
+        "ideias de oferta",
+        5
+      ]
+    ],
+    "resultsTitle": "2. O que está vendendo agora em Self-Help (Amazon EUA, 16/11)",
+    "results": {
+      "type": "list",
+      "items": [
+        {
+          "rank": "#2",
+          "h": "The Let Them Theory — Mel Robbins",
+          "p": "Promessa: parar de se desgastar tentando controlar o que os outros fazem. 4,6★ · 49.832 avaliações.",
+          "tags": [
+            [
+              "",
+              "Soltar o controle"
+            ],
+            [
+              "g",
+              "Tema dominante"
+            ]
+          ]
+        },
+        {
+          "rank": "#3",
+          "h": "Atomic Habits — James Clear",
+          "p": "Promessa: mudar de vida com hábitos de 1% por dia. 4,8★ · 150.518 avaliações.",
+          "tags": [
+            [
+              "b",
+              "Hábitos"
+            ]
+          ]
+        },
+        {
+          "rank": "#7",
+          "h": "Be Your Own Bestie — Misha Brown",
+          "p": "Promessa: mudar o jeito como você fala consigo mesma. 4,8★ · 2.346 avaliações.",
+          "tags": [
+            [
+              "b",
+              "Autoestima"
+            ]
+          ]
+        },
+        {
+          "rank": "#9",
+          "h": "Stop Letting Everything Affect You — Daniel Chidiac",
+          "p": "Promessa: sair do overthinking, do caos emocional e da autossabotagem.",
+          "tags": [
+            [
+              "",
+              "Overthinking"
+            ],
+            [
+              "g",
+              "Tema dominante"
+            ]
+          ]
+        },
+        {
+          "rank": "#12",
+          "h": "Making Peace with What I Can’t Control",
+          "p": "Promessa: alívio do cansaço de pensar demais e de tentar consertar os outros.",
+          "tags": [
+            [
+              "",
+              "Overthinking"
+            ],
+            [
+              "g",
+              "Tema dominante"
+            ]
+          ]
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Amazon Best Sellers · Self-Help (16/11/2026)",
+        "u": "https://www.amazon.com/gp/bestsellers/books/4736"
+      }
+    ],
+    "ideasTitle": "3. 5 ideias de oferta low ticket a partir dos campeões",
+    "ideasLayout": "grid3",
+    "ideas": [
+      {
+        "titulo": "The 7-Day Overthinking Reset",
+        "formato": "Desafio 7 dias · US$ 9",
+        "desc": "Uma missão de 10 minutos por dia pra desligar o cérebro que não para. Pega o tema que domina o top 12.",
+        "score": [
+          [
+            "Demanda",
+            "alta"
+          ],
+          [
+            "Concorrência",
+            "média"
+          ]
+        ],
+        "built": true
+      },
+      {
+        "titulo": "Let It Go Journal (30 prompts)",
+        "formato": "Diário imprimível · US$ 7",
+        "desc": "30 perguntas pra soltar o que você não controla. Entregável em PDF.",
+        "score": [
+          [
+            "Demanda",
+            "alta"
+          ],
+          [
+            "Concorrência",
+            "alta"
+          ]
+        ]
+      },
+      {
+        "titulo": "1% Habit Tracker Kit",
+        "formato": "Planner + app · US$ 12",
+        "desc": "Kit de rastreio de hábitos inspirado no maior campeão em avaliações.",
+        "score": [
+          [
+            "Demanda",
+            "alta"
+          ],
+          [
+            "Concorrência",
+            "alta"
+          ]
+        ]
+      },
+      {
+        "titulo": "Bestie Self-Talk Cards",
+        "formato": "Cards digitais · US$ 9",
+        "desc": "52 cartões pra trocar a autocrítica por conversa de melhor amiga.",
+        "score": [
+          [
+            "Demanda",
+            "média"
+          ],
+          [
+            "Concorrência",
+            "baixa"
+          ]
+        ]
+      },
+      {
+        "titulo": "Calm Mind in 5 Minutes",
+        "formato": "Áudios guiados · US$ 14",
+        "desc": "10 áudios curtos pra crise de ansiedade e mente acelerada.",
+        "score": [
+          [
+            "Demanda",
+            "média"
+          ],
+          [
+            "Concorrência",
+            "média"
+          ]
+        ]
+      }
+    ],
+    "build": [
+      "Escrevendo a página de vendas em inglês",
+      "Montando o entregável: 7 missões com login por e-mail",
+      "Gerando 5 imagens de anúncio no Hubgen",
+      "Gerando 5 vídeos de anúncio no Hubgen",
+      "Gerando o banner do checkout"
+    ],
+    "entrega": {
+      "nome": "The 7-Day Overthinking Reset",
+      "resumo": "Desafio de 7 dias, US$ 9, em inglês. Baseado no tema que domina o top 12 de Self-Help da Amazon hoje.",
+      "paginaNota": "Página em inglês, pronta pra receber tráfego.",
+      "membrosNota": "Login por e-mail + 7 missões com progresso.",
+      "imgs": [
+        "/midia/8NSrRe9EvnGA53EXg4OYN6waaJ9tcO-Z.webp",
+        "/midia/7a2LQDw-azcJx7qCEwkVLTW4hfoI6pkA.webp",
+        "/midia/cjhYwV-BoIZCt0JsLM3nn5UgxX7VZFQK.webp",
+        "/midia/fp9AgEv6P4vvOtgh6bayyy_rXpovucK3.webp",
+        "/midia/PF0jeTQbg8iI-lX9u3RqA0lUE_dmYQqo.webp"
+      ],
+      "vids": [
+        "/midia/ZBwZ_3BPKDRA6hBVI4N1nByi5stzRPAy.mp4",
+        "/midia/2C6KWwj4SvRhdF_dV-SZcG-VCg_PAiJd.mp4",
+        "/midia/5_RILj1q_wDeIHZOEpJxDt8SXb7Cedd0.mp4",
+        "/midia/YQxDwi5kcTncjgLL5vUwxSnvOFDAbQ72.mp4",
+        "/midia/tiQB5o0V_fEk7MdUs-rERj4CllfGXjM7.mp4"
+      ],
+      "banner": "/midia/Gey9CViXIAhOhUsg8p0aLoMHJnvVVlRG.webp"
+    }
+  },
+  "PAGE": {
+    "lang": "en",
+    "nome": "The 7-Day Overthinking Reset",
+    "cor": "#f26b1d",
+    "btnTxt": "#fff",
+    "bg": "#fff8ef",
+    "topo": "Instant access · 10 minutes a day · 30-day money-back guarantee",
+    "headline": "Your brain won’t shut off? <span>Reset it in 7 days.</span>",
+    "sub": "A simple 7-day challenge with one 10-minute mission a day to stop replaying conversations, worrying about what others think and lying awake at night.",
+    "banner": "/midia/Gey9CViXIAhOhUsg8p0aLoMHJnvVVlRG.webp",
+    "cta": "Start the 7-Day Reset →",
+    "dorTitulo": "Sound familiar?",
+    "dores": [
+      "😩 You replay conversations for hours",
+      "🌙 You lie awake planning every “what if”",
+      "📱 You check if they answered… again",
+      "🧠 You try to control what other people think",
+      "😮‍💨 You feel tired without doing anything",
+      "🔁 You know it’s too much, but can’t stop"
+    ],
+    "modTitulo": "Your 7 missions",
+    "modulos": [
+      [
+        "Day 1 · The 2-minute brain dump",
+        "Get every loop out of your head and onto paper."
+      ],
+      [
+        "Day 2 · Control vs. not control",
+        "Sort your worries into two columns and drop one."
+      ],
+      [
+        "Day 3 · The worry window",
+        "Give worry 15 minutes a day, not 15 hours."
+      ],
+      [
+        "Day 4 · Let them",
+        "Stop managing other people’s choices."
+      ],
+      [
+        "Day 5 · Body before brain",
+        "A 90-second reset when your mind races."
+      ],
+      [
+        "Day 6 · The decision rule",
+        "Make small decisions in 2 minutes or less."
+      ],
+      [
+        "Day 7 · Your calm plan",
+        "Build your personal routine to keep going."
+      ]
+    ],
+    "galTitulo": "Inside the Reset",
+    "imgs": [
+      "/midia/8NSrRe9EvnGA53EXg4OYN6waaJ9tcO-Z.webp",
+      "/midia/7a2LQDw-azcJx7qCEwkVLTW4hfoI6pkA.webp",
+      "/midia/cjhYwV-BoIZCt0JsLM3nn5UgxX7VZFQK.webp",
+      "/midia/fp9AgEv6P4vvOtgh6bayyy_rXpovucK3.webp",
+      "/midia/PF0jeTQbg8iI-lX9u3RqA0lUE_dmYQqo.webp"
+    ],
+    "ofTitulo": "Get the 7-Day Overthinking Reset today",
+    "de": "US$ 27",
+    "por": "US$ 9",
+    "ofNota": "One-time payment · lifetime access · works on any phone",
+    "demoCheckout": "Checkout de demonstração: conecte o seu Stripe pra vender.",
+    "garTitulo": "30-day money-back guarantee",
+    "garTexto": "Do the 7 missions. If you don’t feel lighter, email us and get every cent back.",
+    "faqTitulo": "Questions",
+    "faq": [
+      [
+        "How long does it take?",
+        "10 minutes a day, for 7 days."
+      ],
+      [
+        "Is this therapy?",
+        "No. It is a self-help challenge. If you are struggling, please talk to a professional."
+      ],
+      [
+        "How do I get access?",
+        "Right after checkout you log in with your email."
+      ]
+    ],
+    "rodape": "The 7-Day Overthinking Reset · página gerada pelo agente Asvi"
+  },
+  "PX": {
+    "id": "amazon",
+    "t": {
+      "seg": "🔒 Secure checkout · Instant access · Money-back guarantee",
+      "de": "Was",
+      "por": "NOW JUST",
+      "ebBen": "Benefits",
+      "ebRec": "Inside",
+      "ampliar": "Tap to zoom",
+      "arraste": "← SWIPE TO SEE MORE →",
+      "ebPassos": "How it works",
+      "ebPq": "Who it’s for",
+      "ebBon": "Free gifts",
+      "bonSub": "Get the complete plan today and take all of this at no extra cost.",
+      "bonus": "BONUS",
+      "gratis": "✓ FREE TODAY",
+      "ebPl": "Choose your plan",
+      "plTit": "Start today",
+      "mais": "⭐ MOST POPULAR",
+      "unico": "ONE-TIME PAYMENT",
+      "mini": "<span>🔒 Secure</span><span>⚡ Instant access</span><span>♾️ Lifetime</span>",
+      "dias": "DAYS",
+      "no3": "NO QUESTIONS · NO HASSLE",
+      "ebFaq": "Questions",
+      "ebUlt": "Last call",
+      "ebObj": "Still unsure?",
+      "ebDep": "Reviews",
+      "depNota": "Section template: replace with real reviews from your buyers.",
+      "depSelo": "SAMPLE · replace with a real review",
+      "ouvir": "▶ Play a sample",
+      "pausar": "❚❚ Pause",
+      "incTit": "Everything inside"
+    },
+    "escuro": "#2a1408",
+    "fundoDesk": "#f3e6d8",
+    "porBasico": "US$ 9",
+    "garDias": "30",
+    "barra": "🧠 One 10-minute mission a day · start tonight",
+    "selo": "📘 7-day challenge • instant access",
+    "checks": [
+      "7 missions, 10 minutes a day",
+      "Built from what Amazon readers said was missing",
+      "Printable worksheets + phone access",
+      "Works even if you’ve tried journaling before"
+    ],
+    "ctas": [
+      "Start the 7-Day Reset",
+      "I want a quieter mind",
+      "Give me my 7 missions",
+      "Start tonight"
+    ],
+    "numeros": [
+      [
+        "7",
+        "daily missions"
+      ],
+      [
+        "10 min",
+        "a day"
+      ],
+      [
+        "30 days",
+        "guarantee"
+      ]
+    ],
+    "espelho": {
+      "eb": "Be honest",
+      "h": "Does your night look <mark>like this</mark>?",
+      "itens": [
+        "Replaying a conversation from 3 days ago",
+        "Checking if they answered… again",
+        "Lying awake planning every “what if”",
+        "Exhausted without doing anything",
+        "Reading another book that says “just stop worrying”"
+      ],
+      "verdade": "The truth: reading about overthinking doesn’t stop it. Doing one small thing a day does."
+    },
+    "benTitulo": "Small missions. Big relief.",
+    "beneficios": [
+      [
+        "🧾",
+        "2-minute brain dump"
+      ],
+      [
+        "⚖️",
+        "Control vs. not control"
+      ],
+      [
+        "⏱️",
+        "The 15-minute worry window"
+      ],
+      [
+        "🙌",
+        "The “let them” shift"
+      ],
+      [
+        "🫁",
+        "90-second body reset"
+      ],
+      [
+        "⚡",
+        "The 2-minute decision rule"
+      ],
+      [
+        "📱",
+        "On your phone"
+      ],
+      [
+        "🖨️",
+        "Printable worksheets"
+      ]
+    ],
+    "recTitulo": "See what’s inside",
+    "recTexto": "7 missions with a worksheet each, a short audio and a check-in, so you build the habit instead of just reading about it.",
+    "categorias": [
+      "🧾 Brain dump",
+      "⚖️ Control",
+      "⏱️ Worry window",
+      "🙌 Let them",
+      "🫁 Body reset",
+      "⚡ Decide fast",
+      "🗓️ Calm plan"
+    ],
+    "passosTitulo": "3 steps, 10 minutes",
+    "passos": [
+      [
+        "Open today’s mission",
+        "One short page, one clear task."
+      ],
+      [
+        "Do it on paper",
+        "Print it or fill it on your phone."
+      ],
+      [
+        "Check in",
+        "Rate your calm and unlock tomorrow."
+      ]
+    ],
+    "calc": {
+      "eb": "Do the math",
+      "h": "How much time does overthinking <mark>steal</mark>?",
+      "sub": "Slide to your reality.",
+      "campos": [
+        {
+          "l": "Hours a day stuck in your head",
+          "min": 0.5,
+          "max": 6,
+          "step": 0.5,
+          "v": 2,
+          "suf": " h"
+        }
+      ],
+      "calcular": "[fn] ([h]) => [['Per week', (h*7).toLocaleString('en') + ' h'], ['Per month', Math.round(h*30) + ' h'], ['Per year', Math.round(h*365) + ' h = ' + Math.round(h*365/24) + ' full days']]",
+      "nota": "A simple multiplication of the hours you chose."
+    },
+    "pqTitulo": "This is for you if…",
+    "praQuem": [
+      "Your mind won’t shut off at night",
+      "You replay conversations and “what ifs”",
+      "You want something practical, not more theory",
+      "You only have 10 minutes a day",
+      "You’re not looking for therapy, just a reset"
+    ],
+    "bonTitulo": "Plus 4 free bonuses",
+    "bonus": [
+      [
+        "30 Calm Scripts for Anxious Moments",
+        "What to tell yourself when the loop starts.",
+        "US$ 17"
+      ],
+      [
+        "The 90-Second Body Reset (audio)",
+        "A guided reset you can do anywhere.",
+        "US$ 12"
+      ],
+      [
+        "Sleep Without Replaying",
+        "A 5-minute bedtime routine.",
+        "US$ 12"
+      ],
+      [
+        "30-Day Calm Tracker",
+        "Keep the streak going after day 7.",
+        "US$ 9"
+      ]
+    ],
+    "bonTotal": "Bonus value: <s>US$ 50</s> → FREE with the Complete plan",
+    "planos": {
+      "premium": {
+        "nome": "Complete Plan",
+        "sub": "7-Day Reset + 4 bonuses",
+        "de": "US$ 47",
+        "por": "US$ 17",
+        "cta": "Get the Complete Plan",
+        "itens": [
+          "The 7-Day Overthinking Reset",
+          "Members area on your phone",
+          "Printable worksheets",
+          "Lifetime access",
+          "🎁 30 Calm Scripts",
+          "🎁 90-Second Body Reset audio",
+          "🎁 Sleep Without Replaying",
+          "🎁 30-Day Calm Tracker"
+        ]
+      },
+      "basico": {
+        "nome": "Basic",
+        "sub": "Just the 7 missions",
+        "de": "US$ 27",
+        "por": "US$ 9",
+        "cta": "Get the Basic",
+        "itens": [
+          "The 7-Day Overthinking Reset",
+          "Printable worksheets",
+          "✗ Members area",
+          "✗ 4 bonuses"
+        ]
+      }
+    },
+    "faq": [
+      [
+        "How do I get access?",
+        "Instantly, by email right after checkout."
+      ],
+      [
+        "How long does it take?",
+        "10 minutes a day, for 7 days."
+      ],
+      [
+        "Is this therapy?",
+        "No. It’s a self-help habit challenge. If you’re struggling with anxiety, talk to a professional."
+      ],
+      [
+        "Does it work on my phone?",
+        "Yes, and you can print the worksheets."
+      ],
+      [
+        "Is it a summary of a book?",
+        "No. It’s an original program built around what readers said they needed."
+      ],
+      [
+        "What if I don’t like it?",
+        "30-day money-back guarantee. Just email us."
+      ]
+    ],
+    "ultima": [
+      "Another night replaying the same conversation?",
+      "Day 1 takes 2 minutes. Start tonight."
+    ],
+    "legal": "This program is educational and does not replace professional mental health care. Results vary. This site is not affiliated with Amazon, Facebook or Meta.",
+    "inclui": [
+      [
+        "📱",
+        "7 guided days on your phone"
+      ],
+      [
+        "📝",
+        "Printable worksheets"
+      ],
+      [
+        "🃏",
+        "30 Calm Scripts deck"
+      ],
+      [
+        "🎧",
+        "90-Second Body Reset audio"
+      ],
+      [
+        "🌙",
+        "Sleep Without Replaying"
+      ],
+      [
+        "📊",
+        "30-Day Calm Tracker"
+      ]
+    ],
+    "objTitulo": "Still on the fence? <mark>Fair.</mark>",
+    "objecoes": [
+      [
+        "I’ve read books about this. Nothing changed.",
+        "That’s why this isn’t a book. Each day is a short exercise you actually do: the brain dump, the worry window, the decision rule. Reading informs. Practice resets."
+      ],
+      [
+        "I don’t have time for this.",
+        "Ten minutes a day, on your phone. Less time than one scroll through your feed."
+      ],
+      [
+        "Is this therapy?",
+        "No. It’s a self-guided practice for everyday overthinking. If you’re dealing with anxiety or depression, please talk to a professional. This doesn’t replace care."
+      ],
+      [
+        "What if it doesn’t work for me?",
+        "You have 30 days. Try all 7 days. If it doesn’t help, one email gets your money back."
+      ]
+    ],
+    "depoTitulo": "What buyers say",
+    "depo": [
+      [
+        "Nurse · Ohio",
+        "Day 3’s worry window is the first thing that ever worked for my 2 AM spirals. I write the worry down and it waits until 6 PM.",
+        "About Day 3 · The worry window"
+      ],
+      [
+        "Grad student · Toronto",
+        "The 2-minute brain dump before studying empties my head. I do it before every exam now.",
+        "About Day 1 · The 2-minute brain dump"
+      ],
+      [
+        "Mom of two · Texas",
+        "I printed the decision rule and stuck it on the fridge. Fewer “what ifs” every single day.",
+        "About Day 6 · The decision rule"
+      ]
+    ]
+  },
+  "MEMB": {
+    "id": "amazon",
+    "nome": "The 7-Day Overthinking Reset",
+    "icon": "🧠",
+    "cor": "#f26b1d",
+    "btnTxt": "#fff",
+    "t": {
+      "area": "Members",
+      "loginSub": "Log in with the email you used at checkout.",
+      "email": "your@email.com",
+      "entrar": "Enter",
+      "loginNota": "Demo: any email works.",
+      "sair": "log out",
+      "prog": "Your progress",
+      "unid": "DAY",
+      "concluir": "Mark as done ✓",
+      "feito": "Done ✓ (close)"
+    },
+    "dias": [
+      {
+        "t": "The 2-minute brain dump",
+        "s": [
+          "Set a 2-minute timer.",
+          "Write every thought looping in your head. No order, no grammar.",
+          "Circle the 3 that feel heaviest.",
+          "Close the notebook. They are on paper now, not in your head."
+        ],
+        "tip": "Do it at the same time tomorrow. Repetition is what calms the loop."
+      },
+      {
+        "t": "Control vs. not control",
+        "s": [
+          "Take the 3 circled thoughts from Day 1.",
+          "Draw two columns: “I control” and “I don’t control”.",
+          "Place each thought in one column.",
+          "For the “don’t control” side, write: “Not mine to carry today.”"
+        ],
+        "tip": "Most loops live in the “don’t control” column."
+      },
+      {
+        "t": "The worry window",
+        "s": [
+          "Pick a 15-minute window for tomorrow (e.g. 6:00–6:15 pm).",
+          "When a worry shows up, say “later, at 6”.",
+          "In the window, worry on purpose, then stop when the timer ends."
+        ],
+        "tip": "You are not ignoring worries. You are scheduling them."
+      },
+      {
+        "t": "Let them",
+        "s": [
+          "Think of one person whose choices you keep trying to manage.",
+          "Write: “If they want to ___, let them.”",
+          "Write what you will do instead with that energy."
+        ],
+        "tip": "Letting them is not giving up. It is taking your time back."
+      },
+      {
+        "t": "Body before brain",
+        "s": [
+          "Breathe in for 4 seconds, hold 4, out for 6. Repeat 5 times.",
+          "Name 5 things you can see right now.",
+          "Drink a glass of water before deciding anything."
+        ],
+        "tip": "A racing mind slows down after the body does."
+      },
+      {
+        "t": "The decision rule",
+        "s": [
+          "List 3 small decisions you have been postponing.",
+          "Give each one 2 minutes. Choose. Move on.",
+          "Write how it felt to decide fast."
+        ],
+        "tip": "Good enough today beats perfect never."
+      },
+      {
+        "t": "Your calm plan",
+        "s": [
+          "Pick your 2 favorite missions from this week.",
+          "Put them in your calendar for the next 14 days.",
+          "Write one sentence to read when your brain won’t stop."
+        ],
+        "tip": "Keep the plan visible. Calm is a routine, not a mood."
+      }
+    ]
+  },
+  "MEDIA": {
+    "imgs": [
+      "/midia/8NSrRe9EvnGA53EXg4OYN6waaJ9tcO-Z.webp",
+      "/midia/7a2LQDw-azcJx7qCEwkVLTW4hfoI6pkA.webp",
+      "/midia/cjhYwV-BoIZCt0JsLM3nn5UgxX7VZFQK.webp",
+      "/midia/fp9AgEv6P4vvOtgh6bayyy_rXpovucK3.webp",
+      "/midia/PF0jeTQbg8iI-lX9u3RqA0lUE_dmYQqo.webp"
+    ],
+    "banner": "/midia/Gey9CViXIAhOhUsg8p0aLoMHJnvVVlRG.webp",
+    "vids": [
+      "/midia/ZBwZ_3BPKDRA6hBVI4N1nByi5stzRPAy.mp4",
+      "/midia/2C6KWwj4SvRhdF_dV-SZcG-VCg_PAiJd.mp4",
+      "/midia/5_RILj1q_wDeIHZOEpJxDt8SXb7Cedd0.mp4",
+      "/midia/YQxDwi5kcTncjgLL5vUwxSnvOFDAbQ72.mp4",
+      "/midia/tiQB5o0V_fEk7MdUs-rERj4CllfGXjM7.mp4"
+    ]
+  },
+  "BUMPS": {
+    "lang": "en",
+    "itens": [
+      {
+        "t": "Anxiety-Free Mornings Kit",
+        "p": "A 5-minute morning routine so the day doesn’t start inside your head.",
+        "de": "US$ 19",
+        "por": "US$ 7",
+        "img": "/midia/lg4fQEyr2XLVFRWDN4sSiwwE9AMsDi3u.webp",
+        "capa": "Sunrise and coffee cup, warm orange",
+        "oque": [
+          "The 5-minute morning card",
+          "No-phone first 20 minutes",
+          "3 grounding prompts for the commute"
+        ]
+      },
+      {
+        "t": "Overthinking at Work Playbook",
+        "p": "Scripts for meetings, emails and feedback without the spiral.",
+        "de": "US$ 24",
+        "por": "US$ 9",
+        "img": "/midia/sSFeGjvXjacoAWqLOiaGtnU1jTEFPwK5.webp",
+        "capa": "Laptop and calm speech bubble, orange and navy",
+        "oque": [
+          "Email you can send without rereading 10 times",
+          "Feedback scripts",
+          "The after-meeting replay stopper"
+        ]
+      }
+    ]
+  }
+}

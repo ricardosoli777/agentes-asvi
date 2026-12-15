@@ -1,0 +1,795 @@
+{
+  "AGENT": {
+    "id": "etsy",
+    "nome": "Minerador Etsy · Produtos Digitais",
+    "data": "16/11/2026",
+    "titulo": "O agente pega os produtos digitais mais vendidos da Etsy e <em>entrega a versão pronta</em>",
+    "sub": "Etsy é tipo um Mercado Livre da gringa pra produto criativo, e uma parte enorme dele é arquivo digital: planner, planilha, convite. A pessoa paga e baixa na hora. O agente minera os mais vendidos da categoria e te entrega o arquivo, a página e os criativos.",
+    "nichoLabel": "1. Escolha a categoria de produto digital",
+    "nichos": [
+      "Budget planner (planilha de orçamento)",
+      "Digital planner (GoodNotes)",
+      "Convites editáveis",
+      "Wall art imprimível",
+      "Planner de casamento"
+    ],
+    "cta": "⛏️ Minerar a Etsy",
+    "ctaNote": "Filtro: “Mais vendido” e “Populares agora”.",
+    "log": [
+      [
+        "> abrindo etsy.com · busca “budget planner printable” · filtro Mais vendido",
+        "",
+        800
+      ],
+      [
+        "✓ resultados carregados",
+        "ok",
+        400
+      ],
+      [
+        "> lendo selo, título, loja e preço de cada anúncio…",
+        "",
+        800
+      ],
+      [
+        "  Mais vendido · Digital Financial Budget Planner · BrighterPlans",
+        "y",
+        300
+      ],
+      [
+        "  Populares agora · ADHD Budget Planner Browser App · MasterMoneyBudget",
+        "y",
+        300
+      ],
+      [
+        "  Mais vendido · Planificador de Presupuesto Mensual · Heart2HeartbyYoli",
+        "y",
+        300
+      ],
+      [
+        "  Mais vendido · Printable Budget Planner (PDF A4) · phenixprintable",
+        "y",
+        300
+      ],
+      [
+        "  Populares agora · Pacote de Planejamento de Vida para TDAH · PLANcontent",
+        "y",
+        300
+      ],
+      [
+        "> agrupando por público e formato…",
+        "",
+        700
+      ],
+      [
+        "✓ padrão: planner simples + público TDAH + versão em espanhol",
+        "ok",
+        500
+      ],
+      [
+        "> montando o arquivo pronto…",
+        "",
+        700
+      ],
+      [
+        "✓ pronto",
+        "ok",
+        300
+      ]
+    ],
+    "kpis": [
+      [
+        "anúncios lidos",
+        8
+      ],
+      [
+        "com selo “Mais vendido”",
+        3
+      ],
+      [
+        "vendas da maior loja do top",
+        166500
+      ],
+      [
+        "ideias de produto",
+        3
+      ]
+    ],
+    "resultsTitle": "2. Mais vendidos e populares agora (Etsy, 16/11)",
+    "results": {
+      "type": "list",
+      "items": [
+        {
+          "rank": "⭐",
+          "h": "Digital Financial Budget Planner · BrighterPlans",
+          "p": "Planner financeiro digital pra GoodNotes, sem data. De BRL 33,25 por BRL 13,30. Loja com 95,2 mil vendas.",
+          "tags": [
+            [
+              "g",
+              "Mais vendido"
+            ],
+            [
+              "b",
+              "GoodNotes"
+            ]
+          ]
+        },
+        {
+          "rank": "🔥",
+          "h": "ADHD Budget Planner Browser App · MasterMoneyBudget",
+          "p": "Planilha de orçamento “para TDAH”, no navegador, online e offline. Loja com 943 vendas.",
+          "tags": [
+            [
+              "",
+              "Populares agora"
+            ],
+            [
+              "",
+              "TDAH"
+            ]
+          ]
+        },
+        {
+          "rank": "⭐",
+          "h": "Planificador de Presupuesto Mensual · Heart2HeartbyYoli",
+          "p": "Planilha de orçamento em espanhol. BRL 39,31. Loja com 3,2 mil vendas.",
+          "tags": [
+            [
+              "g",
+              "Mais vendido"
+            ],
+            [
+              "b",
+              "Espanhol"
+            ]
+          ]
+        },
+        {
+          "rank": "⭐",
+          "h": "Printable Budget Planner (PDF A4) · phenixprintable",
+          "p": "Rastreador financeiro semanal e mensal pra imprimir. De BRL 15,06 por BRL 10,52. Loja com 166,5 mil vendas.",
+          "tags": [
+            [
+              "g",
+              "Mais vendido"
+            ],
+            [
+              "b",
+              "PDF"
+            ]
+          ]
+        },
+        {
+          "rank": "🔥",
+          "h": "Pacote de Planejamento de Vida para TDAH · PLANcontent",
+          "p": "Metas, hábitos e orçamento em PDF digital.",
+          "tags": [
+            [
+              "",
+              "Populares agora"
+            ],
+            [
+              "",
+              "TDAH"
+            ]
+          ]
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Etsy · budget planner printable · Mais vendido",
+        "u": "https://www.etsy.com/search?q=budget+planner+printable&is_best_seller=true"
+      }
+    ],
+    "ideasTitle": "3. Produtos pra vender a partir dos campeões",
+    "ideasLayout": "grid3",
+    "ideas": [
+      {
+        "titulo": "Calm Money · ADHD-Friendly Budget Planner",
+        "formato": "PDF imprimível · US$ 7",
+        "desc": "Junta os dois padrões que mais aparecem: planner simples + público TDAH. Uma página por semana, 10 minutos.",
+        "score": [
+          [
+            "Demanda",
+            "alta"
+          ],
+          [
+            "Concorrência",
+            "média"
+          ]
+        ],
+        "built": true
+      },
+      {
+        "titulo": "Presupuesto Fácil (versão em espanhol)",
+        "formato": "PDF + planilha · US$ 7",
+        "desc": "Mesmo produto em espanhol, onde há menos opções.",
+        "score": [
+          [
+            "Demanda",
+            "média"
+          ],
+          [
+            "Concorrência",
+            "baixa"
+          ]
+        ]
+      },
+      {
+        "titulo": "Debt Payoff Coloring Tracker",
+        "formato": "PDF imprimível · US$ 5",
+        "desc": "Pinte um quadrinho a cada dívida paga. Visual e viciante.",
+        "score": [
+          [
+            "Demanda",
+            "média"
+          ],
+          [
+            "Concorrência",
+            "média"
+          ]
+        ]
+      }
+    ],
+    "build": [
+      "Desenhando o planner (8 páginas imprimíveis)",
+      "Escrevendo a página de vendas em inglês",
+      "Montando a área de download com login",
+      "Gerando 5 imagens e 5 vídeos de anúncio no Hubgen",
+      "Gerando o banner do checkout"
+    ],
+    "entrega": {
+      "nome": "Calm Money · ADHD-Friendly Budget Planner",
+      "resumo": "Planner imprimível de 8 páginas, US$ 7, em inglês. Pronto pra vender na Etsy ou numa página própria.",
+      "paginaNota": "Página em inglês pra tráfego pago.",
+      "membrosNota": "Login por e-mail + o planner pronto pra baixar e imprimir.",
+      "imgs": [
+        "/midia/FmEmE4ZghNQitj3WcYrZzFaJCo3ywGWz.webp",
+        "/midia/33HrP90QxeN8urGXXj3DqSzKmVoFghQY.webp",
+        "/midia/ZzvKY9aFHELMYTVgVKWt_j-BU89OssgX.webp",
+        "/midia/pdSrgRhhPBjvEhm4pXSebnjcyaqHucJW.webp",
+        "/midia/9Pulc-bLqASaxxN8NgxBSRKYRnaKf4Oo.webp"
+      ],
+      "vids": [
+        "/midia/FKL9vBkFQbZIUM5Yxi9_z0E1QE7mmpOw.mp4",
+        "/midia/pYZSQGPdvX47l9t7NbK81S2TwAjlI0Z9.mp4",
+        "/midia/iFV9_rSPsjMdFEk5s6-OD8Z2wkx5c7B-.mp4",
+        "/midia/gjuRsdikMc9PDDo0fiBo5sWAuY17Fm2E.mp4",
+        "/midia/QO4gkFIMK6VPPuZFQMEf26ruL15016l8.mp4"
+      ],
+      "banner": "/midia/_69RPE3qdiqwInVp0kEUjyShr12nU39Z.webp"
+    }
+  },
+  "PAGE": {
+    "lang": "en",
+    "nome": "Calm Money · ADHD-Friendly Budget Planner",
+    "cor": "#5b8c6e",
+    "btnTxt": "#fff",
+    "bg": "#f7f5ef",
+    "topo": "Instant download · print at home · works with any budget",
+    "headline": "A budget planner <span>built for ADHD brains.</span>",
+    "sub": "One page a week. 10 minutes. No complicated categories, no shame spiral. Print it or fill it on your iPad.",
+    "banner": "/midia/_69RPE3qdiqwInVp0kEUjyShr12nU39Z.webp",
+    "cta": "Download the planner →",
+    "dorTitulo": "Budgeting usually fails because…",
+    "dores": [
+      "📚 Too many categories and tabs",
+      "😬 You avoid opening your bank app",
+      "🧾 Receipts pile up for weeks",
+      "⏳ Budgets that take an hour to fill",
+      "💸 Paycheck gone before you notice",
+      "🙃 You start strong and quit by week 2"
+    ],
+    "modTitulo": "What’s inside (8 pages)",
+    "modulos": [
+      [
+        "Paycheck Map",
+        "Split each paycheck in 4 boxes."
+      ],
+      [
+        "Weekly 10-Minute Check-in",
+        "The only page you fill every week."
+      ],
+      [
+        "Bills Checklist",
+        "Tick bills as you pay them."
+      ],
+      [
+        "Spending Snapshot",
+        "3 numbers, no math."
+      ],
+      [
+        "Savings Jar",
+        "Color a jar as you save."
+      ],
+      [
+        "Debt Payoff Tracker",
+        "One bar per debt."
+      ],
+      [
+        "No-Spend Challenge",
+        "A 30-day grid."
+      ],
+      [
+        "Money Wins",
+        "Write one win a week."
+      ]
+    ],
+    "galTitulo": "Planner preview",
+    "imgs": [
+      "/midia/FmEmE4ZghNQitj3WcYrZzFaJCo3ywGWz.webp",
+      "/midia/33HrP90QxeN8urGXXj3DqSzKmVoFghQY.webp",
+      "/midia/ZzvKY9aFHELMYTVgVKWt_j-BU89OssgX.webp",
+      "/midia/pdSrgRhhPBjvEhm4pXSebnjcyaqHucJW.webp",
+      "/midia/9Pulc-bLqASaxxN8NgxBSRKYRnaKf4Oo.webp"
+    ],
+    "ofTitulo": "Get Calm Money today",
+    "de": "US$ 19",
+    "por": "US$ 7",
+    "ofNota": "Instant download · lifetime access",
+    "demoCheckout": "Checkout de demonstração: conecte o seu Stripe ou suba na Etsy.",
+    "garTitulo": "Love it or get your money back",
+    "garTexto": "If the planner doesn’t help in 14 days, email us for a full refund.",
+    "faqTitulo": "Questions",
+    "faq": [
+      [
+        "What format is it?",
+        "Printable pages (A4/Letter). Print or save as PDF."
+      ],
+      [
+        "Do I need to have ADHD?",
+        "No. It is simply built to be quick and low-friction."
+      ],
+      [
+        "Can I print it again?",
+        "Yes, as many times as you want for personal use."
+      ]
+    ],
+    "rodape": "Calm Money · página gerada pelo agente Asvi"
+  },
+  "PX": {
+    "id": "etsy",
+    "t": {
+      "seg": "🔒 Secure checkout · Instant access · Money-back guarantee",
+      "de": "Was",
+      "por": "NOW JUST",
+      "ebBen": "Benefits",
+      "ebRec": "Inside",
+      "ampliar": "Tap to zoom",
+      "arraste": "← SWIPE TO SEE MORE →",
+      "ebPassos": "How it works",
+      "ebPq": "Who it’s for",
+      "ebBon": "Free gifts",
+      "bonSub": "Get the complete plan today and take all of this at no extra cost.",
+      "bonus": "BONUS",
+      "gratis": "✓ FREE TODAY",
+      "ebPl": "Choose your plan",
+      "plTit": "Start today",
+      "mais": "⭐ MOST POPULAR",
+      "unico": "ONE-TIME PAYMENT",
+      "mini": "<span>🔒 Secure</span><span>⚡ Instant access</span><span>♾️ Lifetime</span>",
+      "dias": "DAYS",
+      "no3": "NO QUESTIONS · NO HASSLE",
+      "ebFaq": "Questions",
+      "ebUlt": "Last call",
+      "ebObj": "Still unsure?",
+      "ebDep": "Reviews",
+      "depNota": "Section template: replace with real reviews from your buyers.",
+      "depSelo": "SAMPLE · replace with a real review",
+      "ouvir": "▶ Play a sample",
+      "pausar": "❚❚ Pause",
+      "incTit": "Everything inside"
+    },
+    "escuro": "#1e3327",
+    "fundoDesk": "#ebe7dc",
+    "porBasico": "US$ 7",
+    "garDias": "14",
+    "barra": "🖨️ Instant download · print at home or use on iPad",
+    "selo": "🧾 Printable planner • instant download",
+    "checks": [
+      "One page a week, 10 minutes",
+      "Built for ADHD brains: no 40 categories",
+      "Print it or fill it on your iPad",
+      "Works with any income"
+    ],
+    "ctas": [
+      "Download the planner",
+      "I want calm money",
+      "Give me the planner",
+      "Download now"
+    ],
+    "numeros": [
+      [
+        "8",
+        "planner pages"
+      ],
+      [
+        "10 min",
+        "a week"
+      ],
+      [
+        "14 days",
+        "guarantee"
+      ]
+    ],
+    "espelho": {
+      "eb": "Be honest",
+      "h": "Does budgeting go <mark>like this</mark>?",
+      "itens": [
+        "A spreadsheet with 40 tabs you never open again",
+        "Avoiding your bank app for weeks",
+        "Receipts piling up in your bag",
+        "Paycheck gone before you notice",
+        "Starting strong and quitting by week 2"
+      ],
+      "verdade": "The truth: you don’t fail at budgeting. Most budgets are built for brains that love details."
+    },
+    "benTitulo": "Simple pages that actually get filled",
+    "beneficios": [
+      [
+        "🗺️",
+        "Paycheck Map"
+      ],
+      [
+        "⏱️",
+        "10-minute weekly check-in"
+      ],
+      [
+        "✅",
+        "Bills checklist"
+      ],
+      [
+        "📸",
+        "Spending snapshot, no math"
+      ],
+      [
+        "🫙",
+        "Savings jar to color"
+      ],
+      [
+        "📉",
+        "Debt payoff tracker"
+      ],
+      [
+        "🚫",
+        "No-spend challenge"
+      ],
+      [
+        "⭐",
+        "Money wins"
+      ]
+    ],
+    "recTitulo": "Planner preview",
+    "recTexto": "8 printable pages in A4 and Letter, plus an iPad version.",
+    "categorias": [
+      "🗺️ Paycheck Map",
+      "⏱️ Weekly check-in",
+      "✅ Bills",
+      "📸 Snapshot",
+      "🫙 Savings jar",
+      "📉 Debt",
+      "🚫 No-spend",
+      "⭐ Wins"
+    ],
+    "passosTitulo": "Use it in 3 steps",
+    "passos": [
+      [
+        "Download",
+        "PDF in A4 and Letter, instantly."
+      ],
+      [
+        "Print or open on iPad",
+        "Any notes app works."
+      ],
+      [
+        "10 minutes every Sunday",
+        "Fill one page. Done."
+      ]
+    ],
+    "calc": {
+      "eb": "Do the math",
+      "h": "How much do small leaks <mark>add up</mark>?",
+      "sub": "Unplanned purchases you don’t track.",
+      "campos": [
+        {
+          "l": "Unplanned spending per week",
+          "min": 10,
+          "max": 200,
+          "step": 10,
+          "v": 50,
+          "pre": "US$ "
+        }
+      ],
+      "calcular": "[fn] ([w]) => [['Per month', 'US$ ' + Math.round(w*52/12)], ['Per year', 'US$ ' + (w*52).toLocaleString('en')]]",
+      "nota": "Simple multiplication of the value you chose."
+    },
+    "pqTitulo": "This planner is for you if…",
+    "praQuem": [
+      "You hate complicated spreadsheets",
+      "You avoid looking at your bank app",
+      "You want 10 minutes a week, not an hour",
+      "You like paper or iPad planning",
+      "You want to start saving without shame"
+    ],
+    "bonTitulo": "Plus 4 free bonuses",
+    "bonus": [
+      [
+        "No-Spend Challenge 30 Days",
+        "A fun grid to color.",
+        "US$ 5"
+      ],
+      [
+        "Debt Payoff Tracker",
+        "One bar per debt.",
+        "US$ 5"
+      ],
+      [
+        "Bill Calendar 2027",
+        "Never miss a due date.",
+        "US$ 5"
+      ],
+      [
+        "Money Wins Journal",
+        "One win a week.",
+        "US$ 5"
+      ]
+    ],
+    "bonTotal": "Bonus value: <s>US$ 20</s> → FREE with the Complete bundle",
+    "planos": {
+      "premium": {
+        "nome": "Complete Bundle",
+        "sub": "Planner + 4 bonuses",
+        "de": "US$ 29",
+        "por": "US$ 12",
+        "cta": "Get the Complete Bundle",
+        "itens": [
+          "Calm Money planner (8 pages)",
+          "A4 + Letter + iPad version",
+          "Lifetime access",
+          "🎁 No-Spend Challenge",
+          "🎁 Debt Payoff Tracker",
+          "🎁 Bill Calendar 2027",
+          "🎁 Money Wins Journal"
+        ]
+      },
+      "basico": {
+        "nome": "Planner only",
+        "sub": "The 8 pages",
+        "de": "US$ 19",
+        "por": "US$ 7",
+        "cta": "Get the Planner",
+        "itens": [
+          "Calm Money planner (8 pages)",
+          "A4 + Letter",
+          "✗ iPad version",
+          "✗ 4 bonuses"
+        ]
+      }
+    },
+    "faq": [
+      [
+        "What format is it?",
+        "Printable PDF pages in A4 and Letter."
+      ],
+      [
+        "Do I need to have ADHD?",
+        "No. It’s simply quick and low-friction."
+      ],
+      [
+        "Can I print it again?",
+        "Yes, as many times as you want for personal use."
+      ],
+      [
+        "Does it work on iPad?",
+        "Yes, in the Complete bundle."
+      ],
+      [
+        "Is it a physical product?",
+        "No. It’s a digital download."
+      ],
+      [
+        "What if I don’t like it?",
+        "Email us within 14 days for a full refund."
+      ]
+    ],
+    "ultima": [
+      "Another month wondering where the money went?",
+      "Ten minutes this Sunday. Download it now."
+    ],
+    "legal": "This planner is an organization tool and not financial advice. Not affiliated with Etsy, Facebook or Meta.",
+    "inclui": [
+      [
+        "🗂️",
+        "8-page planner"
+      ],
+      [
+        "📱",
+        "iPad + A4 + Letter"
+      ],
+      [
+        "🐷",
+        "No-Spend Challenge"
+      ],
+      [
+        "📉",
+        "Debt Payoff Tracker"
+      ],
+      [
+        "📅",
+        "Bill Calendar 2027"
+      ],
+      [
+        "🏆",
+        "Money Wins Journal"
+      ]
+    ],
+    "objTitulo": "Tried budgets before? <mark>Read this.</mark>",
+    "objecoes": [
+      [
+        "I always quit budgets by week two.",
+        "Most budgets ask you to track every day. Calm Money asks for one 10-minute check-in on Sunday. That’s the whole system."
+      ],
+      [
+        "I don’t have ADHD. Is this for me?",
+        "If spreadsheets overwhelm you, yes. It’s built for brains that need less, not more."
+      ],
+      [
+        "My money is a mess right now.",
+        "Start with the Paycheck Map: one page to see where your money goes. No judgment, no math skills."
+      ],
+      [
+        "Is it a physical product?",
+        "No. It’s a digital download: print it as many times as you want or use it on your iPad. 14-day money-back guarantee."
+      ]
+    ],
+    "depoTitulo": "What buyers say",
+    "depo": [
+      [
+        "Freelance designer · Portland",
+        "The Sunday check-in is the only money habit I’ve ever kept. Ten minutes and I’m done.",
+        "About the Weekly 10-Minute Check-in"
+      ],
+      [
+        "Teacher · Leeds",
+        "The bill calendar on my iPad stopped the late fees. I see everything that’s due in one glance.",
+        "About the bonus · Bill Calendar 2027"
+      ],
+      [
+        "Nurse · Melbourne",
+        "Coloring the debt payoff mountain sounds silly, but it keeps me going every month.",
+        "About the bonus · Debt Payoff Tracker"
+      ]
+    ]
+  },
+  "MEMB": {
+    "id": "etsy",
+    "nome": "Calm Money Planner",
+    "icon": "🧾",
+    "cor": "#5b8c6e",
+    "btnTxt": "#fff",
+    "t": {
+      "area": "Downloads",
+      "loginSub": "Log in with the email you used at checkout.",
+      "email": "your@email.com",
+      "entrar": "Enter",
+      "loginNota": "Demo: any email works.",
+      "sair": "log out",
+      "prog": "Pages you set up",
+      "unid": "PAGE",
+      "concluir": "Mark as set up ✓",
+      "feito": "Done ✓ (close)"
+    },
+    "extras": [
+      "<b>⬇️ Download the planner</b><br><a href=\"planner.html\" target=\"_blank\" style=\"color:#9fd3b2\">Open the 8 printable pages</a> → press Ctrl+P → Save as PDF.",
+      "<b>⏱️ How to use</b><br>Every Sunday: fill the Weekly Check-in (10 min). That’s it."
+    ],
+    "dias": [
+      {
+        "t": "Paycheck Map",
+        "s": [
+          "Write your paycheck amount.",
+          "Split it in 4 boxes: Bills, Food, Fun, Future.",
+          "Move the money right when it lands."
+        ]
+      },
+      {
+        "t": "Weekly 10-Minute Check-in",
+        "s": [
+          "Set a 10-minute timer on Sunday.",
+          "Write 3 numbers: spent, left, saved.",
+          "Pick 1 thing to adjust next week."
+        ]
+      },
+      {
+        "t": "Bills Checklist",
+        "s": [
+          "List every bill with its due day.",
+          "Tick each one as you pay it."
+        ]
+      },
+      {
+        "t": "Spending Snapshot",
+        "s": [
+          "Check your bank app once a week.",
+          "Write total spent on Food and Fun only."
+        ]
+      },
+      {
+        "t": "Savings Jar",
+        "s": [
+          "Pick a goal and a number.",
+          "Color one section for each 10% saved."
+        ]
+      },
+      {
+        "t": "Debt Payoff Tracker",
+        "s": [
+          "List debts from smallest to biggest.",
+          "Color the bar as you pay."
+        ]
+      },
+      {
+        "t": "No-Spend Challenge",
+        "s": [
+          "Mark every day you spend nothing extra.",
+          "Aim for 10 days in the month."
+        ]
+      },
+      {
+        "t": "Money Wins",
+        "s": [
+          "Write one money win every week, even small."
+        ]
+      }
+    ]
+  },
+  "MEDIA": {
+    "imgs": [
+      "/midia/FmEmE4ZghNQitj3WcYrZzFaJCo3ywGWz.webp",
+      "/midia/33HrP90QxeN8urGXXj3DqSzKmVoFghQY.webp",
+      "/midia/ZzvKY9aFHELMYTVgVKWt_j-BU89OssgX.webp",
+      "/midia/pdSrgRhhPBjvEhm4pXSebnjcyaqHucJW.webp",
+      "/midia/9Pulc-bLqASaxxN8NgxBSRKYRnaKf4Oo.webp"
+    ],
+    "banner": "/midia/_69RPE3qdiqwInVp0kEUjyShr12nU39Z.webp",
+    "vids": [
+      "/midia/FKL9vBkFQbZIUM5Yxi9_z0E1QE7mmpOw.mp4",
+      "/midia/pYZSQGPdvX47l9t7NbK81S2TwAjlI0Z9.mp4",
+      "/midia/iFV9_rSPsjMdFEk5s6-OD8Z2wkx5c7B-.mp4",
+      "/midia/gjuRsdikMc9PDDo0fiBo5sWAuY17Fm2E.mp4",
+      "/midia/QO4gkFIMK6VPPuZFQMEf26ruL15016l8.mp4"
+    ]
+  },
+  "BUMPS": {
+    "lang": "en",
+    "itens": [
+      {
+        "t": "Sinking Funds Tracker Pack",
+        "p": "Save for Christmas, car repairs and vacations without a spreadsheet.",
+        "de": "US$ 12",
+        "por": "US$ 5",
+        "img": "/midia/tE7zgEUBAvLxQl9Wa41DOvsAB2fu6XDt.webp",
+        "capa": "Jars labeled Christmas, Car, Vacation, sage and peach",
+        "oque": [
+          "12 sinking fund trackers",
+          "Yearly savings overview",
+          "Color-in progress jars"
+        ]
+      },
+      {
+        "t": "Couples Money Date Kit",
+        "p": "A 20-minute monthly money talk, with printable prompts.",
+        "de": "US$ 15",
+        "por": "US$ 6",
+        "img": "/midia/3AH6bteG7HMvAJ_RUUVAtIbTXHioAEUp.webp",
+        "capa": "Two coffee cups and a heart coin, sage and rose",
+        "oque": [
+          "20 conversation prompts",
+          "Shared goals page",
+          "Monthly check-in sheet"
+        ]
+      }
+    ]
+  }
+}

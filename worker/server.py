@@ -1,0 +1,218 @@
+"""Local Orchestrator Server for Agentes ASVI (port 8765).
+Serves app/ statically at / and /out/ from worker/out/.
+Provides /api/health, POST /api/run, GET /api/run/<id>, POST /api/pdf/upload, POST /api/angulos/generate."""
+import json, mimetypes, os, re, sys, threading, time, uuid
+from email.parser import BytesParser
+from email.policy import default as email_policy
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse
+
+WORKER_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(WORKER_DIR, ".."))
+APP_DIR = os.path.join(ROOT, "app")
+OUT_DIR = os.path.join(WORKER_DIR, "out")
+RAW_DIR = os.path.join(WORKER_DIR, "raw")
+sys.path.insert(0, WORKER_DIR)
+
+import llm
+from scrapers import amazon as sc_amazon, youtube as sc_youtube, reclameaqui as sc_reclama, etsy as sc_etsy, appstores as sc_app, meta_adlibrary as sc_meta
+from builders import amazon_agent, dores_agent, reclama_agent, etsy_agent, app_agent, nutra_agent, modela_agent
+from generators import offer_bundle, pdf_members, angulos
+
+JOBS = {}
+JOBS_LOCK = threading.Lock()
+
+def _append_log(job_id, line, cls="", delay=350):
+    with JOBS_LOCK:
+        j = JOBS.get(job_id)
+        if j is not None:
+            j["logs"].append([line, cls, delay])
+
+def _run_job(job_id, payload):
+    agent = payload.get("agent", "amazon")
+    niche = (payload.get("niche") or "").strip()
+    country_raw = (payload.get("country") or "amazon.com · Estados Unidos")
+    ref = (payload.get("ref") or "").strip()
+
+    country_code = "us"
+    for code, (dom, _) in sc_amazon.COUNTRIES.items():
+        if dom in country_raw:
+            country_code = code
+            break
+
+    try:
+        _append_log(job_id, f"> iniciando raspagem ao vivo ({agent}) · nicho: {niche or 'padrão'}", "m", 300)
+        partial = None
+        if agent == "amazon":
+            raw = sc_amazon.scrape(country=country_code, niche=niche or "Self-Help (Autoajuda)", top=12)
+            partial = amazon_agent.build(raw, niche or "Self-Help", None)
+        elif agent == "dores":
+            q = niche or "cachorro ansioso sozinho"
+            raw = sc_youtube.scrape(query=q, max_videos=4, comments_per_video=25)
+            partial = dores_agent.build(raw, niche or q)
+        elif agent == "reclama":
+            seg = niche or "Cursos de Idiomas"
+            raw = sc_reclama.scrape(segment=seg, top=5)
+            partial = reclama_agent.build(raw)
+        elif agent == "etsy":
+            cat = niche or "Budget planner (planilha de orçamento)"
+            raw = sc_etsy.scrape(niche=cat, top=5)
+            partial = etsy_agent.build(raw)
+        elif agent == "app":
+            cat = niche or "Saúde e bem-estar"
+            raw = sc_app.scrape(niche=cat, top=15)
+            partial = app_agent.build(raw)
+        elif agent == "nutra":
+            q = niche or "gelatina rosa colageno"
+            raw = sc_meta.scrape_ads(query=q, country="BR", max_cards=20)
+            partial = nutra_agent.build(raw, niche or q)
+        elif agent == "modela":
+            sales_url = ref or "https://www.desafiopilates.com/q/simple"
+            partial = modela_agent.run_modela(offer_name=niche or "Oferta escalada", sales_url=sales_url)
+        else:
+            raise ValueError(f"Agente desconhecido: {agent}")
+
+        bundle = offer_bundle.generate_bundle(agent, partial, niche=niche, country=country_code)
+        offer_bundle.write_run_output(agent, job_id, bundle)
+
+        patch = {
+            "mode": bundle["mode"],
+            "resultsTitle": bundle["AGENT"]["resultsTitle"],
+            "results": bundle["AGENT"]["results"],
+            "fontes": bundle["AGENT"]["fontes"],
+            "log": partial.get("log", []),
+            "kpis": bundle["AGENT"]["kpis"],
+        }
+        if partial.get("ideas"):
+            patch["ideas"] = partial["ideas"]
+            patch["ideasTitle"] = partial.get("ideasTitle")
+            patch["ideasLayout"] = partial.get("ideasLayout")
+        elif bundle["mode"] == "openai":
+            patch["ideas"] = bundle["AGENT"]["ideas"]
+
+        with JOBS_LOCK:
+            JOBS[job_id]["status"] = "done"
+            JOBS[job_id]["logs"] = partial.get("log", []) or JOBS[job_id]["logs"]
+            JOBS[job_id]["data"] = patch
+
+    except (sc_amazon.Blocked, sc_youtube.Blocked, sc_reclama.Blocked, sc_etsy.Blocked, sc_meta.Blocked) as e:
+        with JOBS_LOCK:
+            JOBS[job_id]["status"] = "blocked"
+            JOBS[job_id]["error"] = str(e)
+            JOBS[job_id]["logs"].append([f"✗ BLOQUEADO PELO SITE: {e}", "y", 400])
+    except Exception as e:
+        with JOBS_LOCK:
+            JOBS[job_id]["status"] = "error"
+            JOBS[job_id]["error"] = str(e)
+            JOBS[job_id]["logs"].append([f"✗ ERRO: {e}", "y", 400])
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=APP_DIR, **kwargs)
+
+    def log_message(self, format, *args):
+        pass  # quiet server logs
+
+    def _send_json(self, obj, code=200):
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def translate_path(self, path):
+        parsed = urlparse(path).path
+        if parsed.startswith("/out/"):
+            rel = parsed[len("/out/"):].lstrip("/")
+            full = os.path.abspath(os.path.join(OUT_DIR, rel))
+            if full.startswith(OUT_DIR):
+                if os.path.isdir(full):
+                    return os.path.join(full, "index.html")
+                return full
+        return super().translate_path(path)
+
+    def do_GET(self):
+        parsed = urlparse(self.path).path
+        if parsed == "/api/health":
+            return self._send_json({
+                "ok": True,
+                "openai": llm.has_key(),
+                "scrapers": ["amazon", "dores", "reclama", "etsy", "app", "nutra", "modela"],
+            })
+        if parsed.startswith("/api/run/"):
+            job_id = parsed[len("/api/run/"):].strip("/")
+            with JOBS_LOCK:
+                job = JOBS.get(job_id)
+            if not job:
+                return self._send_json({"error": "job not found"}, 404)
+            return self._send_json(job)
+        return super().do_GET()
+
+    def _read_json(self, length):
+        raw = self.rfile.read(length) if length else b"{}"
+        try:
+            txt = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            txt = raw.decode("latin-1")
+        return json.loads(txt or "{}")
+
+    def do_POST(self):
+        parsed = urlparse(self.path).path
+        length = int(self.headers.get("Content-Length", "0") or 0)
+        if parsed == "/api/run":
+            payload = self._read_json(length)
+            job_id = uuid.uuid4().hex[:10]
+            with JOBS_LOCK:
+                JOBS[job_id] = {"job_id": job_id, "status": "running", "logs": [], "data": None}
+            t = threading.Thread(target=_run_job, args=(job_id, payload), daemon=True)
+            t.start()
+            return self._send_json({"job_id": job_id})
+
+        if parsed == "/api/angulos/generate":
+            payload = self._read_json(length)
+            r = angulos.generate_angles(
+                payload.get("offer", "Oferta Escalada"),
+                payload.get("niche", "Geral"),
+                payload.get("audience", "público geral"),
+            )
+            return self._send_json({"ok": True, "url": "/out/angulos/", "mode": r["mode"], "count": r["angles_count"]})
+
+        if parsed == "/api/pdf/upload":
+            os.makedirs(RAW_DIR, exist_ok=True)
+            ct = self.headers.get("Content-Type", "")
+            pdf_bytes = b""
+            filename = "upload.pdf"
+            if "multipart/form-data" in ct:
+                raw_body = self.rfile.read(length)
+                msg = BytesParser(policy=email_policy).parsebytes(
+                    f"Content-Type: {ct}\r\nMIME-Version: 1.0\r\n\r\n".encode("latin1") + raw_body
+                )
+                for part in msg.iter_parts():
+                    fn = part.get_filename()
+                    if fn or part.get_content_type() == "application/pdf":
+                        filename = os.path.basename(fn or "upload.pdf")
+                        pdf_bytes = part.get_payload(decode=True) or b""
+                        break
+            else:
+                pdf_bytes = self.rfile.read(length) if length else b""
+            if not pdf_bytes:
+                return self._send_json({"error": "no PDF bytes received"}, 400)
+            tmp_pdf = os.path.join(RAW_DIR, filename)
+            open(tmp_pdf, "wb").write(pdf_bytes)
+            r = pdf_members.build_pdf_members(tmp_pdf)
+            return self._send_json({"ok": True, "url": f"/out/pdf/{r['slug']}/", "pages": r["pages"], "chapters": r["chapters"], "mode": r["mode"]})
+
+        return self._send_json({"error": "unknown endpoint"}, 404)
+
+
+def main():
+    port = int(os.environ.get("PORT", "8765"))
+    srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    print(f"Agentes ASVI local server running on http://127.0.0.1:{port} (openai={llm.has_key()})", flush=True)
+    srv.serve_forever()
+
+if __name__ == "__main__":
+    main()
