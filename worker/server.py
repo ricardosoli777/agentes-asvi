@@ -34,44 +34,55 @@ def _run_job(job_id, payload):
     country_raw = (payload.get("country") or "amazon.com · Estados Unidos")
     ref = (payload.get("ref") or "").strip()
 
+    dom_part = country_raw.split("·")[0].strip().lower()
     country_code = "us"
-    for code, (dom, _) in sc_amazon.COUNTRIES.items():
-        if dom in country_raw:
+    for code, (dom, _) in sorted(sc_amazon.COUNTRIES.items(), key=lambda kv: -len(kv[1][0])):
+        if dom_part == dom or dom in country_raw.lower():
             country_code = code
             break
 
     try:
-        _append_log(job_id, f"> iniciando raspagem ao vivo ({agent}) · nicho: {niche or 'padrão'}", "m", 300)
+        _append_log(job_id, f"> iniciando raspagem ao vivo ({agent}) · país: {country_code.upper()} · nicho: {niche or 'padrão'}", "m", 300)
         partial = None
         if agent == "amazon":
+            _append_log(job_id, f"> conectando ao navegador Playwright em {sc_amazon.COUNTRIES.get(country_code, ('amazon.com',))[0]}…", "", 300)
             raw = sc_amazon.scrape(country=country_code, niche=niche or "Self-Help (Autoajuda)", top=12)
+            _append_log(job_id, f"✓ {len(raw.get('items', []))} títulos coletados, analisando temas…", "ok", 300)
             partial = amazon_agent.build(raw, niche or "Self-Help", None)
         elif agent == "dores":
             q = niche or "cachorro ansioso sozinho"
+            _append_log(job_id, f"> buscando vídeos e comentários no YouTube BR para “{q}”…", "", 300)
             raw = sc_youtube.scrape(query=q, max_videos=4, comments_per_video=25)
+            _append_log(job_id, f"✓ {len(raw.get('videos', []))} vídeos coletados, classificando dores e desejos…", "ok", 300)
             partial = dores_agent.build(raw, niche or q)
         elif agent == "reclama":
             seg = niche or "Cursos de Idiomas"
+            _append_log(job_id, f"> abrindo Reclame Aqui · segmento “{seg}”…", "", 300)
             raw = sc_reclama.scrape(segment=seg, top=5)
             partial = reclama_agent.build(raw)
         elif agent == "etsy":
             cat = niche or "Budget planner (planilha de orçamento)"
+            _append_log(job_id, f"> abrindo Etsy · busca “{cat}”…", "", 300)
             raw = sc_etsy.scrape(niche=cat, top=5)
             partial = etsy_agent.build(raw)
         elif agent == "app":
             cat = niche or "Saúde e bem-estar"
+            _append_log(job_id, f"> abrindo App Store + Google Play · {cat}…", "", 300)
             raw = sc_app.scrape(niche=cat, top=15)
             partial = app_agent.build(raw)
         elif agent == "nutra":
             q = niche or "gelatina rosa colageno"
+            _append_log(job_id, f"> abrindo Biblioteca de Anúncios da Meta (BR) · “{q}”…", "", 300)
             raw = sc_meta.scrape_ads(query=q, country="BR", max_cards=20)
             partial = nutra_agent.build(raw, niche or q)
         elif agent == "modela":
             sales_url = ref or "https://www.desafiopilates.com/q/simple"
+            _append_log(job_id, f"> analisando página de vendas e concorrência em 5 idiomas…", "", 300)
             partial = modela_agent.run_modela(offer_name=niche or "Oferta escalada", sales_url=sales_url)
         else:
             raise ValueError(f"Agente desconhecido: {agent}")
 
+        _append_log(job_id, "> montando ideias de oferta e entregável…", "", 300)
         bundle = offer_bundle.generate_bundle(agent, partial, niche=niche, country=country_code)
         offer_bundle.write_run_output(agent, job_id, bundle)
 
@@ -82,13 +93,11 @@ def _run_job(job_id, payload):
             "fontes": bundle["AGENT"]["fontes"],
             "log": partial.get("log", []),
             "kpis": bundle["AGENT"]["kpis"],
+            "entrega": bundle["AGENT"].get("entrega"),
+            "ideas": partial.get("ideas") or bundle["AGENT"].get("ideas"),
+            "ideasTitle": partial.get("ideasTitle") or bundle["AGENT"].get("ideasTitle"),
+            "ideasLayout": partial.get("ideasLayout") or bundle["AGENT"].get("ideasLayout"),
         }
-        if partial.get("ideas"):
-            patch["ideas"] = partial["ideas"]
-            patch["ideasTitle"] = partial.get("ideasTitle")
-            patch["ideasLayout"] = partial.get("ideasLayout")
-        elif bundle["mode"] == "openai":
-            patch["ideas"] = bundle["AGENT"]["ideas"]
 
         with JOBS_LOCK:
             JOBS[job_id]["status"] = "done"
@@ -113,6 +122,12 @@ class Handler(SimpleHTTPRequestHandler):
 
     def log_message(self, format, *args):
         pass  # quiet server logs
+
+    def end_headers(self):
+        p = urlparse(self.path).path.lower()
+        if p.endswith((".js", ".css", ".html", "/")):
+            self.send_header("Cache-Control", "no-store")
+        super().end_headers()
 
     def _send_json(self, obj, code=200):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")

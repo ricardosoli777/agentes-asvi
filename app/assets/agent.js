@@ -63,10 +63,24 @@ async function checkLocalWorker(){
  try{const c=new AbortController();const t=setTimeout(()=>c.abort(),400);const r=await fetch('/api/health',{signal:c.signal});clearTimeout(t);if(r.ok)return await r.json()}catch(e){}
  return null
 }
+async function runStaticDemo(){
+ const con=$('#con'),pb=$('#pb');
+ con.innerHTML='';pb.style.width='0%';$('#kp').innerHTML='';
+ st(0,'ok');st(1,'on');$('#go').disabled=true;$('#s1').classList.remove('hide');$('#s1').scrollIntoView({behavior:'smooth'});
+ for(let i=0;i<A.log.length;i++){const [t,c,d]=A.log[i];const l=document.createElement('div');l.className='l '+(c||'');l.textContent=t;con.appendChild(l);con.scrollTop=1e9;pb.style.width=Math.round((i+1)/A.log.length*100)+'%';await sleep(d||420)}
+ $('#kp').innerHTML=A.kpis.map((k,i)=>`<div class="kpi"><b id="k${i}">0</b><span>${k[0]}</span></div>`).join('');A.kpis.forEach((k,i)=>count($('#k'+i),k[1],k[2]));
+ await sleep(900);st(1,'ok');st(2,'on');renderRes();$('#s2').classList.remove('hide');$('#s2').scrollIntoView({behavior:'smooth'});
+ await sleep(A.resWait||2600);st(2,'ok');st(3,'on');renderIdeas();$('#s3').classList.remove('hide');
+ $('#go').disabled=false;
+}
 $('#go').onclick=async()=>{
  const worker=await checkLocalWorker();
  const con=$('#con'),pb=$('#pb');
  con.innerHTML='';pb.style.width='0%';$('#kp').innerHTML='';
+ ['#s2','#s3','#s4','#s5'].forEach(s=>{const e=$(s);if(e)e.classList.add('hide')});
+ [2,3,4,5].forEach(i=>st(i,''));
+ const mk=$('#mk');if(mk)mk.disabled=false;
+ const oldFb=$('#fb-demo');if(oldFb)oldFb.remove();
  if(worker){
   const chosenNiche=nicho===-1?($('#custom')?.value.trim()||A.nichos[0]):(A.nichos[nicho]||A.nichos[0]);
   const refVal=$('#ref')?.value.trim()||'';
@@ -94,6 +108,7 @@ $('#go').onclick=async()=>{
     if(D.results)A.results=D.results;
     if(D.fontes)A.fontes=D.fontes;
     if(D.kpis)A.kpis=D.kpis;
+    if(D.entrega)A.entrega=Object.assign({},A.entrega,D.entrega);
     if(D.ideas){A.ideas=D.ideas;if(D.ideasTitle)A.ideasTitle=D.ideasTitle;if(D.ideasLayout)A.ideasLayout=D.ideasLayout;pick=A.ideas.findIndex(x=>x.built);if(pick<0)pick=0}
     const s2lbl=$('#s2 .lbl');if(s2lbl)s2lbl.textContent=A.resultsTitle;
     const s3lbl=$('#s3 .lbl');if(s3lbl)s3lbl.textContent=A.ideasTitle;
@@ -104,6 +119,10 @@ $('#go').onclick=async()=>{
     return;
    }
    toast(job.error||'Raspagem bloqueada ou falhou.');
+   const fb=document.createElement('div');fb.id='fb-demo';fb.style.marginTop='12px';
+   fb.innerHTML=`<button type="button" class="btn ghost" style="padding:10px 16px;font-size:13px">▶ Usar dados de demonstração desta aba</button>`;
+   fb.querySelector('button').onclick=()=>{fb.remove();runStaticDemo()};
+   $('#s1').appendChild(fb);
    $('#go').disabled=false;
    return;
   }catch(err){
@@ -114,11 +133,7 @@ $('#go').onclick=async()=>{
  }
  if(nicho===-1){const v=norm($('#custom').value.trim());if(!T.ok.some(w=>v.includes(norm(w)))){toast('Nesta demonstração o agente rodou em: '+A.nichos[0]);$('#custom').value='';document.querySelectorAll('.chip')[0].click();await sleep(900)}}
  else if(nicho!==0&&!A.allNiches){toast('Nesta demonstração o agente rodou em: '+A.nichos[0]);document.querySelectorAll('.chip')[0].click();await sleep(700)}
- st(0,'ok');st(1,'on');$('#go').disabled=true;$('#s1').classList.remove('hide');$('#s1').scrollIntoView({behavior:'smooth'});
- for(let i=0;i<A.log.length;i++){const [t,c,d]=A.log[i];const l=document.createElement('div');l.className='l '+(c||'');l.textContent=t;con.appendChild(l);con.scrollTop=1e9;pb.style.width=Math.round((i+1)/A.log.length*100)+'%';await sleep(d||420)}
- $('#kp').innerHTML=A.kpis.map((k,i)=>`<div class="kpi"><b id="k${i}">0</b><span>${k[0]}</span></div>`).join('');A.kpis.forEach((k,i)=>count($('#k'+i),k[1],k[2]));
- await sleep(900);st(1,'ok');st(2,'on');renderRes();$('#s2').classList.remove('hide');$('#s2').scrollIntoView({behavior:'smooth'});
- await sleep(A.resWait||2600);st(2,'ok');st(3,'on');renderIdeas();$('#s3').classList.remove('hide');
+ await runStaticDemo();
 };
 function renderRes(){
  const R=A.results,el=$('#res');

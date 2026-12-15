@@ -25,10 +25,6 @@ NICHE_NODES = {
     },
     "br": {
         "Self-Help (Autoajuda)": "7842710011",
-        "Parenting (Criação de filhos)": "7842726011",
-        "Personal Finance (Finanças)": "7842694011",
-        "Diets & Weight Loss": "7842721011",
-        "Relationships (Relacionamentos)": "7842726011",
     },
     "gb": {"Self-Help (Autoajuda)": "275645", "Personal Finance (Finanças)": "268167"},
     "es": {"Self-Help (Autoajuda)": "902503031"},
@@ -77,30 +73,32 @@ def resolve_niche(country, niche, node=None):
     kw = NICHE_KEYWORDS.get(niche, {}).get(country) or niche
     return None, kw
 
-def extract_reviews(card):
-    selectors = [
+def extract_reviews(card, is_search=False):
+    # First check explicit review-count spans/links (avoids matching star ratings like "4,6")
+    for sel in (
         "a[href*='product-reviews'] span",
         "a[href*='#customerReviews'] span",
-        "div.a-icon-row a span.a-size-small",
-        "div.a-icon-row span.a-size-small",
-        "span.a-size-small",
-    ]
-    for sel in selectors:
-        els = card.query_selector_all(sel)
-        for el in els:
-            t = el.inner_text().strip()
+        "span.a-size-base.s-underline-text",
+        "a[aria-label*='avalia'] span",
+        "a[aria-label*='rating'] span",
+    ):
+        for el in card.query_selector_all(sel):
+            t = el.inner_text().strip().strip("()")
             if re.fullmatch(r"[\d.,\s]+", t) and re.search(r"\d", t):
+                # In search results, rating is "4,6" (1 digit, comma/dot, 1 digit) — never confuse with review count
+                if is_search and re.fullmatch(r"\d[.,]\d", t):
+                    continue
                 val = parse_num(t)
                 if val is not None:
-                    return val
-    row = card.query_selector("div.a-icon-row")
-    if row:
-        t = row.inner_text()
-        m = re.search(r"out of 5 stars\s*([\d.,]+)|de 5 estrelas\s*([\d.,]+)|([\d.,]+)\s*$", t)
-        if m:
-            for g in m.groups():
-                if g:
-                    return parse_num(g)
+                    return int(val) if val >= 1 and float(val).is_integer() else val
+    for el in card.query_selector_all("div.a-icon-row a span.a-size-small, div.a-icon-row span.a-size-small, span.a-size-small"):
+        t = el.inner_text().strip().strip("()")
+        if re.fullmatch(r"[\d.,\s]+", t) and re.search(r"\d", t):
+            if re.fullmatch(r"\d[.,]\d", t):
+                continue
+            val = parse_num(t)
+            if val is not None:
+                return int(val)
     return None
 
 def scrape(country="us", node=None, niche="Self-Help (Autoajuda)", top=12, headless=True, out=None):
@@ -167,21 +165,29 @@ def scrape(country="us", node=None, niche="Self-Help (Autoajuda)", top=12, headl
                 author = txt("div.a-row.a-size-small a") or txt("div.a-row.a-size-small") or txt("a.a-size-small.a-link-child")
                 rating_el = c.query_selector("i.a-icon-star-small span.a-icon-alt, i.a-icon-star span.a-icon-alt")
                 rating_str = rating_el.inner_text() if rating_el else None
-                reviews = extract_reviews(c)
+                reviews = extract_reviews(c, is_search=False)
                 img_el = c.query_selector("img")
                 img = img_el.get_attribute("src") if img_el else None
                 link_el = c.query_selector("a.a-link-normal")
                 link = link_el.get_attribute("href") if link_el else None
             else:
                 rank = f"#{len(result['items']) + 1}"
-                title = txt("h2 a span") or txt("h2 span")
-                author = txt("div.a-row span.a-size-base+a") or txt("a.a-size-base.a-link-normal")
+                title = (
+                    txt("div[data-cy='title-recipe'] h2 span")
+                    or txt("h2 a span")
+                    or txt("h2 span")
+                    or txt("a.a-link-normal span.a-text-normal")
+                )
+                author_row = txt("div[data-cy='title-recipe'] div.a-row.a-size-base") or txt("div.a-row.a-size-base.a-color-secondary") or ""
+                author = re.sub(r"^(?:por|by|de|par|von)\s+", "", author_row, flags=re.I).split("|")[0].strip()
+                if not author or author.lower() in ("por", "by", "de"):
+                    author = txt("div[data-cy='title-recipe'] div.a-row a.a-size-base") or ""
                 rating_el = c.query_selector("span.a-icon-alt")
                 rating_str = rating_el.inner_text() if rating_el else None
-                reviews = extract_reviews(c)
+                reviews = extract_reviews(c, is_search=True)
                 img_el = c.query_selector("img.s-image")
                 img = img_el.get_attribute("src") if img_el else None
-                link_el = c.query_selector("h2 a")
+                link_el = c.query_selector("h2 a, div[data-cy='title-recipe'] a.a-link-normal")
                 link = link_el.get_attribute("href") if link_el else None
 
             if not title:

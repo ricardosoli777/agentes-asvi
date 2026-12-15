@@ -5,3 +5,5 @@ __pycache__/
 worker/raw/
 worker/out/
 .vercel/
+
+.vercel
