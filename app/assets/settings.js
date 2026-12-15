@@ -1,6 +1,8 @@
 // Configurações dinâmicas de APIs, Voz (Gemini 3.8 Flash TTS / MiniMax), Motor de Vídeo (Fábrica de Criativos)
 // e detecção automática de CLIs locais (Antigravity, Claude Code, Codex, Gemini CLI).
 (function () {
+  const IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
+  const API_BASE = IS_LOCAL ? '' : 'http://localhost:8765';
   const AGENT_NAMES = {
     agy: 'Antigravity (local)',
     antigravity: 'Antigravity (local)',
@@ -135,7 +137,7 @@
     msg.textContent = 'Carregando configuração do worker local…';
     msg.className = 'cfg-msg';
     try {
-      const r = await fetch('/api/config');
+      const r = await fetch(API_BASE + '/api/config', { cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const c = await r.json();
       const clisEl = document.getElementById('cfg-clis');
@@ -179,7 +181,7 @@
       ETSY_API_KEY: document.getElementById('cfg-etsy').value,
     };
     try {
-      const r = await fetch('/api/config', {
+      const r = await fetch(API_BASE + '/api/config', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -203,7 +205,7 @@
     try {
       const c = new AbortController();
       const t = setTimeout(() => c.abort(), 3000);
-      const r = await fetch('/api/health', { signal: c.signal, cache: 'no-store' });
+      const r = await fetch(API_BASE + '/api/health', { signal: c.signal, cache: 'no-store' });
       clearTimeout(t);
       if (r.ok) {
         const h = await r.json();

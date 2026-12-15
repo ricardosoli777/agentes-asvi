@@ -151,11 +151,22 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         pass  # quiet server logs
 
+    def _cors_headers(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Private-Network", "true")
+
     def end_headers(self):
         p = urlparse(self.path).path.lower()
         if p.endswith((".js", ".css", ".html", "/")):
             self.send_header("Cache-Control", "no-store")
+        self._cors_headers()
         super().end_headers()
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.end_headers()
 
     def _send_json(self, obj, code=200):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")

@@ -60,8 +60,10 @@ st(0,'on');
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 function count(el,to,suf){const n=parseFloat(String(to).replace(/\./g,'').replace(',','.'));if(isNaN(n)){el.textContent=to;return}let t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*p).toLocaleString('pt-BR')+(suf||'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const isLocalHost=/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
+const API_BASE=isLocalHost?'':'http://localhost:8765';
+const toApiUrl=u=>(typeof u==='string'&&u.startsWith('/')&&API_BASE)?(API_BASE+u):u;
 async function checkLocalWorker(){
- try{const c=new AbortController();const t=setTimeout(()=>c.abort(),3000);const r=await fetch('/api/health',{signal:c.signal,cache:'no-store'});clearTimeout(t);if(r.ok)return await r.json()}catch(e){}
+ try{const c=new AbortController();const t=setTimeout(()=>c.abort(),3000);const r=await fetch(API_BASE+'/api/health',{signal:c.signal,cache:'no-store'});clearTimeout(t);if(r.ok)return await r.json()}catch(e){}
  return null
 }
 checkLocalWorker().then(w=>{const p=$('.hero .pill');if(p&&w)p.innerHTML='<i></i>Ao vivo · Worker Local'});
@@ -69,14 +71,14 @@ let currentRun=null;
 function applyLiveOffer(D){
  if(!D)return;
  if(D.entrega)A.entrega=Object.assign({},A.entrega,D.entrega);
- if(D.imgs)A.entrega.imgs=D.imgs;
- if(D.vids)A.entrega.vids=D.vids;
- if(D.bumps){window.BUMPS=window.BUMPS||{};window.BUMPS[A.id]=D.bumps}
+ if(D.imgs)A.entrega.imgs=D.imgs.map(toApiUrl);
+ if(D.vids)A.entrega.vids=D.vids.map(toApiUrl);
+ if(D.bumps){if(Array.isArray(D.bumps.itens))D.bumps.itens=D.bumps.itens.map(b=>Object.assign({},b,{img:toApiUrl(b.img)}));window.BUMPS=window.BUMPS||{};window.BUMPS[A.id]=D.bumps}
  if('upsell' in D)A.upsell=D.upsell;
- if(D.paginaUrl){A.paginaUrl=D.paginaUrl;const fr=$('.pv iframe');if(fr)fr.src=D.paginaUrl;const ph=$('.pv .ph');if(ph)ph.onclick=()=>window.open(D.paginaUrl,'_blank')}
- if(D.membrosUrl)A.membrosUrl=D.membrosUrl;
- if(D.checkoutUrl)A.checkoutUrl=D.checkoutUrl;
- if(D.bannerUrl)A.entrega.banner=D.bannerUrl;
+ if(D.paginaUrl){A.paginaUrl=toApiUrl(D.paginaUrl);const fr=$('.pv iframe');if(fr)fr.src=A.paginaUrl;const ph=$('.pv .ph');if(ph)ph.onclick=()=>window.open(A.paginaUrl,'_blank')}
+ if(D.membrosUrl)A.membrosUrl=toApiUrl(D.membrosUrl);
+ if(D.checkoutUrl)A.checkoutUrl=toApiUrl(D.checkoutUrl);
+ if(D.bannerUrl)A.entrega.banner=toApiUrl(D.bannerUrl);
 }
 async function runStaticDemo(){
  const con=$('#con'),pb=$('#pb');
@@ -102,11 +104,11 @@ $('#go').onclick=async()=>{
   st(0,'ok');st(1,'on');$('#go').disabled=true;$('#s1').classList.remove('hide');$('#s1').scrollIntoView({behavior:'smooth'});
   let printed=0;
   try{
-   const startRes=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:A.id,niche:chosenNiche,country:refVal,ref:refVal})});
+   const startRes=await fetch(API_BASE+'/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:A.id,niche:chosenNiche,country:refVal,ref:refVal})});
    const {job_id}=await startRes.json();
    let job=null;
    while(true){
-    const pr=await fetch('/api/run/'+job_id);
+    const pr=await fetch(API_BASE+'/api/run/'+job_id);
     job=await pr.json();
     const logs=job.logs||[];
     while(printed<logs.length){
@@ -183,7 +185,7 @@ document.addEventListener('click',async e=>{if(e.target.id!=='mk')return;
  }
  bl.innerHTML=`<div class="bi run"><i></i>Preparando proposta de funil (Order Bumps, Upsell e Checkout) para sua aprovação…</div>`;
  try{
-  const br=await fetch('/api/build-offer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:A.id,job_id:currentRun.job_id,idea_index:pick,idea:A.ideas[pick],niche:currentRun.niche})});
+  const br=await fetch(API_BASE+'/api/build-offer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:A.id,job_id:currentRun.job_id,idea_index:pick,idea:A.ideas[pick],niche:currentRun.niche})});
   const bd=await br.json();
   applyLiveOffer(bd);currentRun.builtIdx=pick;currentRun.run_sub_id=bd.run_sub_id;
   const bumpsList=(bd.bumps&&bd.bumps.itens)||[];
@@ -230,7 +232,7 @@ document.addEventListener('click',async e=>{if(e.target.id!=='mk')return;
    const useUpsell=bl.querySelector('#ap-upsell')?.checked?ups:null;
    const chkModel=bl.querySelector('input[name="chk-model"]:checked')?.value||'1step';
    try{
-    const gr=await fetch('/api/generate-creatives',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:A.id,run_sub_id:currentRun.run_sub_id,approved_bumps:approvedBumps,approved_upsell:useUpsell,checkout_model:chkModel})});
+    const gr=await fetch(API_BASE+'/api/generate-creatives',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:A.id,run_sub_id:currentRun.run_sub_id,approved_bumps:approvedBumps,approved_upsell:useUpsell,checkout_model:chkModel})});
     const gd=await gr.json();
     applyLiveOffer(gd);
     st(4,'ok');st(5,'ok');renderEnt();$('#s5').classList.remove('hide');$('#s5').scrollIntoView({behavior:'smooth'});
@@ -246,5 +248,5 @@ function renderEnt(){const E=A.entrega;const pagHref=A.paginaUrl||'pagina/';cons
  <div class="lbl sec">Banner do checkout</div><div class="banner"><img src="${E.banner}" alt=""></div>
  <div class="lbl sec">5 criativos em vídeo</div><div class="grid5">${E.vids.map(v=>`<div class="media v"><video src="${v}" autoplay muted loop playsinline></video></div>`).join('')}</div>
  <div class="lbl sec">5 criativos em imagem</div><div class="grid5">${E.imgs.map(v=>`<div class="media"><img src="${v}" alt=""></div>`).join('')}</div>`}
-const s=document.createElement('script');s.src='../assets/settings.js';document.body.appendChild(s);
+const s=document.createElement('script');s.src='../assets/settings.js?v=5';document.body.appendChild(s);
 })();
